@@ -53,7 +53,13 @@ def pack_cli(root, executable, target, version, temp):
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as packed:
             for file in sorted(stage.rglob("*")):
                 if file.is_file():
-                    packed.write(file, file.relative_to(stage.parent))
+                    # Cargo may unpack license files with Unix epoch timestamps.
+                    # ZipInfo's fixed 1980 date also makes the archive reproducible.
+                    entry = zipfile.ZipInfo(file.relative_to(stage.parent).as_posix())
+                    entry.compress_type = zipfile.ZIP_DEFLATED
+                    entry.external_attr = 0o100644 << 16
+                    with file.open("rb") as source, packed.open(entry, "w") as dest:
+                        shutil.copyfileobj(source, dest)
         with zipfile.ZipFile(archive) as packed:
             packed.extractall(installed)
     else:

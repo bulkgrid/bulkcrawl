@@ -1,6 +1,8 @@
 """Exercise the tag job locally without creating a GitHub release."""
 import io
 import json
+import os
+import shutil
 import sys
 import tarfile
 import tempfile
@@ -11,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from registry import node_archive, rust_manifest
 from release_assets import stage_python_wheels, verify_assets
-from release_files import checksum
+from release_files import checksum, pack_cli
 
 
 class ReleaseAssetsTest(unittest.TestCase):
@@ -81,6 +83,30 @@ class ReleaseAssetsTest(unittest.TestCase):
         write("../outside")
         with self.assertRaisesRegex(ValueError, "member"):
             node_archive(path, "1.2.3", "linux-x64")
+
+    def test_windows_archive_with_epoch_license(self):
+        project = Path(__file__).resolve().parents[1]
+        source = self.root / "source"
+        for path in ["LICENSE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "CHANGELOG.md",
+                     "docs/local.md", "docs/quickstart.md", "docs/rest.md", "docs/cloud.md",
+                     "docs/release-notes.md"]:
+            (source / path).parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(project / path, source / path)
+        license_file = source / "licenses" / "upstream.txt"
+        license_file.parent.mkdir()
+        license_file.write_bytes(b"upstream license")
+        executable = source / "bulkcrawl.exe"
+        executable.write_bytes(b"executable fixture")
+        archives = []
+        for timestamp in (0, 1700000000):
+            os.utime(license_file, (timestamp, timestamp))
+            folder = self.root / str(timestamp)
+            folder.mkdir()
+            archive, binary = pack_cli(source, executable, "x86_64-pc-windows-msvc", "1.2.3", folder)
+            self.assertEqual(binary.read_bytes(), executable.read_bytes())
+            self.assertEqual((binary.parent / "licenses/upstream.txt").read_bytes(), license_file.read_bytes())
+            archives.append(archive.read_bytes())
+        self.assertEqual(*archives)
 
     def test_complete(self):
         self.assertEqual(len(verify_assets(self.root, "1.2.3")), 28)
