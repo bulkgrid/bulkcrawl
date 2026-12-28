@@ -626,6 +626,7 @@ async fn release_spare_on_large_page_or_idle_only() -> anyhow::Result<()> {
     let address = first.session.browser.websocket_address().clone();
     first.release().await;
     let second = Lease::acquire(&options, &pool, true).await?;
+    assert_eq!(second.session.browser.websocket_address(), &address);
     let active = std::sync::OnceLock::new();
     let page = second.session.browser.new_page("about:blank").await?;
     crate::actions::evaluate(
@@ -648,8 +649,20 @@ async fn release_spare_on_large_page_or_idle_only() -> anyhow::Result<()> {
         48 * 1024 * 1024
     );
     page.close().await?;
-    second.prepare_blank(None).await?;
+    // Slow Chrome hosts can exceed the speculative tab's 200 ms setup or
+    // disposal deadline. In that case the session must be retired. Test
+    // idle trimming independently, starting with a known clean lease.
+    let interrupted = second.contexts.load(Ordering::Relaxed) != 0;
     second.release().await;
+    let clean = Lease::acquire(&options, &pool, true).await?;
+    if interrupted {
+        assert_ne!(clean.session.browser.websocket_address(), &address);
+    } else {
+        assert_eq!(clean.session.browser.websocket_address(), &address);
+    }
+    let address = clean.session.browser.websocket_address().clone();
+    clean.prepare_blank(None).await?;
+    clean.release().await;
     tokio::time::sleep(Duration::from_millis(2300)).await;
     let third = Lease::acquire(&options, &pool, true).await?;
     assert_eq!(third.session.browser.websocket_address(), &address);

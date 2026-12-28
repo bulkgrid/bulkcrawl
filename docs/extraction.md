@@ -212,8 +212,9 @@ changes to unrelated attributes do not trigger a fresh query. On a plain
 read with a required selector, the same browser command can capture HTML
 when the document has finished loading, the selector is visible and there
 are no signs of pending content. If JavaScript inserts the selector later,
-Bulkcrawl allows up to two render frames (50 ms total) before checking
-the page again in a separate browser task.
+Bulkcrawl waits for two render frames before checking the page again in
+a separate browser task. If the tab stops rendering, that wait is capped
+at 250 ms and shortened when the selector deadline is near.
 Loading indicators, partially populated components, explicit waits and
 page actions still follow the full readiness and capture sequence.
 

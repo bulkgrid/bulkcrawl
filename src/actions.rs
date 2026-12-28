@@ -86,18 +86,20 @@ pub(crate) async fn wait_and_capture(
         state,
         timeout.min(1000)
     );
-    let expression = if capture {
-        format!(
-            "({})({expression})",
-            include_str!("page_scripts/readySnapshot.js")
-        )
-    } else {
-        expression
-    };
+    let started = tokio::time::Instant::now();
     tokio::time::timeout(Duration::from_millis(timeout), async {
         let mut retry_ms = 4;
         loop {
-            match evaluate(page, expression.clone()).await {
+            let request = if capture {
+                let remaining = timeout.saturating_sub(started.elapsed().as_millis() as u64);
+                format!(
+                    "({})({expression}, {remaining})",
+                    include_str!("page_scripts/readySnapshot.js")
+                )
+            } else {
+                expression.clone()
+            };
+            match evaluate(page, request).await {
                 Ok(Value::Bool(true)) => return Ok(None),
                 Ok(Value::String(html)) if capture => return Ok(Some(html)),
                 Ok(_) => retry_ms = 4,
@@ -663,6 +665,23 @@ mod tests {
                 requestAnimationFrame(() => main.setAttribute('aria-busy','true'));
             },80);true"#.into()).await?;
             assert!(wait_and_capture(&page,"main h2","visible",1500,true).await?.is_none());
+            // Reproduce slow display callbacks independently of the host refresh rate.
+            evaluate(&page, r#"document.body.innerHTML='<main></main>';
+                window.requestAnimationFrame = callback => setTimeout(callback, 55);
+                window.cancelAnimationFrame = clearTimeout;
+                setTimeout(() => {
+                    const main = document.querySelector('main');
+                    main.innerHTML = '<h3>Results</h3><p>Pending</p>';
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        main.lastChild.textContent = 'Complete';
+                    }));
+                }, 80);true"#.into()).await?;
+            assert!(wait_and_capture(&page,"main h3","visible",1500,true).await?.is_none());
+            assert!(page.content().await?.contains("<p>Complete</p>"));
+            // A stalled display must leave time for the rest of the crawl.
+            evaluate(&page, r#"window.requestAnimationFrame = () => 0;
+                setTimeout(() => document.body.innerHTML='<main><h4>Ready</h4></main>', 40);true"#.into()).await?;
+            assert!(wait_and_capture(&page,"main h4","visible",240,true).await?.is_none());
             Ok(())
         }.await;
         session.shutdown().await;

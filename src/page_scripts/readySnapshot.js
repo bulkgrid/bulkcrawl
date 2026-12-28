@@ -1,13 +1,17 @@
 // Only skip the larger readiness program if none of its loading signals
 // can match. A possible match or serialization error keeps the normal path.
-async function (visible) {
+async function (visible, remainingMs) {
     // A selector inserted during hydration can precede the data it labels.
     // Let the observer and two paint callbacks finish. A component can
     // mount on one frame and populate its fields on the next. Run the
     // full readiness check separately after an asynchronous match.
     if (visible !== true) {
+        const deadline = performance.now() + remainingMs;
         if (!await visible) return false;
-        // Use a fixed upper bound even if the tab gets no frames.
+        // Two frames can take more than 50 ms on a slow display. Usually both
+        // arrive well before this fallback. Leave time to deliver the result.
+        const paintBudget = Math.min(250, deadline - performance.now() - 40);
+        if (paintBudget <= 0) return true;
         await new Promise(resolve => {
             let frame = requestAnimationFrame(() => {
                 frame = requestAnimationFrame(() => {
@@ -18,7 +22,7 @@ async function (visible) {
             const timer = setTimeout(() => {
                 cancelAnimationFrame(frame);
                 resolve();
-            }, 50);
+            }, paintBudget);
         });
         return true;
     }
