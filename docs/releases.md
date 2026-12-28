@@ -60,22 +60,20 @@ or resolve ownership questions for contributors.
 
 ## CI and release assets
 
-On a push to `main` or an update to a pull request, each automatic check
-cancels its own older runs for that branch or pull request. SDK, REST and
-regression checks run independently. Manual runs and release checks each
-have a separate group so they can finish even when new commits arrive.
+`unit-tests.yml` runs the unit tests on pull requests and pushes to `main`.
+New commits cancel older automatic runs on the same branch or pull request.
+These checks run on Linux without building distribution archives.
 
-`packages.yml` validates the three SDKs on each target below. It runs on pull
-requests, pushes to main, manual runs and release builds. Each job tests
-native crawling, self-hosted REST and simulated Bulkgrid Cloud jobs using
-the packaged SDKs. No cloud credentials are required. The `release-sdk-*`
-artifacts contain the archives, checksums and test reports. Only the Linux
-job uploads the portable Rust source package.
+`release.yml` runs on version tags and manual dispatch. The release build
+uses one job per platform for the CLI and the three SDKs. Each job tests
+the extracted archives, including native crawling, REST and simulated hosted
+jobs. The Linux job also validates the API schema, optional CLI features
+and Rust registry package. No cloud credentials are required for these checks.
 
-`rest.yml` checks all four combinations of CLI features, validates OpenAPI
-and exercises REST with Chrome. The draft job requires the SDK, REST, native
-and regression jobs to pass. It checks the complete set of 14 archives
-and their SHA-256 files before creating a draft.
+The `release-*` artifacts contain the archives, checksums and test reports.
+All four platforms must pass before a draft can be created. The workflow
+checks the 14 archives and their SHA-256 files, installs the combined npm
+package and validates the four Python wheels.
 
 | Distribution | Archives |
 | --- | ---: |
@@ -88,11 +86,9 @@ and their SHA-256 files before creating a draft.
 See [installation instructions](quickstart.md#install-the-sdks) for how
 to use each archive.
 
-`regression.yml` runs the [offline release checks](../benchmarks/scale/README.md#offline-release-checks)
-on pull requests, main, manual runs and release builds. Manual runs and version
-tags add a long session for each transport. Inspect the `offline-regression`
-artifact for the individual runs and failure reasons. A failed gate blocks
-the draft. Repeat a suspected noisy run on an idle host before changing budgets.
+[Performance benchmarks](../benchmarks/scale/README.md#offline-release-checks)
+run locally on demand. GitHub Actions never runs them or requires benchmark
+results for release.
 
 For a server deployment, also run the [isolated container check](../benchmarks/scale/README.md#isolated-linux-container).
 Record the image, architecture, CPU quota and memory limit. A hosted cold-start

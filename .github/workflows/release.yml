@@ -23,28 +23,20 @@ env:
 jobs:
   packages:
     if: inputs.pypi_version == ''
-    uses: ./.github/workflows/packages.yml
-  regression:
-    if: inputs.pypi_version == ''
-    uses: ./.github/workflows/regression.yml
-  rest:
-    if: inputs.pypi_version == ''
-    uses: ./.github/workflows/rest.yml
-  native:
-    if: inputs.pypi_version == ''
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-22.04, macos-15, macos-15-intel, windows-2022]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: release-source
     steps:
       - uses: actions/checkout@v4
         with:
           path: checkout
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Use the installed stable Rust toolchain on macOS
         if: runner.os == 'macOS'
         working-directory: .
@@ -54,6 +46,14 @@ jobs:
           rustfmt --version
       - uses: dtolnay/rust-toolchain@stable
         if: runner.os != 'macOS'
+        with:
+          components: rustfmt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: browser-actions/setup-chrome@v1
         if: runner.os != 'macOS'
         id: chrome
@@ -72,8 +72,10 @@ jobs:
           "$chrome" --headless --no-first-run --user-data-dir="$(mktemp -d)" --dump-dom about:blank
           echo "path=$chrome" >> "$GITHUB_OUTPUT"
       - name: Export standalone source
+        working-directory: .
         run: python checkout/scripts/public-source.py --output release-source
       - name: Verify tag and package version
+        working-directory: .
         env:
           DRAFT_VERSION: ${{ inputs.draft_version }}
         shell: python
@@ -85,46 +87,79 @@ jobs:
           if os.environ.get('DRAFT_VERSION'):
               if os.environ['GITHUB_REF'] != 'refs/heads/main' or os.environ['DRAFT_VERSION'] != version:
                   raise SystemExit('A manual draft requires main and the exact package version')
-      - name: Test engine and local interface
-        working-directory: release-source
-        run: cargo test --locked --workspace --exclude bulkcrawl-node --exclude bulkcrawl-python
-      - name: Exercise browser reuse, isolation and rendering
-        working-directory: release-source
+      - run: python tests/public_source_test.py
+      - run: python tests/release_assets_test.py
+      - run: cargo fmt --all -- --check
+      - run: rustfmt --edition 2024 --check src/native.rs
+      - run: cargo fmt --manifest-path core/Cargo.toml -- --check
+      - name: Test library and CLI
+        run: cargo test --locked --workspace --exclude bulkcrawl-node --exclude bulkcrawl-python --lib --bins
+      - name: Verify browser reuse, isolation and rendering
         env:
           BULKCRAWL_CHROME_EXECUTABLE: ${{ steps.mac-chrome.outputs.path || steps.chrome.outputs.chrome-path }}
         run: cargo test --locked --lib -- --ignored --test-threads=1
-      - name: Test standalone core
-        working-directory: release-source
-        run: cargo test --locked --manifest-path core/Cargo.toml --lib
-      - name: Verify bundled dependency notices
-        working-directory: release-source
-        run: python scripts/license-audit.py --matrix --strict
-      - name: Verify exact release files
-        working-directory: release-source
-        run: python scripts/public-source.py --verify
-      - name: Install and test the native archive with Chrome
-        working-directory: release-source
+      - run: cargo test --locked --manifest-path core/Cargo.toml --lib
+      - run: cargo test --locked --no-default-features --features api --test transport
+      - run: cargo check --locked --no-default-features --features native --lib
+      - run: python scripts/license-audit.py --matrix --strict
+      - run: python -m pip install "maturin>=1.11,<2" "jsonschema>=4,<5"
+      - name: Validate OpenAPI and optional CLI features
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install "openapi-spec-validator>=0.7,<1"
+          python -m openapi_spec_validator local/src/openapi.json
+          cargo test --locked -p bulkcrawl-local --no-default-features
+          cargo test --locked -p bulkcrawl-local --no-default-features --features mcp
+          cargo test --locked -p bulkcrawl-local --no-default-features --features rest
+      - name: Build and verify the installed CLI archive
         env:
           BULKCRAWL_CHROME_EXECUTABLE: ${{ steps.mac-chrome.outputs.path || steps.chrome.outputs.chrome-path }}
         run: python scripts/local-package-check.py --browser
-      - name: Create public source archive
-        if: matrix.os == 'ubuntu-22.04'
-        working-directory: release-source
+      - name: Create the public source archive
+        if: runner.os == 'Linux'
         run: python scripts/public-source.py
+      - run: npm --prefix bindings/node run build
+      - run: npm --prefix bindings/node test
+        env:
+          BULKCRAWL_CHROME_EXECUTABLE: ${{ steps.mac-chrome.outputs.path || steps.chrome.outputs.chrome-path }}
+      - run: python scripts/package-check.py
+      - run: python scripts/python-package-check.py
+      - name: Install all three archives and exercise native, REST and simulated hosted jobs
+        env:
+          BULKCRAWL_CHROME_EXECUTABLE: ${{ steps.mac-chrome.outputs.path || steps.chrome.outputs.chrome-path }}
+        run: python scripts/sdk-check.py --browser
+      - name: Test the single-crate registry build
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -eu
+          python -m pip install "tomli-w>=1.2,<2"
+          version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')
+          python scripts/registry.py rust dist "$version" "$RUNNER_TEMP/registry-rust"
+          export CARGO_TARGET_DIR="$PWD/target"
+          cd "$RUNNER_TEMP/registry-rust"
+          cargo test --locked --no-default-features --features api --test transport
+          cargo test --locked --all-features
+          cargo package --locked
+      - run: python scripts/public-source.py --verify
       - uses: actions/upload-artifact@v4
         with:
           name: release-${{ matrix.os }}
-          path: |
-            release-source/dist/*
-            release-source/reports/local-package-check.json
-            release-source/reports/license-files-check.json
           if-no-files-found: error
-  python-wheels:
-    needs: [native, rest, regression, packages]
+          path: |
+            release-source/dist/bulkcrawl-local-*
+            release-source/dist/*-source.tar.gz*
+            release-source/dist/*.tgz*
+            release-source/dist/*.whl*
+            ${{ matrix.os == 'ubuntu-22.04' && 'release-source/dist/*-rust.tar.gz*' || '' }}
+            release-source/reports/*package-check.json
+            release-source/reports/sdk-check.json
+            release-source/reports/*license*.json
+  verify-assets:
+    needs: packages
     if: >-
       always() && !cancelled() && (
-        (inputs.pypi_version == '' && needs.native.result == 'success' && needs.rest.result == 'success' &&
-         needs.regression.result == 'success' && needs.packages.result == 'success') ||
+        (inputs.pypi_version == '' && needs.packages.result == 'success') ||
         (github.event_name == 'workflow_dispatch' && inputs.draft_version == '' &&
          inputs.pypi_version != '' && github.ref_type == 'tag' &&
          github.ref_name == format('v{0}', inputs.pypi_version)))
@@ -193,9 +228,9 @@ jobs:
           path: python-dist/*.whl
           if-no-files-found: error
   pypi:
-    needs: python-wheels
+    needs: verify-assets
     if: >-
-      always() && !cancelled() && needs.python-wheels.result == 'success' &&
+      always() && !cancelled() && needs.verify-assets.result == 'success' &&
       github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' &&
       inputs.pypi_version != '' && github.ref_name == format('v{0}', inputs.pypi_version)
     runs-on: ubuntu-22.04
@@ -215,7 +250,7 @@ jobs:
     if: >-
       (github.event_name == 'push' && github.ref_type == 'tag') ||
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.draft_version != '')
-    needs: python-wheels
+    needs: verify-assets
     runs-on: ubuntu-22.04
     permissions:
       contents: write

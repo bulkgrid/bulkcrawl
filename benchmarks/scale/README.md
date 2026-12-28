@@ -13,7 +13,7 @@ python3 benchmarks/scale/regression_test.py
 python3 benchmarks/scale/regression.py --soak
 ```
 
-Omit `--soak` for the short CI run. The report in `reports/regression.json`
+Omit `--soak` for a shorter local run. GitHub Actions does not run benchmarks. The report in `reports/regression.json`
 contains every measurement and the limits used by the run. The default is
 three fresh processes per mode. Each deep crawl checks 100,000 unique pages
 and one fetch per URL with eight workers. The Markdown path also checks the
@@ -39,7 +39,7 @@ resource accounting after shutdown and can omit detached subprocesses.
 The [budget definitions](regression.py) gate median CPU per page, throughput,
 startup and warm latency independently. Peak RSS and growth use the worst run.
 The long runs are evaluated separately. Absolute limits catch large regressions
-on shared runners. Compare full reports on the same hardware for smaller changes.
+locally. Compare full reports on the same hardware for smaller changes.
 Any missing content or incorrect fetch count fails the run immediately.
 
 ### Isolated Linux container

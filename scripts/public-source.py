@@ -61,8 +61,7 @@ PATTERNS = [
     "scripts/sdk-check.py", "docs/rust.md",
     "docs/rest.md", "docs/cloud.md",
     "tests/node-client.cjs", "tests/python_client.py", "tests/transport.rs", "tests/sdk-types.ts",
-    ".github/workflows/rest.yml", ".github/workflows/packages.yml", ".github/workflows/release.yml",
-    ".github/workflows/regression.yml",
+    ".github/workflows/unit-tests.yml", ".github/workflows/release.yml",
 ]
 SECRET = re.compile(rb"(?:AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)")
 

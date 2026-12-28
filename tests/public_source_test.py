@@ -35,8 +35,8 @@ class PublicSourceTests(unittest.TestCase):
         manifest = json.loads((tree / "SOURCE_MANIFEST.json").read_bytes())
         files = {f.relative_to(tree).as_posix() for f in tree.rglob("*") if f.is_file()}
         self.assertEqual(files, set(manifest) | {"SOURCE_MANIFEST.json"})
-        for path in [".gitattributes", ".github/workflows/rest.yml", "local/src/openapi.json",
-                     ".github/workflows/regression.yml", "benchmarks/scale/regression.py",
+        for path in [".gitattributes", ".github/workflows/release.yml", "local/src/openapi.json",
+                     ".github/workflows/unit-tests.yml", "benchmarks/scale/regression.py",
                      "benchmarks/scale/regression_test.py", "benchmarks/scale/Dockerfile",
                      "benchmarks/scale/Dockerfile.dockerignore",
                      "docs/assets/bulkgrid-icon.png", "docs/assets/bulkcrawl-hero.png",
@@ -142,6 +142,13 @@ class PublicSourceTests(unittest.TestCase):
         self.assertTrue(export(self.tree, "--verify")["manifestVerified"])
         git("add", "--intent-to-add", "--force", "--", paths[0])
         self.assertIn(paths[0], export(self.tree, "--check", success=False))
+
+    def test_workflows_do_not_launch_benchmarks(self):
+        workflows = self.tree / ".github/workflows"
+        self.assertEqual({p.name for p in workflows.iterdir()}, {"unit-tests.yml", "release.yml"})
+        for workflow in workflows.iterdir():
+            self.assertNotRegex(workflow.read_text(encoding="utf-8"),
+                                r"benchmarks/|regression\.(?:py|yml)|--soak|cargo bench|--example (?:loopback|real_http)")
 
     def test_missing_node_fixture(self):
         (self.tree / "tests/browser.test.cjs").unlink()
