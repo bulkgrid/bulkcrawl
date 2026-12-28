@@ -3,7 +3,7 @@
   ".gitattributes": "ae4ecb4775e21b71d2275f2c132d0d2aeeba5d42f859b7cb1fbfa561d120f82b",
   ".github/workflows/packages.yml": "af5a87efffb46cc2eda821cd43763af9e0ced80d60461b4ae954b3ddcb8706dd",
   ".github/workflows/regression.yml": "6f003435dab046f1c56b154e5ade6c8d0b49ce4fb3b5efecd07627b016c95556",
-  ".github/workflows/release.yml": "cd671ea70f1df79f6eac6f5d816e3edd682825a83348d8086cdbf1709104e9bd",
+  ".github/workflows/release.yml": "d6d86b02abef833487d3e9da2d96604564386ae32af66ff110f4865417e84532",
   ".github/workflows/rest.yml": "546bd2551398b536bfef80a583a5386d5d3c2a1dcc5240d360a0defed67c1945",
   ".gitignore": "7376489f914463e49835419715f2b964a3368da3ed4d72f543c2293b0338ea66",
   "CHANGELOG.md": "4710048488cf333bbc9b473776e77688491d2afd2d3a95ce619bb51af8629567",
