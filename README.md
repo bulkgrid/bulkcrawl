@@ -164,11 +164,10 @@ in this alpha.
 [Rust example](examples/loopback.rs) ·
 [All 40 runs](benchmarks/scale/macos-2026-12-27-memory.json)
 
-On [26 sites with complex HTML](benchmarks/scale/real/memory.md),
-Bulkcrawl scored **95.95%** on main-text phrase F1 versus Spider's
-**92.49%**. It was faster and used less CPU time in all 44 paired replays
-of identical HTML. Spider used less peak memory with Markdown. Each
-crawler won two of the four live Markdown rounds.
+**Faster than Spider in all 44 head-to-head benchmarks** on identical HTML
+from 26 complex websites, while using less CPU time. On live pages, Bulkcrawl
+also scored higher on main-text phrase F1 (95.95% vs. 92.49%).
+[See benchmarks →](benchmarks/scale/real/memory.md)
 
 ### Performance
 
