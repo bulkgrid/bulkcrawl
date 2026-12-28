@@ -5,6 +5,17 @@ on:
   pull_request:
   push:
     branches: [main]
+
+# Release calls share the caller's workflow name, so each check needs its own prefix.
+# Manual and tag runs get unique groups, even while queued.
+concurrency:
+  group: >-
+    bulkcrawl-packages-${{ (github.event_name == 'pull_request' ||
+    (github.event_name == 'push' && github.ref_type == 'branch')) && github.ref || github.run_id }}
+  cancel-in-progress: >-
+    ${{ github.event_name == 'pull_request' ||
+    (github.event_name == 'push' && github.ref_type == 'branch') }}
+
 permissions:
   contents: read
 env:

@@ -60,6 +60,11 @@ or resolve ownership questions for contributors.
 
 ## CI and release assets
 
+On a push to `main` or an update to a pull request, each automatic check
+cancels its own older runs for that branch or pull request. SDK, REST and
+regression checks run independently. Manual runs and release checks each
+have a separate group so they can finish even when new commits arrive.
+
 `packages.yml` validates the three SDKs on each target below. It runs on pull
 requests, pushes to main, manual runs and release builds. Each job tests
 native crawling, self-hosted REST and simulated Bulkgrid Cloud jobs using
