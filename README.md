@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/bulkgrid/bulkcrawl"><img src="https://img.shields.io/github/stars/bulkgrid/bulkcrawl?style=social&amp;label=Star%20Bulkcrawl" alt="Star Bulkcrawl on GitHub"></a>
   <a href="docs/alpha-notes.md"><img src="https://img.shields.io/badge/alpha-0.1.0-4f8968" alt="0.1.0 alpha"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4f8968" alt="MIT license"></a>
   <a href="#use-your-language"><img src="https://img.shields.io/badge/SDKs-Rust%20%C2%B7%20Python%20%C2%B7%20Node.js-111111" alt="Rust, Python and Node.js SDKs"></a>
@@ -36,7 +37,7 @@
 
 <p align="center">
   <strong>100,000 pages crawled and converted to Markdown in 1.28&nbsp;seconds.</strong> <a href="#large-crawls">Local HTTP test</a><br>
-  <strong>24 JavaScript pages in 3.3&nbsp;seconds. Just 270&nbsp;MiB peak memory.</strong> <a href="#performance">Browser test</a><br>
+  <strong>Fastest of 7 crawlers in our JavaScript benchmark, with the lowest peak memory.</strong> <a href="#performance">See results</a><br>
   <strong>Highest average extraction score in all 9&nbsp;rounds on 20&nbsp;live sites.</strong> <a href="#extraction-quality">Compare quality&nbsp;(F1)</a>
 </p>
 
