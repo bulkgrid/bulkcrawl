@@ -5,6 +5,29 @@ const { test } = require('node:test');
 const { bulkcrawl } = require('../bindings/node');
 process.env.PROXY = '';
 
+test('a late selector reserves time for capture even without display frames', async () => {
+  const source = require('node:fs').readFileSync(
+    require.resolve('../src/page_scripts/readySnapshot.js'), 'utf8');
+  for (const [remaining, elapsed, budget] of [[1500, 80, 250], [240, 40, 100], [100, 99, 0], [100, 110, 0]]) {
+    let now = 0;
+    const delays = [];
+    const cancelled = [];
+    const snapshot = require('node:vm').runInNewContext('(' + source + ')', {
+      performance: { now: () => now },
+      requestAnimationFrame: () => 1,
+      cancelAnimationFrame: id => cancelled.push(id),
+      setTimeout: (callback, ms) => {
+        delays.push(ms);
+        queueMicrotask(callback);
+      },
+    });
+    const visible = Promise.resolve().then(() => { now += elapsed; return true; });
+    assert.equal(await snapshot(visible, remaining), true);
+    assert.deepEqual(delays, budget ? [budget] : []);
+    assert.deepEqual(cancelled, budget ? [1] : []);
+  }
+});
+
 test('captures the rendered DOM, final URL and main document status', async t => {
   const server = createServer((request, response) => {
     if (request.url === '/redirect') {

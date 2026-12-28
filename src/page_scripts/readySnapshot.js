@@ -9,8 +9,9 @@ async function (visible, remainingMs) {
         const deadline = performance.now() + remainingMs;
         if (!await visible) return false;
         // Two frames can take more than 50 ms on a slow display. Usually both
-        // arrive well before this fallback. Leave time to deliver the result.
-        const paintBudget = Math.min(250, deadline - performance.now() - 40);
+        // arrive well before this fallback. Reserve half the remaining time
+        // for the browser round trip and the next content check.
+        const paintBudget = Math.min(250, Math.floor((deadline - performance.now()) / 2));
         if (paintBudget <= 0) return true;
         await new Promise(resolve => {
             let frame = requestAnimationFrame(() => {

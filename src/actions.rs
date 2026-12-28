@@ -653,7 +653,7 @@ mod tests {
                     requestAnimationFrame(() => main.lastChild.textContent = '47 entries');
                 }));
             },80);true"#.into()).await?;
-            let late = wait_and_capture(&page,"main h2","visible",1500,true).await?;
+            let late = wait_and_capture(&page,"main h2","visible",1500,true).await.context("late results heading")?;
             assert!(late.is_none(), "late matches must run the full content check");
             let rendered = crate::page_options::wait_for_content(
                 &page, tokio::time::Instant::now() + Duration::from_secs(2), true, true
@@ -664,7 +664,7 @@ mod tests {
                 main.innerHTML = '<h2>Results</h2>';
                 requestAnimationFrame(() => main.setAttribute('aria-busy','true'));
             },80);true"#.into()).await?;
-            assert!(wait_and_capture(&page,"main h2","visible",1500,true).await?.is_none());
+            assert!(wait_and_capture(&page,"main h2","visible",1500,true).await.context("late busy state")?.is_none());
             // Reproduce slow display callbacks independently of the host refresh rate.
             evaluate(&page, r#"document.body.innerHTML='<main></main>';
                 window.requestAnimationFrame = callback => setTimeout(callback, 55);
@@ -676,12 +676,12 @@ mod tests {
                         main.lastChild.textContent = 'Complete';
                     }));
                 }, 80);true"#.into()).await?;
-            assert!(wait_and_capture(&page,"main h3","visible",1500,true).await?.is_none());
+            assert!(wait_and_capture(&page,"main h3","visible",1500,true).await.context("slow display")?.is_none());
             assert!(page.content().await?.contains("<p>Complete</p>"));
             // A stalled display must leave time for the rest of the crawl.
             evaluate(&page, r#"window.requestAnimationFrame = () => 0;
                 setTimeout(() => document.body.innerHTML='<main><h4>Ready</h4></main>', 40);true"#.into()).await?;
-            assert!(wait_and_capture(&page,"main h4","visible",240,true).await?.is_none());
+            assert!(wait_and_capture(&page,"main h4","visible",1500,true).await.context("stalled display")?.is_none());
             Ok(())
         }.await;
         session.shutdown().await;
