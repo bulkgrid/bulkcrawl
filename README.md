@@ -6,7 +6,7 @@
 
 <h1 align="center">Bulkcrawl</h1>
 
-<p align="center"><strong>Bulkcrawl is a fast, memory-efficient, open-source web crawler and scraper for AI agents and data pipelines.</strong></p>
+<p align="center"><strong>Bulkcrawl is an ultra fast, memory-efficient and open-source web crawler / scraper for AI agents and data pipelines.</strong></p>
 <p align="center">
   Start with one URL, follow links and stream clean Markdown for RAG or structured JSON.<br>
   Keep headings, tables, code blocks and links while filtering out repetitive menus.<br>
