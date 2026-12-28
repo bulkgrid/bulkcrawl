@@ -1,0 +1,5625 @@
+[
+  {
+    "name": "scored-ranking",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "maxPages": 3
+    },
+    "scores": {
+      "https://example.com/docs/a": 0.1,
+      "https://example.com/docs/b": 0.9,
+      "https://example.com/docs/fail": 0.1,
+      "https://example.com/other": 0.1,
+      "https://example.com/manual.pdf": 0.1,
+      "https://www.example.com/docs/www": 0.1,
+      "https://example.com/docs/shared": 0.1,
+      "https://example.com/docs/b/child": 0.9
+    },
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/b",
+            "https://example.com/docs/a"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null,
+              "score": 0.1
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs",
+              "score": 0.9
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        }
+      ],
+      "pagesCrawled": 3,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "scored-threshold",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "maxPages": 5,
+      "scoreThreshold": 0.3
+    },
+    "scores": {
+      "https://example.com/docs/a": 0.15000000000000002,
+      "https://example.com/docs/b": 0.55,
+      "https://example.com/docs/fail": 0.15000000000000002,
+      "https://example.com/other": 0.15000000000000002,
+      "https://example.com/manual.pdf": 0.15000000000000002,
+      "https://www.example.com/docs/www": 0.15000000000000002,
+      "https://example.com/docs/shared": 0.15000000000000002,
+      "https://example.com/docs/b/child": 0.55
+    },
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/b"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null,
+              "score": 0.55
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs",
+              "score": 0.55
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 3,
+      "urlsSkipped": 6
+    }
+  },
+  {
+    "name": "scored-unnormalized",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "maxPages": 5,
+      "normalizeScores": false,
+      "scoreThreshold": 0.3
+    },
+    "scores": {
+      "https://example.com/docs/a": 0.4,
+      "https://example.com/docs/b": 0.4,
+      "https://example.com/docs/fail": 0.4,
+      "https://example.com/other": 0.4,
+      "https://example.com/manual.pdf": 0.4,
+      "https://www.example.com/docs/www": 0.4,
+      "https://example.com/docs/shared": 0.4,
+      "https://example.com/docs/a/child": 0.4,
+      "https://example.com/docs/b/child": 0.4
+    },
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/a/child",
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null,
+              "score": 0.4
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs",
+              "score": 0.4
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs",
+              "score": 0.4
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 5,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "scored-ties",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "maxPages": 3
+    },
+    "scores": {
+      "https://example.com/docs/a": 1,
+      "https://example.com/docs/b": 1,
+      "https://example.com/docs/fail": 1,
+      "https://example.com/other": 1,
+      "https://example.com/manual.pdf": 1,
+      "https://www.example.com/docs/www": 1,
+      "https://example.com/docs/shared": 1,
+      "https://example.com/docs/a/child": 1
+    },
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null,
+              "score": 1
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs",
+              "score": 1
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        }
+      ],
+      "pagesCrawled": 3,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "breadth-first",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/manual.pdf": {
+        "url": "https://example.com/manual.pdf",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/manual.pdf",
+          "links": []
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      },
+      "https://example.com/docs/a/child": {
+        "url": "https://example.com/docs/a/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other",
+            "https://example.com/manual.pdf",
+            "https://www.example.com/docs/www"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/a/child",
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/manual.pdf",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/manual.pdf",
+            "links": []
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/a/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/a/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 9,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "depth-zero",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 0
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        }
+      ],
+      "pagesCrawled": 1,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "depth-one",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 1
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/manual.pdf": {
+        "url": "https://example.com/manual.pdf",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/manual.pdf",
+          "links": []
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other",
+            "https://example.com/manual.pdf",
+            "https://www.example.com/docs/www"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/manual.pdf",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/manual.pdf",
+            "links": []
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 6,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "zero-pages",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "maxPages": 0
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {},
+    "expected": {
+      "batches": [],
+      "results": [],
+      "pagesCrawled": 0,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "one-page",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "maxPages": 1
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        }
+      ],
+      "pagesCrawled": 1,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "two-pages",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "maxPages": 2
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        }
+      ],
+      "pagesCrawled": 2,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "five-pages",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "maxPages": 5
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/a/child",
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 5,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "path-scope",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "restrictToStartPath": true
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      },
+      "https://example.com/docs/a/child": {
+        "url": "https://example.com/docs/a/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://www.example.com/docs/www"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/a/child",
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/a/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/a/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 7,
+      "urlsSkipped": 2
+    }
+  },
+  {
+    "name": "documents-outside-scope",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "restrictToStartPath": true,
+      "includeDocumentLinks": true
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/manual.pdf": {
+        "url": "https://example.com/manual.pdf",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/manual.pdf",
+          "links": []
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      },
+      "https://example.com/docs/a/child": {
+        "url": "https://example.com/docs/a/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/manual.pdf",
+            "https://www.example.com/docs/www"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/a/child",
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/manual.pdf",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/manual.pdf",
+            "links": []
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/a/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/a/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 8,
+      "urlsSkipped": 1
+    }
+  },
+  {
+    "name": "external",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "includeExternal": true
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/manual.pdf": {
+        "url": "https://example.com/manual.pdf",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/manual.pdf",
+          "links": []
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      },
+      "https://outside.com/ext": {
+        "url": "https://outside.com/ext",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://outside.com/ext",
+          "links": [
+            {
+              "href": "/outside-child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      },
+      "https://example.com/docs/a/child": {
+        "url": "https://example.com/docs/a/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      },
+      "https://outside.com/outside-child": {
+        "url": "https://outside.com/outside-child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://outside.com/outside-child",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other",
+            "https://example.com/manual.pdf",
+            "https://www.example.com/docs/www",
+            "https://outside.com/ext"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/a/child",
+            "https://example.com/docs/b/child",
+            "https://outside.com/outside-child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/manual.pdf",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/manual.pdf",
+            "links": []
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        },
+        {
+          "url": "https://outside.com/ext",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://outside.com/ext",
+            "links": [
+              {
+                "href": "/outside-child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/a/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/a/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://outside.com/outside-child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://outside.com/ext"
+            },
+            "redirectedUrl": "https://outside.com/outside-child",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 11,
+      "urlsSkipped": 1
+    }
+  },
+  {
+    "name": "include-paths",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "includePaths": [
+        "/docs/**"
+      ]
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {},
+    "expected": {
+      "batches": [],
+      "results": [],
+      "pagesCrawled": 0,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "exclude-paths",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "excludePaths": [
+        "/docs/a*"
+      ]
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/manual.pdf": {
+        "url": "https://example.com/manual.pdf",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/manual.pdf",
+          "links": []
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other",
+            "https://example.com/manual.pdf",
+            "https://www.example.com/docs/www"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/manual.pdf",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/manual.pdf",
+            "links": []
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 7,
+      "urlsSkipped": 1
+    }
+  },
+  {
+    "name": "score-threshold",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "scoreThreshold": 0.1
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        }
+      ],
+      "pagesCrawled": 1,
+      "urlsSkipped": 6
+    }
+  },
+  {
+    "name": "requested-formats",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3,
+      "crawlOptions": {
+        "formats": [
+          "text",
+          "links"
+        ],
+        "timeout": 1000
+      }
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/manual.pdf": {
+        "url": "https://example.com/manual.pdf",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/manual.pdf",
+          "links": []
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      },
+      "https://example.com/docs/a/child": {
+        "url": "https://example.com/docs/a/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "text",
+              "links",
+              "cleanHtml",
+              "markdown"
+            ],
+            "timeout": 1000
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other",
+            "https://example.com/manual.pdf",
+            "https://www.example.com/docs/www"
+          ],
+          "options": {
+            "formats": [
+              "text",
+              "links",
+              "cleanHtml",
+              "markdown"
+            ],
+            "timeout": 1000
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/a/child",
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "text",
+              "links",
+              "cleanHtml",
+              "markdown"
+            ],
+            "timeout": 1000
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/manual.pdf",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/manual.pdf",
+            "links": []
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/a/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/a/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 9,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "reverse-completion",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": true,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      },
+      "https://example.com/manual.pdf": {
+        "url": "https://example.com/manual.pdf",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/manual.pdf",
+          "links": []
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a/child": {
+        "url": "https://example.com/docs/a/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other",
+            "https://example.com/manual.pdf",
+            "https://www.example.com/docs/www"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/b/child",
+            "https://example.com/docs/a/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/manual.pdf",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/manual.pdf",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/a/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 9,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "seeds",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3
+    },
+    "scores": null,
+    "seeds": [
+      "https://example.com/docs/seed",
+      "https://example.com/docs/seed#x",
+      "invalid"
+    ],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs/seed": {
+        "url": "https://example.com/docs/seed",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/seed",
+          "links": [
+            {
+              "href": "/docs/seed-child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/seed-child": {
+        "url": "https://example.com/docs/seed-child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/seed-child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/manual.pdf": {
+        "url": "https://example.com/manual.pdf",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/manual.pdf",
+          "links": []
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      },
+      "https://example.com/docs/a/child": {
+        "url": "https://example.com/docs/a/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs/seed",
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/seed-child",
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other",
+            "https://example.com/manual.pdf",
+            "https://www.example.com/docs/www"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/a/child",
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs/seed",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs/seed",
+            "links": [
+              {
+                "href": "/docs/seed-child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/seed-child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs/seed"
+            },
+            "redirectedUrl": "https://example.com/docs/seed-child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/manual.pdf",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/manual.pdf",
+            "links": []
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/a/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/a/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 11,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "invalid-root",
+    "root": "invalid",
+    "options": {
+      "maxDepth": 3
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {},
+    "expected": {
+      "batches": [],
+      "results": [],
+      "pagesCrawled": 0,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "localhost",
+    "root": "http://localhost/",
+    "options": {
+      "maxDepth": 3
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {},
+    "expected": {
+      "batches": [],
+      "results": [],
+      "pagesCrawled": 0,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "redirect-host",
+    "root": "https://example.com/docs",
+    "options": {
+      "maxDepth": 3
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs": {
+        "url": "https://example.com/docs",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://redirect.example.net/docs",
+          "links": [
+            {
+              "href": "https://outside.com/ext"
+            },
+            {
+              "href": "/docs/a?utm_source=x#one"
+            },
+            {
+              "href": "/docs/a"
+            },
+            {
+              "href": "/docs/b"
+            },
+            {
+              "href": "/docs/fail"
+            },
+            {
+              "href": "/other"
+            },
+            {
+              "href": "/manual.pdf"
+            },
+            {
+              "href": "https://www.example.com/docs/www"
+            },
+            {
+              "href": "mailto:a@example.com"
+            },
+            {
+              "href": "https://redirect.example.net/docs/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/a": {
+        "url": "https://example.com/docs/a",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a",
+          "links": [
+            {
+              "href": "/docs"
+            },
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/a/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/b": {
+        "url": "https://example.com/docs/b",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b",
+          "links": [
+            {
+              "href": "/docs/shared"
+            },
+            {
+              "href": "/docs/b/child"
+            }
+          ]
+        }
+      },
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      },
+      "https://example.com/other": {
+        "url": "https://example.com/other",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/other",
+          "links": []
+        }
+      },
+      "https://example.com/manual.pdf": {
+        "url": "https://example.com/manual.pdf",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/manual.pdf",
+          "links": []
+        }
+      },
+      "https://www.example.com/docs/www": {
+        "url": "https://www.example.com/docs/www",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://www.example.com/docs/www",
+          "links": []
+        }
+      },
+      "https://redirect.example.net/docs/child": {
+        "url": "https://redirect.example.net/docs/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://redirect.example.net/docs/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/shared": {
+        "url": "https://example.com/docs/shared",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/shared",
+          "links": []
+        }
+      },
+      "https://example.com/docs/a/child": {
+        "url": "https://example.com/docs/a/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/a/child",
+          "links": []
+        }
+      },
+      "https://example.com/docs/b/child": {
+        "url": "https://example.com/docs/b/child",
+        "success": true,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/b/child",
+          "links": []
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/a",
+            "https://example.com/docs/b",
+            "https://example.com/docs/fail",
+            "https://example.com/other",
+            "https://example.com/manual.pdf",
+            "https://www.example.com/docs/www",
+            "https://redirect.example.net/docs/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        },
+        {
+          "urls": [
+            "https://example.com/docs/shared",
+            "https://example.com/docs/a/child",
+            "https://example.com/docs/b/child"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://redirect.example.net/docs",
+            "links": [
+              {
+                "href": "https://outside.com/ext"
+              },
+              {
+                "href": "/docs/a?utm_source=x#one"
+              },
+              {
+                "href": "/docs/a"
+              },
+              {
+                "href": "/docs/b"
+              },
+              {
+                "href": "/docs/fail"
+              },
+              {
+                "href": "/other"
+              },
+              {
+                "href": "/manual.pdf"
+              },
+              {
+                "href": "https://www.example.com/docs/www"
+              },
+              {
+                "href": "mailto:a@example.com"
+              },
+              {
+                "href": "https://redirect.example.net/docs/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/a",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/a",
+            "links": [
+              {
+                "href": "/docs"
+              },
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/a/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/b",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/b",
+            "links": [
+              {
+                "href": "/docs/shared"
+              },
+              {
+                "href": "/docs/b/child"
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        },
+        {
+          "url": "https://example.com/other",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/other",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/manual.pdf",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://example.com/manual.pdf",
+            "links": []
+          }
+        },
+        {
+          "url": "https://www.example.com/docs/www",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://www.example.com/docs/www",
+            "links": []
+          }
+        },
+        {
+          "url": "https://redirect.example.net/docs/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 1,
+              "parentUrl": "https://example.com/docs"
+            },
+            "redirectedUrl": "https://redirect.example.net/docs/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/shared",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/shared",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/a/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/a"
+            },
+            "redirectedUrl": "https://example.com/docs/a/child",
+            "links": []
+          }
+        },
+        {
+          "url": "https://example.com/docs/b/child",
+          "success": true,
+          "data": {
+            "metadata": {
+              "depth": 2,
+              "parentUrl": "https://example.com/docs/b"
+            },
+            "redirectedUrl": "https://example.com/docs/b/child",
+            "links": []
+          }
+        }
+      ],
+      "pagesCrawled": 10,
+      "urlsSkipped": 0
+    }
+  },
+  {
+    "name": "root-failure",
+    "root": "https://example.com/docs/fail",
+    "options": {
+      "maxDepth": 3
+    },
+    "scores": null,
+    "seeds": [],
+    "reverse": false,
+    "pages": {
+      "https://example.com/docs/fail": {
+        "url": "https://example.com/docs/fail",
+        "success": false,
+        "data": {
+          "metadata": {},
+          "redirectedUrl": "https://example.com/docs/fail",
+          "links": [
+            {
+              "href": "/docs/should-not-follow"
+            }
+          ]
+        },
+        "error": {
+          "code": "CRAWL_HTTP_ERROR",
+          "statusCode": 404,
+          "message": "fixture failure"
+        }
+      }
+    },
+    "expected": {
+      "batches": [
+        {
+          "urls": [
+            "https://example.com/docs/fail"
+          ],
+          "options": {
+            "formats": [
+              "links",
+              "cleanHtml",
+              "markdown"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "url": "https://example.com/docs/fail",
+          "success": false,
+          "data": {
+            "metadata": {
+              "depth": 0,
+              "parentUrl": null
+            },
+            "redirectedUrl": "https://example.com/docs/fail",
+            "links": [
+              {
+                "href": "/docs/should-not-follow"
+              }
+            ]
+          },
+          "error": {
+            "code": "CRAWL_HTTP_ERROR",
+            "statusCode": 404,
+            "message": "fixture failure"
+          }
+        }
+      ],
+      "pagesCrawled": 0,
+      "urlsSkipped": 0
+    }
+  }
+]

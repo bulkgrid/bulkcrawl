@@ -1,0 +1,812 @@
+[
+  {
+    "text": "",
+    "url": "https://fixture.example/",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/private",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/private",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/private/public",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/private/public",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/café",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/café",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/same",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "",
+    "url": "https://fixture.example/same",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/private",
+    "ua": "*",
+    "expected": {
+      "allowed": false,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/private",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/private/public",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/private/public",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/café",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/café",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/same",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /private\nAllow: /private/public\nCrawl-delay: 0.02",
+    "url": "https://fixture.example/same",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": 0.02
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/private",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/private",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/private/public",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/private/public",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/café",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/café",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/same",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /",
+    "url": "https://fixture.example/same",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/private",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/private",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/private/public",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/private/public",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/café",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/café",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/same",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /*.pdf$\nAllow: /ok.pdf",
+    "url": "https://fixture.example/same",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/private",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/private",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/private/public",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/private/public",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/x.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/x.pdf?q=1",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/ok.pdf",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/café",
+    "ua": "*",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/café",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "*",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/a%2fb",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": false,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/same",
+    "ua": "*",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  },
+  {
+    "text": "User-agent: *\nDisallow: /café\nDisallow: /a%2fb\nAllow: /same\nDisallow: /same",
+    "url": "https://fixture.example/same",
+    "ua": "Bot/1.0",
+    "expected": {
+      "allowed": true,
+      "delay": null
+    }
+  }
+]

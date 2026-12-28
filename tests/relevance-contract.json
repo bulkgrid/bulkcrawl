@@ -1,0 +1,514 @@
+[
+  {
+    "kind": "html",
+    "html": "",
+    "query": "fish",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 0,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "",
+    "query": "fish fish chips",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 0,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "",
+    "query": "",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 0,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "",
+    "query": "and the",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 0,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<h1>Fish recipes</h1><p>The fish recipes and chips</p><p>Potato chips only</p>",
+    "query": "fish",
+    "expected": {
+      "score": 1.0309605401906625,
+      "bodyScore": 1.0309605401906625,
+      "previewScore": 5.295815540797021,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<h1>Fish recipes</h1><p>The fish recipes and chips</p><p>Potato chips only</p>",
+    "query": "fish fish chips",
+    "expected": {
+      "score": 1.3276097736396475,
+      "bodyScore": 1.3276097736396475,
+      "previewScore": 5.295815540797021,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<h1>Fish recipes</h1><p>The fish recipes and chips</p><p>Potato chips only</p>",
+    "query": "",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 5.295815540797021,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<h1>Fish recipes</h1><p>The fish recipes and chips</p><p>Potato chips only</p>",
+    "query": "and the",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 5.295815540797021,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<title>Fish docs</title><meta name=\"description\" content=\"fish chips\"><main><div><p>Fish docs guides</p><p class=\"navigation\">Exclude these fish recipes</p></div><pre><code>Fish code reference</code></pre></main>",
+    "query": "fish",
+    "expected": {
+      "score": 0.13376361415485355,
+      "bodyScore": 0.13376361415485355,
+      "previewScore": 0.7183696957469209,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<title>Fish docs</title><meta name=\"description\" content=\"fish chips\"><main><div><p>Fish docs guides</p><p class=\"navigation\">Exclude these fish recipes</p></div><pre><code>Fish code reference</code></pre></main>",
+    "query": "fish fish chips",
+    "expected": {
+      "score": 0.13376361415485355,
+      "bodyScore": 0.13376361415485355,
+      "previewScore": 0.7183696957469209,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<title>Fish docs</title><meta name=\"description\" content=\"fish chips\"><main><div><p>Fish docs guides</p><p class=\"navigation\">Exclude these fish recipes</p></div><pre><code>Fish code reference</code></pre></main>",
+    "query": "",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 0.7183696957469209,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<title>Fish docs</title><meta name=\"description\" content=\"fish chips\"><main><div><p>Fish docs guides</p><p class=\"navigation\">Exclude these fish recipes</p></div><pre><code>Fish code reference</code></pre></main>",
+    "query": "and the",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 0.7183696957469209,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<nav><p>fish fish content still selected</p></nav><article><h2>Other words</h2></article>",
+    "query": "fish",
+    "expected": {
+      "score": 0.38463892274969663,
+      "bodyScore": 0.38463892274969663,
+      "previewScore": 0,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<nav><p>fish fish content still selected</p></nav><article><h2>Other words</h2></article>",
+    "query": "fish fish chips",
+    "expected": {
+      "score": 0.38463892274969663,
+      "bodyScore": 0.38463892274969663,
+      "previewScore": 0,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<nav><p>fish fish content still selected</p></nav><article><h2>Other words</h2></article>",
+    "query": "",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 0,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "html",
+    "html": "<nav><p>fish fish content still selected</p></nav><article><h2>Other words</h2></article>",
+    "query": "and the",
+    "expected": {
+      "score": 0,
+      "bodyScore": 0,
+      "previewScore": 0,
+      "aggregation": "mean"
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "fish",
+    "docs": [],
+    "expected": {
+      "tf": {},
+      "df": {},
+      "history": [],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "fish",
+    "docs": [
+      ""
+    ],
+    "expected": {
+      "tf": {},
+      "df": {},
+      "history": [
+        0
+      ],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "fish",
+    "docs": [
+      "fish fish food"
+    ],
+    "expected": {
+      "tf": {
+        "fish": 2,
+        "food": 1
+      },
+      "df": {
+        "fish": 1,
+        "food": 1
+      },
+      "history": [
+        2
+      ],
+      "coverage": 1,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "fish",
+    "docs": [
+      "fish food",
+      "chips food",
+      "fish chips food",
+      "other topic"
+    ],
+    "expected": {
+      "tf": {
+        "fish": 2,
+        "food": 3,
+        "chips": 2,
+        "other": 1,
+        "topic": 1
+      },
+      "df": {
+        "fish": 2,
+        "food": 3,
+        "chips": 2,
+        "other": 1,
+        "topic": 1
+      },
+      "history": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "coverage": 0.8355359433262848,
+      "consistency": 0.27777777777777773
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "fish chips",
+    "docs": [],
+    "expected": {
+      "tf": {},
+      "df": {},
+      "history": [],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "fish chips",
+    "docs": [
+      ""
+    ],
+    "expected": {
+      "tf": {},
+      "df": {},
+      "history": [
+        0
+      ],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "fish chips",
+    "docs": [
+      "fish fish food"
+    ],
+    "expected": {
+      "tf": {
+        "fish": 2,
+        "food": 1
+      },
+      "df": {
+        "fish": 1,
+        "food": 1
+      },
+      "history": [
+        2
+      ],
+      "coverage": 0.8660254037844386,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "fish chips",
+    "docs": [
+      "fish food",
+      "chips food",
+      "fish chips food",
+      "other topic"
+    ],
+    "expected": {
+      "tf": {
+        "fish": 2,
+        "food": 3,
+        "chips": 2,
+        "other": 1,
+        "topic": 1
+      },
+      "df": {
+        "fish": 2,
+        "food": 3,
+        "chips": 2,
+        "other": 1,
+        "topic": 1
+      },
+      "history": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "coverage": 0.8355359433262848,
+      "consistency": 0.27777777777777773
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "",
+    "docs": [],
+    "expected": {
+      "tf": {},
+      "df": {},
+      "history": [],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "",
+    "docs": [
+      ""
+    ],
+    "expected": {
+      "tf": {},
+      "df": {},
+      "history": [
+        0
+      ],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "",
+    "docs": [
+      "fish fish food"
+    ],
+    "expected": {
+      "tf": {
+        "fish": 2,
+        "food": 1
+      },
+      "df": {
+        "fish": 1,
+        "food": 1
+      },
+      "history": [
+        2
+      ],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "",
+    "docs": [
+      "fish food",
+      "chips food",
+      "fish chips food",
+      "other topic"
+    ],
+    "expected": {
+      "tf": {
+        "fish": 2,
+        "food": 3,
+        "chips": 2,
+        "other": 1,
+        "topic": 1
+      },
+      "df": {
+        "fish": 2,
+        "food": 3,
+        "chips": 2,
+        "other": 1,
+        "topic": 1
+      },
+      "history": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "coverage": 0,
+      "consistency": 0.27777777777777773
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "unrelated",
+    "docs": [],
+    "expected": {
+      "tf": {},
+      "df": {},
+      "history": [],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "unrelated",
+    "docs": [
+      ""
+    ],
+    "expected": {
+      "tf": {},
+      "df": {},
+      "history": [
+        0
+      ],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "unrelated",
+    "docs": [
+      "fish fish food"
+    ],
+    "expected": {
+      "tf": {
+        "fish": 2,
+        "food": 1
+      },
+      "df": {
+        "fish": 1,
+        "food": 1
+      },
+      "history": [
+        2
+      ],
+      "coverage": 0,
+      "consistency": 1
+    }
+  },
+  {
+    "kind": "statistics",
+    "query": "unrelated",
+    "docs": [
+      "fish food",
+      "chips food",
+      "fish chips food",
+      "other topic"
+    ],
+    "expected": {
+      "tf": {
+        "fish": 2,
+        "food": 3,
+        "chips": 2,
+        "other": 1,
+        "topic": 1
+      },
+      "df": {
+        "fish": 2,
+        "food": 3,
+        "chips": 2,
+        "other": 1,
+        "topic": 1
+      },
+      "history": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "coverage": 0,
+      "consistency": 0.27777777777777773
+    }
+  }
+]

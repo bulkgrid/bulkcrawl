@@ -1,0 +1,281 @@
+[
+  {
+    "interval": 0,
+    "actions": [
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 10
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 20
+      },
+      {
+        "domain": "b",
+        "delay": 0,
+        "duration": 5
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 0
+      }
+    ],
+    "starts": [
+      100000,
+      100010,
+      100030,
+      100035
+    ]
+  },
+  {
+    "interval": 0,
+    "actions": [
+      {
+        "domain": "a",
+        "delay": 0.0209,
+        "duration": 10
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 20
+      },
+      {
+        "domain": "b",
+        "delay": 0.0209,
+        "duration": 5
+      },
+      {
+        "domain": "a",
+        "delay": 0.0209,
+        "duration": 0
+      }
+    ],
+    "starts": [
+      100000,
+      100030,
+      100050,
+      100070
+    ]
+  },
+  {
+    "interval": 0,
+    "actions": [
+      {
+        "domain": "a",
+        "delay": 0.15,
+        "duration": 10
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 20
+      },
+      {
+        "domain": "b",
+        "delay": 0.15,
+        "duration": 5
+      },
+      {
+        "domain": "a",
+        "delay": 0.15,
+        "duration": 0
+      }
+    ],
+    "starts": [
+      100000,
+      100160,
+      100180,
+      100330
+    ]
+  },
+  {
+    "interval": 100,
+    "actions": [
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 10
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 20
+      },
+      {
+        "domain": "b",
+        "delay": 0,
+        "duration": 5
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 0
+      }
+    ],
+    "starts": [
+      100000,
+      100110,
+      100230,
+      100335
+    ]
+  },
+  {
+    "interval": 100,
+    "actions": [
+      {
+        "domain": "a",
+        "delay": 0.0209,
+        "duration": 10
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 20
+      },
+      {
+        "domain": "b",
+        "delay": 0.0209,
+        "duration": 5
+      },
+      {
+        "domain": "a",
+        "delay": 0.0209,
+        "duration": 0
+      }
+    ],
+    "starts": [
+      100000,
+      100130,
+      100250,
+      100355
+    ]
+  },
+  {
+    "interval": 100,
+    "actions": [
+      {
+        "domain": "a",
+        "delay": 0.15,
+        "duration": 10
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 20
+      },
+      {
+        "domain": "b",
+        "delay": 0.15,
+        "duration": 5
+      },
+      {
+        "domain": "a",
+        "delay": 0.15,
+        "duration": 0
+      }
+    ],
+    "starts": [
+      100000,
+      100260,
+      100380,
+      100530
+    ]
+  },
+  {
+    "interval": 25,
+    "actions": [
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 10
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 20
+      },
+      {
+        "domain": "b",
+        "delay": 0,
+        "duration": 5
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 0
+      }
+    ],
+    "starts": [
+      100000,
+      100035,
+      100080,
+      100110
+    ]
+  },
+  {
+    "interval": 25,
+    "actions": [
+      {
+        "domain": "a",
+        "delay": 0.0209,
+        "duration": 10
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 20
+      },
+      {
+        "domain": "b",
+        "delay": 0.0209,
+        "duration": 5
+      },
+      {
+        "domain": "a",
+        "delay": 0.0209,
+        "duration": 0
+      }
+    ],
+    "starts": [
+      100000,
+      100055,
+      100100,
+      100130
+    ]
+  },
+  {
+    "interval": 25,
+    "actions": [
+      {
+        "domain": "a",
+        "delay": 0.15,
+        "duration": 10
+      },
+      {
+        "domain": "a",
+        "delay": 0,
+        "duration": 20
+      },
+      {
+        "domain": "b",
+        "delay": 0.15,
+        "duration": 5
+      },
+      {
+        "domain": "a",
+        "delay": 0.15,
+        "duration": 0
+      }
+    ],
+    "starts": [
+      100000,
+      100185,
+      100230,
+      100380
+    ]
+  }
+]

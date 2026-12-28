@@ -1,0 +1,902 @@
+--- a/src/browser/config.rs
++++ b/src/browser/config.rs
+@@ -97,6 +97,7 @@
+ 
+     /// Avoid easy bot detection by setting `navigator.webdriver` to false
+     pub(crate) hidden: bool,
++    pub(crate) stealth: bool,
+ }
+ 
+ #[derive(Debug, Clone)]
+@@ -122,6 +123,7 @@
+     request_intercept: bool,
+     cache_enabled: bool,
+     hidden: bool,
++    stealth: bool,
+ }
+ 
+ impl BrowserConfig {
+@@ -158,6 +160,7 @@
+             request_intercept: false,
+             cache_enabled: true,
+             hidden: false,
++            stealth: false,
+         }
+     }
+ }
+@@ -323,6 +326,13 @@
+ 
+     pub fn disable_cache(mut self) -> Self {
+         self.cache_enabled = false;
++        self
++    }
++
++    /// Use isolated evaluation without Runtime/Log domain subscriptions.
++    /// Launch flags are supplied separately by the embedding crawler.
++    pub fn stealth(mut self, enabled: bool) -> Self {
++        self.stealth = enabled;
+         self
+     }
+ 
+@@ -362,6 +372,7 @@
+             request_intercept: self.request_intercept,
+             cache_enabled: self.cache_enabled,
+             hidden: self.hidden,
++            stealth: self.stealth,
+         })
+     }
+ }
+@@ -380,7 +391,7 @@
+             builder.arg(Arg::value("remote-debugging-port", self.port));
+         }
+ 
+-        if self.extensions.is_empty() {
++        if self.extensions.is_empty() && !self.stealth {
+             builder.arg(Arg::key("disable-extensions"));
+         } else {
+             builder.args(
+--- a/src/browser/mod.rs
++++ b/src/browser/mod.rs
+@@ -203,6 +203,7 @@
+             request_timeout: config.request_timeout,
+             request_intercept: config.request_intercept,
+             cache_enabled: config.cache_enabled,
++            stealth: config.stealth,
+         };
+ 
+         let fut = Handler::new(conn, rx, handler_config);
+@@ -380,8 +381,18 @@
+ 
+     /// Create a new browser page
+     pub async fn new_page(&self, params: impl Into<CreateTargetParams>) -> Result<Page> {
++        self.create_page(params.into(), false).await
++    }
++
++    /// Create a disposable page for reading the main document. Keep
++    /// network events but omit DevTools body storage, the utility world
++    /// and Performance and Log instrumentation on this target only.
++    pub async fn new_read_page(&self, params: CreateTargetParams) -> Result<Page> {
++        self.create_page(params, true).await
++    }
++
++    async fn create_page(&self, mut params: CreateTargetParams, read: bool) -> Result<Page> {
+         let (tx, rx) = oneshot_channel();
+-        let mut params = params.into();
+         if let Some(id) = self.browser_context.id() {
+             if params.browser_context_id.is_none() {
+                 params.browser_context_id = Some(id.clone());
+@@ -390,7 +401,7 @@
+ 
+         self.sender
+             .clone()
+-            .send(HandlerMessage::CreatePage(params, tx))
++            .send(HandlerMessage::CreatePage(params, tx, read))
+             .await?;
+ 
+         rx.await?
+--- a/src/cmd.rs
++++ b/src/cmd.rs
+@@ -94,8 +94,8 @@
+ pub struct CommandChain {
+     /// The commands to process: (method identifier, params)
+     cmds: VecDeque<(MethodId, serde_json::Value)>,
+-    /// The last issued command we currently waiting for its completion
+-    waiting: Option<(MethodId, Instant)>,
++    waiting: Vec<(MethodId, Instant)>,
++    parallel: bool,
+     /// The window a response after issuing a request must arrive
+     timeout: Duration,
+ }
+@@ -112,7 +112,8 @@
+     {
+         Self {
+             cmds: VecDeque::from_iter(cmds),
+-            waiting: None,
++            waiting: Vec::new(),
++            parallel: false,
+             timeout,
+         }
+     }
+@@ -122,33 +123,46 @@
+         self.cmds.push_back((method, params))
+     }
+ 
+-    /// Removes the waiting state if the identifier matches that of the last
+-    /// issued command
++    /// Only for independent initialization commands. Keep one outstanding
++    /// request per method because the target correlates replies by method.
++    pub(crate) fn parallel(mut self) -> Self {
++        self.parallel = true;
++        self
++    }
++
+     pub fn received_response(&mut self, identifier: &str) -> bool {
+-        if self.waiting.as_ref().map(|(c, _)| c.as_ref()) == Some(identifier) {
+-            self.waiting.take();
+-            true
+-        } else {
+-            false
+-        }
+-    }
+-
+-    /// Return the next command to process or `None` if done.
+-    /// If the response timeout an error is returned instead
++        if let Some(i) = self
++            .waiting
++            .iter()
++            .position(|(id, _)| id.as_ref() == identifier)
++        {
++            self.waiting.remove(i);
++            return true;
++        }
++        false
++    }
++
+     pub fn poll(&mut self, now: Instant) -> NextCommand {
+-        if let Some((cmd, deadline)) = self.waiting.as_ref() {
++        if let Some((cmd, deadline)) = self.waiting.first() {
+             if now > *deadline {
+                 tracing::error!(
+                     "Command {:?} exceeded deadline by {:?}",
+                     cmd,
+                     now - *deadline
+                 );
+-                Poll::Ready(Some(Err(DeadlineExceeded::new(now, *deadline))))
+-            } else {
+-                Poll::Pending
++                return Poll::Ready(Some(Err(DeadlineExceeded::new(now, *deadline))));
+             }
+-        } else if let Some((method, val)) = self.cmds.pop_front() {
+-            self.waiting = Some((method.clone(), now + self.timeout));
++            if !self.parallel
++                || self
++                    .cmds
++                    .front()
++                    .is_none_or(|(method, _)| self.waiting.iter().any(|(id, _)| id == method))
++            {
++                return Poll::Pending;
++            }
++        }
++        if let Some((method, val)) = self.cmds.pop_front() {
++            self.waiting.push((method.clone(), now + self.timeout));
+             Poll::Ready(Some(Ok((method, val))))
+         } else {
+             Poll::Ready(None)
+@@ -160,8 +174,54 @@
+     fn default() -> Self {
+         Self {
+             cmds: Default::default(),
+-            waiting: None,
++            waiting: Vec::new(),
++            parallel: false,
+             timeout: Duration::from_millis(REQUEST_TIMEOUT),
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn chain() -> CommandChain {
++        CommandChain::new(
++            ["A", "B", "A"].map(|m| (m.into(), serde_json::Value::Null)),
++            Duration::from_secs(1),
++        )
++    }
++
++    #[test]
++    fn parallel_init_waits_for_all_replies_and_serializes_duplicates() {
++        let now = Instant::now();
++        let mut cmds = chain().parallel();
++        for method in ["A", "B"] {
++            assert!(matches!(cmds.poll(now), Poll::Ready(Some(Ok((id, _)))) if id==method));
++        }
++        assert!(cmds.poll(now).is_pending());
++        assert!(cmds.received_response("B"));
++        assert!(!cmds.received_response("B"));
++        assert!(cmds.poll(now).is_pending());
++        assert!(cmds.received_response("A"));
++        assert!(matches!(cmds.poll(now), Poll::Ready(Some(Ok((id, _)))) if id=="A"));
++        assert!(cmds.poll(now).is_pending());
++        assert!(cmds.received_response("A"));
++        assert!(matches!(cmds.poll(now), Poll::Ready(None)));
++    }
++
++    #[test]
++    fn command_deadlines_survive_out_of_order_replies() {
++        let now = Instant::now();
++        let mut serial = chain();
++        assert!(serial.poll(now).is_ready());
++        assert!(serial.poll(now).is_pending());
++        let mut cmds = chain().parallel();
++        assert!(cmds.poll(now).is_ready());
++        assert!(cmds.poll(now).is_ready());
++        assert!(cmds.received_response("B"));
++        assert!(matches!(
++            cmds.poll(now + Duration::from_secs(2)),
++            Poll::Ready(Some(Err(_)))
++        ));
++    }
++}
+--- a/src/conn.rs
++++ b/src/conn.rs
+@@ -27,8 +27,6 @@
+     /// The identifier for a specific command
+     next_id: usize,
+     needs_flush: bool,
+-    /// The message that is currently being proceessed
+-    pending_flush: Option<MethodCall>,
+     _marker: PhantomData<T>,
+ }
+ 
+@@ -49,7 +47,6 @@
+             ws,
+             next_id: 0,
+             needs_flush: false,
+-            pending_flush: None,
+             _marker: Default::default(),
+         })
+     }
+@@ -81,23 +78,23 @@
+         Ok(id)
+     }
+ 
+-    /// flush any processed message and start sending the next over the conn
+-    /// sink
+-    fn start_send_next(&mut self, cx: &mut Context<'_>) -> Result<()> {
++    // Send commands already queued by the handler in FIFO order. Each still
++    // has its own WebSocket message and command id. Flush the group without
++    // waiting for another turn of the event loop, even for one command.
++    fn poll_send(&mut self, cx: &mut Context<'_>) -> Poll<Result<()>> {
++        while !self.pending_commands.is_empty() {
++            ready!(self.ws.poll_ready_unpin(cx))?;
++            let cmd = self.pending_commands.pop_front().unwrap();
++            tracing::trace!("Sending {:?}", cmd);
++            self.ws
++                .start_send_unpin(serde_json::to_string(&cmd)?.into())?;
++            self.needs_flush = true;
++        }
+         if self.needs_flush {
+-            if let Poll::Ready(Ok(())) = self.ws.poll_flush_unpin(cx) {
+-                self.needs_flush = false;
+-            }
++            ready!(self.ws.poll_flush_unpin(cx))?;
++            self.needs_flush = false;
+         }
+-        if self.pending_flush.is_none() && !self.needs_flush {
+-            if let Some(cmd) = self.pending_commands.pop_front() {
+-                tracing::trace!("Sending {:?}", cmd);
+-                let msg = serde_json::to_string(&cmd)?;
+-                self.ws.start_send_unpin(msg.into())?;
+-                self.pending_flush = Some(cmd);
+-            }
+-        }
+-        Ok(())
++        Poll::Ready(Ok(()))
+     }
+ }
+ 
+@@ -106,25 +103,9 @@
+ 
+     fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+         let pin = self.get_mut();
+-
+-        loop {
+-            // queue in the next message if not currently flushing
+-            if let Err(err) = pin.start_send_next(cx) {
+-                return Poll::Ready(Some(Err(err)));
+-            }
+-
+-            // send the message
+-            if let Some(call) = pin.pending_flush.take() {
+-                if pin.ws.poll_ready_unpin(cx).is_ready() {
+-                    pin.needs_flush = true;
+-                    // try another flush
+-                    continue;
+-                } else {
+-                    pin.pending_flush = Some(call);
+-                }
+-            }
+-
+-            break;
++        // Keep reading responses during write backpressure.
++        if let Poll::Ready(Err(err)) = pin.poll_send(cx) {
++            return Poll::Ready(Some(Err(err)));
+         }
+ 
+         // read from the ws
+--- a/src/handler/frame.rs
++++ b/src/handler/frame.rs
+@@ -212,7 +212,23 @@
+     }
+ 
+     /// The commands to execute in order to initialize this frame manager
+-    pub fn init_commands(timeout: Duration) -> CommandChain {
++    pub fn init_commands(timeout: Duration, stealth: bool) -> CommandChain {
++        if stealth {
++            let enable = page::EnableParams::default();
++            let tree = page::GetFrameTreeParams::default();
++            let lifecycle = page::SetLifecycleEventsEnabledParams::new(true);
++            return CommandChain::new(
++                vec![
++                    (enable.identifier(), serde_json::to_value(enable).unwrap()),
++                    (tree.identifier(), serde_json::to_value(tree).unwrap()),
++                    (
++                        lifecycle.identifier(),
++                        serde_json::to_value(lifecycle).unwrap(),
++                    ),
++                ],
++                timeout,
++            );
++        }
+         let enable = page::EnableParams::default();
+         let get_tree = page::GetFrameTreeParams::default();
+         let set_lifecycle = page::SetLifecycleEventsEnabledParams::new(true);
+--- a/src/handler/mod.rs
++++ b/src/handler/mod.rs
+@@ -196,13 +196,13 @@
+     fn on_response(&mut self, resp: Response) {
+         if let Some((req, method, _)) = self.pending_commands.remove(&resp.id) {
+             match req {
+-                PendingRequest::CreateTarget(tx) => {
++                PendingRequest::CreateTarget(tx, read) => {
+                     match to_command_response::<CreateTargetParams>(resp, method) {
+                         Ok(resp) => {
+                             if let Some(target) = self.targets.get_mut(&resp.target_id) {
+                                 // move the sender to the target that sends its page once
+                                 // initialized
+-                                target.set_initiator(tx);
++                                target.set_initiator(tx, read);
+                             } else {
+                                 // TODO can this even happen?
+                                 panic!("Created target not present")
+@@ -368,7 +368,12 @@
+     /// `CreateTargetParams` has finished loading (The `Target`'s `Page` is
+     /// ready and idle), the `Target` sends its newly created `Page` as response
+     /// to the initiator (`tx`) of the `CreateTargetParams` request.
+-    fn create_page(&mut self, params: CreateTargetParams, tx: OneshotSender<Result<Page>>) {
++    fn create_page(
++        &mut self,
++        params: CreateTargetParams,
++        tx: OneshotSender<Result<Page>>,
++        read: bool,
++    ) {
+         match url::Url::parse(&params.url) {
+             Ok(_) => {
+                 let method = params.identifier();
+@@ -377,7 +382,11 @@
+                         Ok(call_id) => {
+                             self.pending_commands.insert(
+                                 call_id,
+-                                (PendingRequest::CreateTarget(tx), method, Instant::now()),
++                                (
++                                    PendingRequest::CreateTarget(tx, read),
++                                    method,
++                                    Instant::now(),
++                                ),
+                             );
+                         }
+                         Err(err) => {
+@@ -437,6 +446,7 @@
+                 viewport: self.config.viewport.clone(),
+                 request_intercept: self.config.request_intercept,
+                 cache_enabled: self.config.cache_enabled,
++                stealth: self.config.stealth,
+             },
+             browser_ctx,
+         );
+@@ -489,7 +499,7 @@
+         for call in timed_out {
+             if let Some((req, _, _)) = self.pending_commands.remove(&call) {
+                 match req {
+-                    PendingRequest::CreateTarget(tx) => {
++                    PendingRequest::CreateTarget(tx, _) => {
+                         let _ = tx.send(Err(CdpError::Timeout));
+                     }
+                     PendingRequest::GetTargets(tx) => {
+@@ -543,8 +553,8 @@
+                     HandlerMessage::CloseBrowser(tx) => {
+                         pin.submit_close(tx, now);
+                     }
+-                    HandlerMessage::CreatePage(params, tx) => {
+-                        pin.create_page(params, tx);
++                    HandlerMessage::CreatePage(params, tx, read) => {
++                        pin.create_page(params, tx, read);
+                     }
+                     HandlerMessage::GetPages(tx) => {
+                         let pages: Vec<_> = pin
+@@ -669,6 +679,8 @@
+     pub request_intercept: bool,
+     /// Whether to enable cache
+     pub cache_enabled: bool,
++    /// Disable runtime event subscriptions and evaluate in isolated worlds.
++    pub stealth: bool,
+ }
+ 
+ impl Default for HandlerConfig {
+@@ -681,6 +693,7 @@
+             request_timeout: Duration::from_millis(REQUEST_TIMEOUT),
+             request_intercept: false,
+             cache_enabled: true,
++            stealth: false,
+         }
+     }
+ }
+@@ -730,7 +743,7 @@
+ enum PendingRequest {
+     /// A Request to create a new `Target` that results in the creation of a
+     /// `Page` that represents a browser page.
+-    CreateTarget(OneshotSender<Result<Page>>),
++    CreateTarget(OneshotSender<Result<Page>>, bool),
+     /// A Request to fetch old `Target`s created before connection
+     GetTargets(OneshotSender<Result<Vec<TargetInfo>>>),
+     /// A Request to navigate a specific `Target`.
+@@ -754,7 +767,7 @@
+ // TODO rename to BrowserMessage
+ #[derive(Debug)]
+ pub(crate) enum HandlerMessage {
+-    CreatePage(CreateTargetParams, OneshotSender<Result<Page>>),
++    CreatePage(CreateTargetParams, OneshotSender<Result<Page>>, bool),
+     FetchTargets(OneshotSender<Result<Vec<TargetInfo>>>),
+     InsertContext(BrowserContext),
+     DisposeContext(BrowserContext),
+--- a/src/handler/network.rs
++++ b/src/handler/network.rs
+@@ -6,7 +6,8 @@
+ use chromiumoxide_cdp::cdp::browser_protocol::network::{
+     EmulateNetworkConditionsParams, EventLoadingFailed, EventLoadingFinished,
+     EventRequestServedFromCache, EventRequestWillBeSent, EventResponseReceived, Headers,
+-    InterceptionId, RequestId, Response, SetCacheDisabledParams, SetExtraHttpHeadersParams,
++    InterceptionId, RequestId, ResourceType, Response, SetCacheDisabledParams,
++    SetExtraHttpHeadersParams,
+ };
+ use chromiumoxide_cdp::cdp::browser_protocol::{
+     network::EnableParams, security::SetIgnoreCertificateErrorsParams,
+@@ -56,8 +57,12 @@
+         }
+     }
+ 
+-    pub fn init_commands(&self) -> CommandChain {
+-        let enable = EnableParams::default();
++    pub fn init_commands(&self, read: bool) -> CommandChain {
++        let mut enable = EnableParams::default();
++        if read {
++            enable.max_total_buffer_size = Some(0);
++            enable.max_resource_buffer_size = Some(0);
++        }
+         let cmds = if self.ignore_httpserrors {
+             let ignore = SetIgnoreCertificateErrorsParams::new(true);
+             vec![
+@@ -133,7 +138,12 @@
+     }
+ 
+     pub fn on_fetch_request_paused(&mut self, event: &EventRequestPaused) {
+-        if !self.user_request_interception_enabled && self.protocol_request_interception_enabled {
++        // Explicit Fetch listeners (including the download guard) own their
++        // pauses. No NetworkManager request will take these IDs in that mode.
++        if !self.protocol_request_interception_enabled {
++            return;
++        }
++        if !self.user_request_interception_enabled {
+             self.push_cdp_request(ContinueRequestParams::new(event.request_id.clone()))
+         }
+         if let Some(network_id) = event.network_id.as_ref() {
+@@ -191,6 +201,15 @@
+ 
+     /// Request interception doesn't happen for data URLs with Network Service.
+     pub fn on_request_will_be_sent(&mut self, event: &EventRequestWillBeSent) {
++        // The frame manager only needs the document that loaded each frame.
++        // An asset must not replace its response or copy its headers into a
++        // redirect chain. Keep the full flow for authentication/interception.
++        // Raw CDP subscribers receive all events independently in Target.
++        if !self.protocol_request_interception_enabled
++            && matches!(&event.r#type, Some(kind) if *kind != ResourceType::Document)
++        {
++            return;
++        }
+         if self.protocol_request_interception_enabled && !event.request.url.starts_with("data:") {
+             if let Some(interception_id) = self
+                 .request_id_to_interception_id
+--- a/src/handler/page.rs
++++ b/src/handler/page.rs
+@@ -46,13 +46,24 @@
+ }
+ 
+ impl PageHandle {
++    #[allow(dead_code)]
+     pub fn new(target_id: TargetId, session_id: SessionId, opener_id: Option<TargetId>) -> Self {
++        Self::new_with_stealth(target_id, session_id, opener_id, false)
++    }
++
++    pub(crate) fn new_with_stealth(
++        target_id: TargetId,
++        session_id: SessionId,
++        opener_id: Option<TargetId>,
++        stealth: bool,
++    ) -> Self {
+         let (commands, rx) = channel(1);
+         let page = PageInner {
+             target_id,
+             session_id,
+             opener_id,
+             sender: commands,
++            stealth,
+         };
+         Self {
+             rx: rx.fuse(),
+@@ -71,6 +82,7 @@
+     session_id: SessionId,
+     opener_id: Option<TargetId>,
+     sender: Sender<TargetMessage>,
++    pub(crate) stealth: bool,
+ }
+ 
+ impl PageInner {
+@@ -325,7 +337,9 @@
+         evaluate: impl Into<CallFunctionOnParams>,
+     ) -> Result<EvaluationResult> {
+         let mut evaluate = evaluate.into();
+-        if evaluate.execution_context_id.is_none() {
++        if evaluate.execution_context_id.is_none()
++            && (!self.stealth || evaluate.object_id.is_none())
++        {
+             evaluate.execution_context_id = self.execution_context().await?;
+         }
+         if evaluate.await_promise.is_none() {
+@@ -373,6 +387,32 @@
+         frame_id: Option<FrameId>,
+         dom_world: DOMWorldKind,
+     ) -> Result<Option<ExecutionContextId>> {
++        if self.stealth {
++            use chromiumoxide_cdp::cdp::browser_protocol::page::{
++                CreateIsolatedWorldParams, GetFrameTreeParams,
++            };
++            let frame = match frame_id {
++                Some(frame) => frame,
++                None => {
++                    self.execute(GetFrameTreeParams::default())
++                        .await?
++                        .result
++                        .frame_tree
++                        .frame
++                        .id
++                }
++            };
++            // Resolve the current world after each navigation without Runtime.enable.
++            let params = CreateIsolatedWorldParams::builder()
++                .frame_id(frame)
++                .world_name("utility")
++                .grant_univeral_access(true)
++                .build()
++                .unwrap();
++            return Ok(Some(
++                self.execute(params).await?.result.execution_context_id,
++            ));
++        }
+         let (tx, rx) = oneshot_channel();
+         self.sender
+             .clone()
+--- a/src/handler/target.rs
++++ b/src/handler/target.rs
+@@ -92,6 +92,7 @@
+     wait_for_frame_navigation: Vec<Sender<ArcHttpRequest>>,
+     /// The sender who requested the page.
+     initiator: Option<Sender<Result<Page>>>,
++    read: bool,
+ }
+ 
+ impl Target {
+@@ -119,6 +120,7 @@
+             queued_events: Default::default(),
+             event_listeners: Default::default(),
+             initiator: None,
++            read: false,
+             browser_context,
+         }
+     }
+@@ -162,8 +164,12 @@
+     fn create_page(&mut self) {
+         if self.page.is_none() {
+             if let Some(session) = self.session_id.clone() {
+-                let handle =
+-                    PageHandle::new(self.target_id().clone(), session, self.opener_id().cloned());
++                let handle = PageHandle::new_with_stealth(
++                    self.target_id().clone(),
++                    session,
++                    self.opener_id().cloned(),
++                    self.config.stealth,
++                );
+                 self.page = Some(handle);
+             }
+         }
+@@ -328,6 +334,7 @@
+             TargetInit::AttachToTarget => {
+                 self.init_state = TargetInit::InitializingFrame(FrameManager::init_commands(
+                     self.config.request_timeout,
++                    self.config.stealth,
+                 ));
+                 let params = AttachToTargetParams::builder()
+                     .target_id(self.target_id().clone())
+@@ -345,13 +352,16 @@
+                 if let Poll::Ready(poll) = cmds.poll(now) {
+                     return match poll {
+                         None => {
+-                            if let Some(isolated_world_cmds) =
+-                                self.frame_manager.ensure_isolated_world(UTILITY_WORLD_NAME)
++                            if let Some(isolated_world_cmds) = (!self.config.stealth && !self.read)
++                                .then(|| {
++                                    self.frame_manager.ensure_isolated_world(UTILITY_WORLD_NAME)
++                                })
++                                .flatten()
+                             {
+                                 *cmds = isolated_world_cmds;
+                             } else {
+                                 self.init_state = TargetInit::InitializingNetwork(
+-                                    self.network_manager.init_commands(),
++                                    self.network_manager.init_commands(self.read).parallel(),
+                                 );
+                             }
+                             self.poll(cx, now)
+@@ -373,9 +383,13 @@
+                     cx,
+                     now,
+                     cmds,
+-                    TargetInit::InitializingPage(Self::page_init_commands(
+-                        self.config.request_timeout
+-                    ))
++                    TargetInit::InitializingPage(
++                        Self::page_init_commands(
++                            self.config.request_timeout,
++                            self.config.stealth || self.read
++                        )
++                        .parallel()
++                    )
+                 );
+             }
+             TargetInit::InitializingPage(cmds) => {
+@@ -386,7 +400,7 @@
+                     cmds,
+                     match self.config.viewport.as_ref() {
+                         Some(viewport) => TargetInit::InitializingEmulation(
+-                            self.emulation_manager.init_commands(viewport)
++                            self.emulation_manager.init_commands(viewport).parallel()
+                         ),
+                         None => TargetInit::Initialized,
+                     }
+@@ -564,17 +578,24 @@
+ 
+     /// Set the sender half of the channel who requested the creation of this
+     /// target
+-    pub fn set_initiator(&mut self, tx: Sender<Result<Page>>) {
++    pub fn set_initiator(&mut self, tx: Sender<Result<Page>>, read: bool) {
+         self.initiator = Some(tx);
+-    }
+-
+-    pub(crate) fn page_init_commands(timeout: Duration) -> CommandChain {
++        self.read = read;
++    }
++
++    pub(crate) fn page_init_commands(timeout: Duration, skip_diagnostics: bool) -> CommandChain {
+         let attach = SetAutoAttachParams::builder()
+             .flatten(true)
+             .auto_attach(true)
+             .wait_for_debugger_on_start(true)
+             .build()
+             .unwrap();
++        if skip_diagnostics {
++            return CommandChain::new(
++                vec![(attach.identifier(), serde_json::to_value(attach).unwrap())],
++                timeout,
++            );
++        }
+         let enable_performance = performance::EnableParams::default();
+         let enable_log = cdplog::EnableParams::default();
+         CommandChain::new(
+@@ -602,6 +623,7 @@
+     pub viewport: Option<Viewport>,
+     pub request_intercept: bool,
+     pub cache_enabled: bool,
++    pub stealth: bool,
+ }
+ 
+ impl Default for TargetConfig {
+@@ -612,6 +634,7 @@
+             viewport: Default::default(),
+             request_intercept: false,
+             cache_enabled: true,
++            stealth: false,
+         }
+     }
+ }
+--- a/src/listeners.rs
++++ b/src/listeners.rs
+@@ -10,6 +10,8 @@
+ 
+ use chromiumoxide_cdp::cdp::{Event, EventKind, IntoEventKind};
+ use chromiumoxide_types::MethodId;
++
++type Filter = fn(&dyn Event) -> bool;
+ 
+ /// All the currently active listeners
+ #[derive(Debug, Default)]
+@@ -25,11 +27,13 @@
+             listener,
+             method,
+             kind,
++            filter,
+         } = req;
+         let subs = self.listeners.entry(method).or_default();
+         subs.push(EventListener {
+             listener,
+             kind,
++            filter,
+             queued_events: Default::default(),
+         });
+     }
+@@ -37,10 +41,20 @@
+     /// Queue in a event that should be send to all listeners
+     pub fn start_send<T: Event>(&mut self, event: T) {
+         if let Some(subscriptions) = self.listeners.get_mut(&T::method_id()) {
+-            let event: Arc<dyn Event> = Arc::new(event);
+-            subscriptions
+-                .iter_mut()
+-                .for_each(|sub| sub.start_send(Arc::clone(&event)));
++            // Reject irrelevant events before allocating an Arc or waking
++            // the consumer. A second listener may still want the full stream.
++            if let [sub] = subscriptions.as_mut_slice() {
++                if sub.filter.is_none_or(|accept| accept(&event)) {
++                    sub.start_send(Arc::new(event));
++                }
++            } else if !subscriptions.is_empty() {
++                let event: Arc<dyn Event> = Arc::new(event);
++                for sub in subscriptions {
++                    if sub.filter.is_none_or(|accept| accept(event.as_ref())) {
++                        sub.start_send(Arc::clone(&event));
++                    }
++                }
++            }
+         }
+     }
+ 
+@@ -99,14 +113,21 @@
+     listener: UnboundedSender<Arc<dyn Event>>,
+     method: MethodId,
+     kind: EventKind,
++    filter: Option<Filter>,
+ }
+ 
+ impl EventListenerRequest {
++    pub(crate) fn filtered(mut self, filter: Filter) -> Self {
++        self.filter = Some(filter);
++        self
++    }
++
+     pub fn new<T: IntoEventKind>(listener: UnboundedSender<Arc<dyn Event>>) -> Self {
+         Self {
+             listener,
+             method: T::method_id(),
+             kind: T::event_kind(),
++            filter: None,
+         }
+     }
+ }
+@@ -128,6 +149,7 @@
+     queued_events: VecDeque<Arc<dyn Event>>,
+     /// For what kind of event this event is for
+     kind: EventKind,
++    filter: Option<Filter>,
+ }
+ 
+ impl EventListener {
+@@ -259,6 +281,33 @@
+         assert_eq!(&*next, &event);
+     }
+ 
++    #[test]
++    fn filter_is_local_to_a_subscription() {
++        let mut listeners = EventListeners::default();
++        let (filtered, _one) = futures::channel::mpsc::unbounded();
++        let (all, _both) = futures::channel::mpsc::unbounded();
++        let request = EventListenerRequest::new::<EventAnimationCanceled>(filtered);
++        listeners.add_listener(request.filtered(|e| {
++            e.as_any()
++                .downcast_ref::<EventAnimationCanceled>()
++                .unwrap()
++                .id
++                == "keep"
++        }));
++        let send = |l: &mut EventListeners, id: &str| {
++            l.start_send(EventAnimationCanceled { id: id.into() });
++        };
++        send(&mut listeners, "skip");
++        send(&mut listeners, "keep");
++        listeners.add_listener(EventListenerRequest::new::<EventAnimationCanceled>(all));
++        send(&mut listeners, "skip");
++        send(&mut listeners, "keep");
++        send(&mut listeners, "skip");
++        let subs = &listeners.listeners[&EventAnimationCanceled::method_id()];
++        assert_eq!(subs[0].queued_events.len(), 2);
++        assert_eq!(subs[1].queued_events.len(), 3);
++    }
++
+     #[tokio::test]
+     async fn event_listeners() {
+         let (tx, rx) = futures::channel::mpsc::unbounded();
+@@ -272,6 +321,7 @@
+             method: EventAnimationCanceled::method_id(),
+             kind: EventAnimationCanceled::event_kind(),
+             listener: tx,
++            filter: None,
+         });
+ 
+         listeners.start_send(event.clone());
+--- a/src/page.rs
++++ b/src/page.rs
+@@ -11,8 +11,8 @@
+     SetTimezoneOverrideParams,
+ };
+ use chromiumoxide_cdp::cdp::browser_protocol::network::{
+-    Cookie, CookieParam, DeleteCookiesParams, GetCookiesParams, SetCookiesParams,
+-    SetUserAgentOverrideParams,
++    Cookie, CookieParam, DeleteCookiesParams, EventResponseReceived, GetCookiesParams,
++    ResourceType, SetCookiesParams, SetUserAgentOverrideParams,
+ };
+ use chromiumoxide_cdp::cdp::browser_protocol::page::*;
+ use chromiumoxide_cdp::cdp::browser_protocol::performance::{GetMetricsParams, Metric};
+@@ -323,6 +323,24 @@
+         Ok(EventStream::new(rx))
+     }
+ 
++    /// Receive document responses, including redirects and subframes. Keep
++    /// scripts, images and XHRs out of the navigation consumer's queue.
++    pub async fn document_responses(&self) -> Result<EventStream<EventResponseReceived>> {
++        let (tx, rx) = unbounded();
++        let request = EventListenerRequest::new::<EventResponseReceived>(tx).filtered(|event| {
++            event
++                .as_any()
++                .downcast_ref::<EventResponseReceived>()
++                .is_some_and(|ev| ev.r#type == ResourceType::Document)
++        });
++        self.inner
++            .sender()
++            .clone()
++            .send(TargetMessage::AddEventListener(request))
++            .await?;
++        Ok(EventStream::new(rx))
++    }
++
+     pub async fn expose_function(
+         &self,
+         name: impl Into<String>,
+@@ -1221,6 +1239,11 @@
+         self.inner.evaluate_function(evaluate).await
+     }
+ 
++    /// Whether this page uses isolated evaluation without Runtime subscriptions.
++    pub fn is_stealth(&self) -> bool {
++        self.inner.stealth
++    }
++
+     /// Returns the default execution context identifier of this page that
+     /// represents the context for JavaScript execution.
+     pub async fn execution_context(&self) -> Result<Option<ExecutionContextId>> {

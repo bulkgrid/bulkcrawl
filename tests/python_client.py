@@ -1,0 +1,99 @@
+"""Use the installed distribution, including both sync and async transports."""
+
+import asyncio
+import os
+import sys
+
+from bulkcrawl import (
+    APIError,
+    AsyncBulkcrawlCloud,
+    AsyncSelfHosted,
+    BulkcrawlCloud,
+    BulkcrawlError,
+    SelfHosted,
+    WaitTimeout,
+)
+
+base = os.environ["BULKCRAWL_FIXTURE_URL"]
+server = os.environ["BULKCRAWL_TEST_URL"]
+target = {"url": base + "/docs", "options": {"browser": "never", "stealth": False}}
+
+
+def check_sync():
+    with SelfHosted(server) as local, BulkcrawlCloud(base_url=base) as api:
+        assert local.health()["status"] == "ok"
+        assert "Inventory" in local.scrape(target)["data"]["markdown"]["content"]
+        assert len(local.crawl(dict(target, maxPages=2, maxDepth=1))["pages"]) == 2
+        try:
+            local.map({"url": base})
+            raise AssertionError("map must be public only")
+        except APIError as exc:
+            assert exc.status_code == 403
+        assert api.crawl({"urls": [base]})["id"] == "run"
+        assert api.map({"url": base})["status"] == "pending"
+        assert api.deep_crawl({"url": base})["status"] == "pending"
+        api.extract({"urls": [base], "query": "title", "schema": {"type": "object"}})
+        assert api.wait_for_run("run")["status"] == "completed"
+        for state in ("failed", "cancelled"):
+            assert api.wait_for_run(state)["status"] == state
+        assert api.list_results("run", page=2, limit=1)["results"][0]["id"] == "a/b"
+        assert api.get_result_content("run", "a/b") == "# Inventory 🦀"
+        assert api.cancel_run("run")["success"]
+        try:
+            api.wait_for_run("pending", timeout=0.1, interval=0.01)
+            raise AssertionError("poll should time out")
+        except WaitTimeout as exc:
+            assert exc.run_id == "pending"
+        for name, status in [("moved", 307), ("limited", 429)]:
+            try:
+                api.get_run(name)
+                raise AssertionError("expected HTTP error")
+            except APIError as exc:
+                assert exc.status_code == status and os.environ["BULKGRID_API_KEY"] not in str(exc)
+                if status == 429:
+                    assert exc.request_id == "abc" and exc.retry_after == "3"
+        for name, error in [("bad", BulkcrawlError), ("..", ValueError)]:
+            try:
+                api.get_run(name)
+                raise AssertionError("expected invalid data")
+            except error:
+                pass
+    for url in ["http://example.org", "https://a:b@example.org", "https://example.org/a"]:
+        try:
+            BulkcrawlCloud(base_url=url)
+            raise AssertionError("expected invalid URL")
+        except ValueError:
+            pass
+
+
+async def check_async():
+    assert "bulkcrawl._native" not in sys.modules
+    from bulkcrawl import bulkcrawl
+    client = bulkcrawl()
+    try:
+        page = await client.crawlUrl(target["url"], {"httpOnly": True, "useHttp": True, "formats": ["markdown"]})
+        assert "Inventory" in page["data"]["markdown"]["content"]
+    finally:
+        await client.close()
+    async with AsyncSelfHosted(server) as local, AsyncBulkcrawlCloud(base_url=base) as api:
+        assert (await local.health())["status"] == "ok"
+        assert (await local.scrape(target))["success"]
+        assert len((await local.crawl(dict(target, maxPages=2, maxDepth=1)))["pages"]) == 2
+        assert (await api.crawl({"urls": [base]}))["id"] == "run"
+        assert (await api.map({"url": base}))["status"] == "pending"
+        await api.deep_crawl({"url": base})
+        await api.extract({"urls": [base], "query": "title", "schema": {"type": "object"}})
+        assert (await api.wait_for_run("run"))["status"] == "completed"
+        assert (await api.list_results("run", page=2, limit=1))["total"] == 2
+        assert (await api.get_result_content("run", "a/b")) == "# Inventory 🦀"
+        assert (await api.cancel_run("run"))["success"]
+        try:
+            await api.wait_for_run("pending", timeout=0.1, interval=0.01)
+            raise AssertionError("poll should time out")
+        except WaitTimeout:
+            pass
+
+
+check_sync()
+asyncio.run(check_async())
+print("Python SDK checks passed")

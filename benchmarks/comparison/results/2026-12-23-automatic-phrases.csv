@@ -1,0 +1,541 @@
+mode,round,crawler,site,usable,shared,reference,output,overlap,status,reported,headings,matched_headings,links,matched_links,pre,matched_pre
+sequential,1,Bulkcrawl,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,12,0,0
+sequential,1,Bulkcrawl,www.spacex.com,1,1,603,437,401,200,1,12,11,1,0,0,0
+sequential,1,Bulkcrawl,ng-bootstrap.github.io,1,0,552,797,517,200,1,18,12,12,12,0,0
+sequential,1,Bulkcrawl,www.jsdelivr.com,1,1,184,816,175,200,1,4,4,17,17,2,2
+sequential,1,Bulkcrawl,ec.europa.eu,1,1,919,1307,821,200,1,2,2,6,2,0,0
+sequential,1,Bulkcrawl,climateactiontracker.org,1,1,98,234,94,200,1,6,6,45,45,0,0
+sequential,1,Bulkcrawl,clinicaltrials.gov,1,0,6750,16,0,200,1,12,0,27,0,0,0
+sequential,1,Bulkcrawl,www.practicesoftwaretesting.com,1,1,191,156,110,200,1,17,17,10,1,0,0
+sequential,1,Bulkcrawl,fakestoreapi.com,1,0,1100,1321,872,200,1,82,82,23,22,9,9
+sequential,1,Bulkcrawl,rickandmortyapi.com,1,1,101,101,33,200,1,7,1,16,2,0,0
+sequential,1,Bulkcrawl,vuetifyjs.com,1,0,3014,3028,2962,200,1,35,35,63,62,3,3
+sequential,1,Bulkcrawl,docs.swift.org,1,1,8765,8847,8765,200,1,32,32,60,60,60,60
+sequential,1,Bulkcrawl,petstore.swagger.io,1,1,268,282,258,200,1,5,5,29,29,3,1
+sequential,1,Bulkcrawl,webscraper.io,1,1,178,280,178,200,1,12,12,6,6,0,0
+sequential,1,Bulkcrawl,start.spring.io,1,1,50,64,46,200,1,0,0,2,2,0,0
+sequential,1,Bulkcrawl,www.demoblaze.com,1,1,391,479,391,200,1,18,18,9,9,0,0
+sequential,1,Bulkcrawl,react-shopping-cart-67954.firebaseapp.com,1,1,263,255,185,200,1,1,1,1,1,0,0
+sequential,1,Bulkcrawl,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+sequential,1,Bulkcrawl,www.energy-charts.info,1,1,1327,1552,778,200,1,3,2,9,9,0,0
+sequential,1,Bulkcrawl,www.kaggle.com,1,0,1040,1406,226,200,1,10,4,63,10,0,0
+sequential,1,Firecrawl Local,start.spring.io,1,1,50,0,0,200,1,0,0,2,0,0,0
+sequential,1,Firecrawl Local,www.demoblaze.com,1,1,391,437,391,200,1,18,18,9,9,0,0
+sequential,1,Firecrawl Local,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+sequential,1,Firecrawl Local,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+sequential,1,Firecrawl Local,www.energy-charts.info,1,1,1327,444,124,200,1,3,1,9,9,0,0
+sequential,1,Firecrawl Local,www.kaggle.com,1,0,1040,1043,353,200,1,10,4,63,10,0,0
+sequential,1,Firecrawl Local,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,0,0,0
+sequential,1,Firecrawl Local,www.spacex.com,1,1,603,478,400,200,1,12,10,1,0,0,0
+sequential,1,Firecrawl Local,ng-bootstrap.github.io,1,0,552,646,522,200,1,18,12,12,5,0,0
+sequential,1,Firecrawl Local,www.jsdelivr.com,1,1,184,809,175,200,1,4,4,17,17,2,2
+sequential,1,Firecrawl Local,ec.europa.eu,1,1,919,1434,860,200,1,2,2,6,6,0,0
+sequential,1,Firecrawl Local,climateactiontracker.org,1,1,98,49,27,200,1,6,3,45,41,0,0
+sequential,1,Firecrawl Local,clinicaltrials.gov,0,0,6750,16,0,200,0,12,0,27,0,0,0
+sequential,1,Firecrawl Local,www.practicesoftwaretesting.com,1,1,191,115,57,200,1,17,17,10,1,0,0
+sequential,1,Firecrawl Local,fakestoreapi.com,1,0,1100,1371,989,200,1,82,82,23,3,9,9
+sequential,1,Firecrawl Local,rickandmortyapi.com,1,1,101,101,36,200,1,7,1,16,1,0,0
+sequential,1,Firecrawl Local,vuetifyjs.com,1,0,3014,3015,2986,200,1,35,35,63,26,3,1
+sequential,1,Firecrawl Local,docs.swift.org,1,1,8765,8336,8242,200,1,32,32,60,58,60,60
+sequential,1,Firecrawl Local,petstore.swagger.io,1,1,268,302,263,200,1,5,5,29,29,3,1
+sequential,1,Firecrawl Local,webscraper.io,1,1,178,284,178,200,1,12,12,6,6,0,0
+sequential,1,Crawl4AI,www.practicesoftwaretesting.com,1,1,191,158,50,200,1,17,8,10,1,0,0
+sequential,1,Crawl4AI,fakestoreapi.com,0,0,1100,0,0,200,0,82,0,23,0,9,0
+sequential,1,Crawl4AI,rickandmortyapi.com,1,1,101,19,3,200,1,7,1,16,0,0,0
+sequential,1,Crawl4AI,vuetifyjs.com,0,0,3014,0,0,200,0,35,0,63,0,3,0
+sequential,1,Crawl4AI,docs.swift.org,1,1,8765,27,0,200,1,32,0,60,0,60,0
+sequential,1,Crawl4AI,petstore.swagger.io,1,1,268,36,0,200,1,5,0,29,1,3,0
+sequential,1,Crawl4AI,webscraper.io,1,1,178,401,178,200,1,12,12,6,6,0,0
+sequential,1,Crawl4AI,start.spring.io,1,1,50,14,3,200,1,0,0,2,2,0,0
+sequential,1,Crawl4AI,www.demoblaze.com,1,1,391,96,0,200,1,18,0,9,0,0,0
+sequential,1,Crawl4AI,react-shopping-cart-67954.firebaseapp.com,1,1,263,55,18,200,1,1,1,1,1,0,0
+sequential,1,Crawl4AI,quotes.toscrape.com,1,1,250,263,250,200,1,0,0,0,0,0,0
+sequential,1,Crawl4AI,www.energy-charts.info,1,1,1327,1900,778,200,1,3,2,9,9,0,0
+sequential,1,Crawl4AI,www.kaggle.com,0,0,1040,0,0,200,0,10,0,63,0,0,0
+sequential,1,Crawl4AI,www.scrapingcourse.com,1,1,52,8,6,200,1,2,2,12,0,0,0
+sequential,1,Crawl4AI,www.spacex.com,1,1,603,2,0,200,1,12,0,1,0,0,0
+sequential,1,Crawl4AI,ng-bootstrap.github.io,0,0,552,82,0,200,0,18,0,12,0,0,0
+sequential,1,Crawl4AI,www.jsdelivr.com,1,1,184,904,176,200,1,4,4,17,16,2,2
+sequential,1,Crawl4AI,ec.europa.eu,1,1,919,65,0,200,1,2,0,6,0,0,0
+sequential,1,Crawl4AI,climateactiontracker.org,1,1,98,386,39,200,1,6,4,45,45,0,0
+sequential,1,Crawl4AI,clinicaltrials.gov,1,0,6750,6479,88,200,1,12,0,27,0,0,0
+sequential,2,Bulkcrawl,www.spacex.com,1,1,603,437,401,200,1,12,11,1,0,0,0
+sequential,2,Bulkcrawl,docs.swift.org,1,1,8765,8847,8765,200,1,32,32,60,60,60,60
+sequential,2,Bulkcrawl,www.energy-charts.info,1,1,1327,1552,778,200,1,3,2,9,9,0,0
+sequential,2,Bulkcrawl,www.demoblaze.com,1,1,391,479,391,200,1,18,18,9,9,0,0
+sequential,2,Bulkcrawl,fakestoreapi.com,1,0,1100,1321,872,200,1,82,82,23,22,9,9
+sequential,2,Bulkcrawl,ng-bootstrap.github.io,1,0,552,797,517,200,1,18,12,12,12,0,0
+sequential,2,Bulkcrawl,clinicaltrials.gov,1,1,6750,13411,6667,200,1,12,12,27,27,0,0
+sequential,2,Bulkcrawl,climateactiontracker.org,1,1,98,234,94,200,1,6,6,45,45,0,0
+sequential,2,Bulkcrawl,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,12,0,0
+sequential,2,Bulkcrawl,www.kaggle.com,1,0,1040,1406,226,200,1,10,4,63,10,0,0
+sequential,2,Bulkcrawl,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+sequential,2,Bulkcrawl,www.practicesoftwaretesting.com,1,1,191,156,110,200,1,17,17,10,1,0,0
+sequential,2,Bulkcrawl,www.jsdelivr.com,1,1,184,816,175,200,1,4,4,17,17,2,2
+sequential,2,Bulkcrawl,petstore.swagger.io,1,1,268,282,258,200,1,5,5,29,29,3,1
+sequential,2,Bulkcrawl,start.spring.io,1,1,50,64,46,200,1,0,0,2,2,0,0
+sequential,2,Bulkcrawl,vuetifyjs.com,1,0,3014,3028,2962,200,1,35,35,63,62,3,3
+sequential,2,Bulkcrawl,react-shopping-cart-67954.firebaseapp.com,1,1,263,255,185,200,1,1,1,1,1,0,0
+sequential,2,Bulkcrawl,ec.europa.eu,1,1,919,1243,821,200,1,2,2,6,2,0,0
+sequential,2,Bulkcrawl,webscraper.io,1,1,178,280,178,200,1,12,12,6,6,0,0
+sequential,2,Bulkcrawl,rickandmortyapi.com,1,1,101,105,30,200,1,7,1,16,1,0,0
+sequential,2,Firecrawl Local,petstore.swagger.io,1,1,268,302,263,200,1,5,5,29,29,3,1
+sequential,2,Firecrawl Local,start.spring.io,1,1,50,0,0,200,1,0,0,2,0,0,0
+sequential,2,Firecrawl Local,vuetifyjs.com,1,0,3014,2997,2988,200,1,35,35,63,26,3,1
+sequential,2,Firecrawl Local,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+sequential,2,Firecrawl Local,ec.europa.eu,1,1,919,1434,860,200,1,2,2,6,6,0,0
+sequential,2,Firecrawl Local,webscraper.io,1,1,178,284,178,200,1,12,12,6,6,0,0
+sequential,2,Firecrawl Local,rickandmortyapi.com,1,1,101,101,32,200,1,7,1,16,1,0,0
+sequential,2,Firecrawl Local,www.spacex.com,1,1,603,478,400,200,1,12,10,1,0,0,0
+sequential,2,Firecrawl Local,docs.swift.org,1,1,8765,8336,8242,200,1,32,32,60,58,60,60
+sequential,2,Firecrawl Local,www.energy-charts.info,1,1,1327,444,124,200,1,3,1,9,9,0,0
+sequential,2,Firecrawl Local,www.demoblaze.com,1,1,391,437,391,200,1,18,18,9,9,0,0
+sequential,2,Firecrawl Local,fakestoreapi.com,1,0,1100,1371,989,200,1,82,82,23,3,9,9
+sequential,2,Firecrawl Local,ng-bootstrap.github.io,1,0,552,646,522,200,1,18,12,12,5,0,0
+sequential,2,Firecrawl Local,clinicaltrials.gov,1,1,6750,13749,6700,200,1,12,12,27,27,0,0
+sequential,2,Firecrawl Local,climateactiontracker.org,1,1,98,49,27,200,1,6,3,45,41,0,0
+sequential,2,Firecrawl Local,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,0,0,0
+sequential,2,Firecrawl Local,www.kaggle.com,0,0,1040,1043,353,204,1,10,4,63,10,0,0
+sequential,2,Firecrawl Local,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+sequential,2,Firecrawl Local,www.practicesoftwaretesting.com,1,1,191,115,57,200,1,17,17,10,1,0,0
+sequential,2,Firecrawl Local,www.jsdelivr.com,1,1,184,809,175,200,1,4,4,17,17,2,2
+sequential,2,Crawl4AI,climateactiontracker.org,1,1,98,386,39,200,1,6,4,45,45,0,0
+sequential,2,Crawl4AI,www.scrapingcourse.com,1,1,52,8,6,200,1,2,2,12,0,0,0
+sequential,2,Crawl4AI,www.kaggle.com,0,0,1040,0,0,200,0,10,0,63,0,0,0
+sequential,2,Crawl4AI,quotes.toscrape.com,1,1,250,263,250,200,1,0,0,0,0,0,0
+sequential,2,Crawl4AI,www.practicesoftwaretesting.com,1,1,191,158,50,200,1,17,8,10,1,0,0
+sequential,2,Crawl4AI,www.jsdelivr.com,1,1,184,894,176,200,1,4,4,17,16,2,2
+sequential,2,Crawl4AI,petstore.swagger.io,1,1,268,36,0,200,1,5,0,29,1,3,0
+sequential,2,Crawl4AI,start.spring.io,1,1,50,14,3,200,1,0,0,2,2,0,0
+sequential,2,Crawl4AI,vuetifyjs.com,0,0,3014,0,0,200,0,35,0,63,0,3,0
+sequential,2,Crawl4AI,react-shopping-cart-67954.firebaseapp.com,1,1,263,55,18,200,1,1,1,1,1,0,0
+sequential,2,Crawl4AI,ec.europa.eu,1,1,919,65,0,200,1,2,0,6,0,0,0
+sequential,2,Crawl4AI,webscraper.io,1,1,178,401,178,200,1,12,12,6,6,0,0
+sequential,2,Crawl4AI,rickandmortyapi.com,1,1,101,19,3,200,1,7,1,16,0,0,0
+sequential,2,Crawl4AI,www.spacex.com,1,1,603,2,0,200,1,12,0,1,0,0,0
+sequential,2,Crawl4AI,docs.swift.org,1,1,8765,27,0,200,1,32,0,60,0,60,0
+sequential,2,Crawl4AI,www.energy-charts.info,1,1,1327,820,255,200,1,3,0,9,9,0,0
+sequential,2,Crawl4AI,www.demoblaze.com,1,1,391,96,0,200,1,18,0,9,0,0,0
+sequential,2,Crawl4AI,fakestoreapi.com,0,0,1100,0,0,200,0,82,0,23,0,9,0
+sequential,2,Crawl4AI,ng-bootstrap.github.io,0,0,552,82,0,200,0,18,0,12,0,0,0
+sequential,2,Crawl4AI,clinicaltrials.gov,1,1,6750,6827,94,200,1,12,0,27,3,0,0
+sequential,3,Bulkcrawl,clinicaltrials.gov,1,0,6750,16,0,200,1,12,0,27,0,0,0
+sequential,3,Bulkcrawl,www.demoblaze.com,1,1,391,479,391,200,1,18,18,9,9,0,0
+sequential,3,Bulkcrawl,webscraper.io,1,1,178,280,178,200,1,12,12,6,6,0,0
+sequential,3,Bulkcrawl,petstore.swagger.io,1,1,268,282,258,200,1,5,5,29,29,3,1
+sequential,3,Bulkcrawl,www.energy-charts.info,1,1,1327,1552,778,200,1,3,2,9,9,0,0
+sequential,3,Bulkcrawl,vuetifyjs.com,1,0,3014,3028,2962,200,1,35,35,63,62,3,3
+sequential,3,Bulkcrawl,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,12,0,0
+sequential,3,Bulkcrawl,climateactiontracker.org,1,1,98,234,94,200,1,6,6,45,45,0,0
+sequential,3,Bulkcrawl,fakestoreapi.com,1,0,1100,1321,872,200,1,82,82,23,22,9,9
+sequential,3,Bulkcrawl,www.jsdelivr.com,1,1,184,816,175,200,1,4,4,17,17,2,2
+sequential,3,Bulkcrawl,www.spacex.com,1,1,603,437,401,200,1,12,11,1,0,0,0
+sequential,3,Bulkcrawl,ng-bootstrap.github.io,1,0,552,797,517,200,1,18,12,12,12,0,0
+sequential,3,Bulkcrawl,www.practicesoftwaretesting.com,1,1,191,156,110,200,1,17,17,10,1,0,0
+sequential,3,Bulkcrawl,docs.swift.org,1,1,8765,8847,8765,200,1,32,32,60,60,60,60
+sequential,3,Bulkcrawl,start.spring.io,1,1,50,64,46,200,1,0,0,2,2,0,0
+sequential,3,Bulkcrawl,rickandmortyapi.com,1,1,101,102,32,200,1,7,1,16,2,0,0
+sequential,3,Bulkcrawl,react-shopping-cart-67954.firebaseapp.com,1,1,263,255,185,200,1,1,1,1,1,0,0
+sequential,3,Bulkcrawl,ec.europa.eu,1,1,919,266,29,200,1,2,1,6,1,0,0
+sequential,3,Bulkcrawl,www.kaggle.com,1,0,1040,1406,226,200,1,10,4,63,10,0,0
+sequential,3,Bulkcrawl,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+sequential,3,Firecrawl Local,docs.swift.org,1,1,8765,8336,8242,200,1,32,32,60,58,60,60
+sequential,3,Firecrawl Local,start.spring.io,1,1,50,0,0,200,1,0,0,2,0,0,0
+sequential,3,Firecrawl Local,rickandmortyapi.com,1,1,101,104,35,200,1,7,1,16,2,0,0
+sequential,3,Firecrawl Local,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+sequential,3,Firecrawl Local,ec.europa.eu,1,1,919,1434,860,200,1,2,2,6,6,0,0
+sequential,3,Firecrawl Local,www.kaggle.com,1,0,1040,1043,353,200,1,10,4,63,10,0,0
+sequential,3,Firecrawl Local,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+sequential,3,Firecrawl Local,clinicaltrials.gov,0,0,6750,13749,6700,204,1,12,12,27,27,0,0
+sequential,3,Firecrawl Local,www.demoblaze.com,1,1,391,437,391,200,1,18,18,9,9,0,0
+sequential,3,Firecrawl Local,webscraper.io,1,1,178,284,178,200,1,12,12,6,6,0,0
+sequential,3,Firecrawl Local,petstore.swagger.io,1,1,268,302,263,200,1,5,5,29,29,3,1
+sequential,3,Firecrawl Local,www.energy-charts.info,1,1,1327,444,124,200,1,3,1,9,9,0,0
+sequential,3,Firecrawl Local,vuetifyjs.com,1,0,3014,3014,2986,200,1,35,35,63,26,3,1
+sequential,3,Firecrawl Local,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,0,0,0
+sequential,3,Firecrawl Local,climateactiontracker.org,1,1,98,49,27,200,1,6,3,45,41,0,0
+sequential,3,Firecrawl Local,fakestoreapi.com,1,0,1100,1371,989,200,1,82,82,23,3,9,9
+sequential,3,Firecrawl Local,www.jsdelivr.com,1,1,184,809,175,200,1,4,4,17,17,2,2
+sequential,3,Firecrawl Local,www.spacex.com,1,1,603,478,400,200,1,12,10,1,0,0,0
+sequential,3,Firecrawl Local,ng-bootstrap.github.io,1,0,552,646,522,200,1,18,12,12,5,0,0
+sequential,3,Firecrawl Local,www.practicesoftwaretesting.com,1,1,191,115,57,200,1,17,17,10,1,0,0
+sequential,3,Crawl4AI,www.scrapingcourse.com,1,1,52,8,6,200,1,2,2,12,0,0,0
+sequential,3,Crawl4AI,climateactiontracker.org,1,1,98,386,39,200,1,6,4,45,45,0,0
+sequential,3,Crawl4AI,fakestoreapi.com,0,0,1100,0,0,200,0,82,0,23,0,9,0
+sequential,3,Crawl4AI,www.jsdelivr.com,1,1,184,904,176,200,1,4,4,17,16,2,2
+sequential,3,Crawl4AI,www.spacex.com,1,1,603,2,0,200,1,12,0,1,0,0,0
+sequential,3,Crawl4AI,ng-bootstrap.github.io,0,0,552,82,0,200,0,18,0,12,0,0,0
+sequential,3,Crawl4AI,www.practicesoftwaretesting.com,1,1,191,94,1,200,1,17,0,10,0,0,0
+sequential,3,Crawl4AI,docs.swift.org,1,1,8765,27,0,200,1,32,0,60,0,60,0
+sequential,3,Crawl4AI,start.spring.io,1,1,50,14,3,200,1,0,0,2,2,0,0
+sequential,3,Crawl4AI,rickandmortyapi.com,1,1,101,19,3,200,1,7,1,16,0,0,0
+sequential,3,Crawl4AI,react-shopping-cart-67954.firebaseapp.com,1,1,263,55,18,200,1,1,1,1,1,0,0
+sequential,3,Crawl4AI,ec.europa.eu,1,1,919,1,0,200,1,2,0,6,0,0,0
+sequential,3,Crawl4AI,www.kaggle.com,0,0,1040,0,0,200,0,10,0,63,0,0,0
+sequential,3,Crawl4AI,quotes.toscrape.com,1,1,250,263,250,200,1,0,0,0,0,0,0
+sequential,3,Crawl4AI,clinicaltrials.gov,1,0,6750,16,0,200,1,12,0,27,0,0,0
+sequential,3,Crawl4AI,www.demoblaze.com,1,1,391,96,0,200,1,18,0,9,0,0,0
+sequential,3,Crawl4AI,webscraper.io,1,1,178,401,178,200,1,12,12,6,6,0,0
+sequential,3,Crawl4AI,petstore.swagger.io,1,1,268,36,0,200,1,5,0,29,1,3,0
+sequential,3,Crawl4AI,www.energy-charts.info,1,1,1327,820,255,200,1,3,0,9,9,0,0
+sequential,3,Crawl4AI,vuetifyjs.com,0,0,3014,0,0,200,0,35,0,63,0,3,0
+concurrent,1,Bulkcrawl,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,12,0,0
+concurrent,1,Bulkcrawl,www.spacex.com,1,1,603,437,401,200,1,12,11,1,0,0,0
+concurrent,1,Bulkcrawl,ng-bootstrap.github.io,1,0,552,797,517,200,1,18,12,12,12,0,0
+concurrent,1,Bulkcrawl,www.jsdelivr.com,1,1,184,816,175,200,1,4,4,17,17,2,2
+concurrent,1,Bulkcrawl,ec.europa.eu,1,1,919,266,29,200,1,2,1,6,1,0,0
+concurrent,1,Bulkcrawl,climateactiontracker.org,1,1,98,234,94,200,1,6,6,45,45,0,0
+concurrent,1,Bulkcrawl,clinicaltrials.gov,1,1,6750,16,0,200,1,12,0,27,0,0,0
+concurrent,1,Bulkcrawl,www.practicesoftwaretesting.com,1,1,191,156,110,200,1,17,17,10,1,0,0
+concurrent,1,Bulkcrawl,fakestoreapi.com,1,1,1100,1321,872,200,1,82,82,23,22,9,9
+concurrent,1,Bulkcrawl,rickandmortyapi.com,1,1,101,100,42,200,1,7,1,16,4,0,0
+concurrent,1,Bulkcrawl,vuetifyjs.com,1,1,3014,3028,2962,200,1,35,35,63,62,3,3
+concurrent,1,Bulkcrawl,docs.swift.org,1,1,8765,8847,8765,200,1,32,32,60,60,60,60
+concurrent,1,Bulkcrawl,petstore.swagger.io,1,1,268,282,258,200,1,5,5,29,29,3,1
+concurrent,1,Bulkcrawl,webscraper.io,1,1,178,280,178,200,1,12,12,6,6,0,0
+concurrent,1,Bulkcrawl,start.spring.io,1,1,50,64,46,200,1,0,0,2,2,0,0
+concurrent,1,Bulkcrawl,www.demoblaze.com,1,1,391,479,391,200,1,18,18,9,9,0,0
+concurrent,1,Bulkcrawl,react-shopping-cart-67954.firebaseapp.com,1,1,263,255,185,200,1,1,1,1,1,0,0
+concurrent,1,Bulkcrawl,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,1,Bulkcrawl,www.energy-charts.info,1,1,1327,1552,778,200,1,3,2,9,9,0,0
+concurrent,1,Bulkcrawl,www.kaggle.com,1,1,1040,1406,226,200,1,10,4,63,10,0,0
+concurrent,1,Firecrawl Local,start.spring.io,1,1,50,0,0,200,1,0,0,2,0,0,0
+concurrent,1,Firecrawl Local,www.demoblaze.com,1,1,391,437,391,200,1,18,18,9,9,0,0
+concurrent,1,Firecrawl Local,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+concurrent,1,Firecrawl Local,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,1,Firecrawl Local,www.energy-charts.info,1,1,1327,444,124,200,1,3,1,9,9,0,0
+concurrent,1,Firecrawl Local,www.kaggle.com,1,1,1040,1043,353,200,1,10,4,63,10,0,0
+concurrent,1,Firecrawl Local,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,0,0,0
+concurrent,1,Firecrawl Local,www.spacex.com,1,1,603,478,400,200,1,12,10,1,0,0,0
+concurrent,1,Firecrawl Local,ng-bootstrap.github.io,1,0,552,646,522,200,1,18,12,12,5,0,0
+concurrent,1,Firecrawl Local,www.jsdelivr.com,1,1,184,804,175,200,1,4,4,17,17,2,2
+concurrent,1,Firecrawl Local,ec.europa.eu,1,1,919,1200,560,200,1,2,2,6,6,0,0
+concurrent,1,Firecrawl Local,climateactiontracker.org,1,1,98,49,27,200,1,6,3,45,41,0,0
+concurrent,1,Firecrawl Local,clinicaltrials.gov,1,1,6750,13749,6700,200,1,12,12,27,27,0,0
+concurrent,1,Firecrawl Local,www.practicesoftwaretesting.com,1,1,191,115,57,200,1,17,17,10,1,0,0
+concurrent,1,Firecrawl Local,fakestoreapi.com,1,1,1100,1371,989,200,1,82,82,23,3,9,9
+concurrent,1,Firecrawl Local,rickandmortyapi.com,1,1,101,99,32,200,1,7,1,16,2,0,0
+concurrent,1,Firecrawl Local,vuetifyjs.com,1,1,3014,3109,2986,200,1,35,35,63,26,3,1
+concurrent,1,Firecrawl Local,docs.swift.org,1,1,8765,8336,8242,200,1,32,32,60,58,60,60
+concurrent,1,Firecrawl Local,petstore.swagger.io,1,1,268,302,263,200,1,5,5,29,29,3,1
+concurrent,1,Firecrawl Local,webscraper.io,1,1,178,284,178,200,1,12,12,6,6,0,0
+concurrent,1,Crawl4AI,www.practicesoftwaretesting.com,1,1,191,247,113,200,1,17,8,10,1,0,0
+concurrent,1,Crawl4AI,fakestoreapi.com,1,1,1100,1368,953,200,1,82,75,23,23,9,9
+concurrent,1,Crawl4AI,rickandmortyapi.com,1,1,101,19,3,200,1,7,1,16,0,0,0
+concurrent,1,Crawl4AI,vuetifyjs.com,1,1,3014,1593,1536,200,1,35,35,63,55,3,2
+concurrent,1,Crawl4AI,docs.swift.org,1,1,8765,27,0,200,1,32,0,60,0,60,0
+concurrent,1,Crawl4AI,petstore.swagger.io,1,1,268,0,0,200,1,5,0,29,1,3,0
+concurrent,1,Crawl4AI,webscraper.io,1,1,178,401,178,200,1,12,12,6,6,0,0
+concurrent,1,Crawl4AI,start.spring.io,1,1,50,14,3,200,1,0,0,2,2,0,0
+concurrent,1,Crawl4AI,www.demoblaze.com,1,1,391,250,0,200,1,18,0,9,0,0,0
+concurrent,1,Crawl4AI,react-shopping-cart-67954.firebaseapp.com,1,1,263,55,18,200,1,1,1,1,1,0,0
+concurrent,1,Crawl4AI,quotes.toscrape.com,1,1,250,263,250,200,1,0,0,0,0,0,0
+concurrent,1,Crawl4AI,www.energy-charts.info,1,1,1327,1900,778,200,1,3,2,9,9,0,0
+concurrent,1,Crawl4AI,www.kaggle.com,1,1,1040,21,21,200,1,10,0,63,1,0,0
+concurrent,1,Crawl4AI,www.scrapingcourse.com,1,1,52,8,6,200,1,2,2,12,0,0,0
+concurrent,1,Crawl4AI,www.spacex.com,1,1,603,2,0,200,1,12,0,1,0,0,0
+concurrent,1,Crawl4AI,ng-bootstrap.github.io,0,0,552,82,0,200,0,18,0,12,0,0,0
+concurrent,1,Crawl4AI,www.jsdelivr.com,1,1,184,935,176,200,1,4,4,17,16,2,2
+concurrent,1,Crawl4AI,ec.europa.eu,1,1,919,65,0,200,1,2,0,6,0,0,0
+concurrent,1,Crawl4AI,climateactiontracker.org,1,1,98,386,39,200,1,6,4,45,45,0,0
+concurrent,1,Crawl4AI,clinicaltrials.gov,1,1,6750,6832,94,200,1,12,0,27,3,0,0
+concurrent,2,Bulkcrawl,www.spacex.com,1,1,603,437,401,200,1,12,11,1,0,0,0
+concurrent,2,Bulkcrawl,docs.swift.org,1,1,8765,8847,8765,200,1,32,32,60,60,60,60
+concurrent,2,Bulkcrawl,www.energy-charts.info,1,1,1327,1552,778,200,1,3,2,9,9,0,0
+concurrent,2,Bulkcrawl,www.demoblaze.com,1,1,391,479,391,200,1,18,18,9,9,0,0
+concurrent,2,Bulkcrawl,fakestoreapi.com,1,1,1100,1321,872,200,1,82,82,23,22,9,9
+concurrent,2,Bulkcrawl,ng-bootstrap.github.io,1,0,552,797,517,200,1,18,12,12,12,0,0
+concurrent,2,Bulkcrawl,clinicaltrials.gov,1,0,6750,16,0,200,1,12,0,27,0,0,0
+concurrent,2,Bulkcrawl,climateactiontracker.org,1,1,98,234,94,200,1,6,6,45,45,0,0
+concurrent,2,Bulkcrawl,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,12,0,0
+concurrent,2,Bulkcrawl,www.kaggle.com,1,1,1040,1406,226,200,1,10,4,63,10,0,0
+concurrent,2,Bulkcrawl,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,2,Bulkcrawl,www.practicesoftwaretesting.com,1,1,191,156,110,200,1,17,17,10,1,0,0
+concurrent,2,Bulkcrawl,www.jsdelivr.com,1,1,184,816,175,200,1,4,4,17,17,2,2
+concurrent,2,Bulkcrawl,petstore.swagger.io,1,0,268,260,258,200,1,5,5,29,29,3,1
+concurrent,2,Bulkcrawl,start.spring.io,1,1,50,64,46,200,1,0,0,2,2,0,0
+concurrent,2,Bulkcrawl,vuetifyjs.com,1,1,3014,3031,2960,200,1,35,35,63,62,3,3
+concurrent,2,Bulkcrawl,react-shopping-cart-67954.firebaseapp.com,1,1,263,255,185,200,1,1,1,1,1,0,0
+concurrent,2,Bulkcrawl,ec.europa.eu,1,1,919,1243,821,200,1,2,2,6,2,0,0
+concurrent,2,Bulkcrawl,webscraper.io,1,1,178,280,178,200,1,12,12,6,6,0,0
+concurrent,2,Bulkcrawl,rickandmortyapi.com,1,1,101,99,42,200,1,7,1,16,4,0,0
+concurrent,2,Firecrawl Local,petstore.swagger.io,0,0,268,302,263,204,1,5,5,29,29,3,1
+concurrent,2,Firecrawl Local,start.spring.io,1,1,50,0,0,200,1,0,0,2,0,0,0
+concurrent,2,Firecrawl Local,vuetifyjs.com,1,1,3014,3112,2984,200,1,35,35,63,26,3,1
+concurrent,2,Firecrawl Local,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+concurrent,2,Firecrawl Local,ec.europa.eu,1,1,919,1200,560,200,1,2,2,6,6,0,0
+concurrent,2,Firecrawl Local,webscraper.io,1,1,178,284,178,200,1,12,12,6,6,0,0
+concurrent,2,Firecrawl Local,rickandmortyapi.com,1,1,101,105,33,200,1,7,1,16,2,0,0
+concurrent,2,Firecrawl Local,www.spacex.com,1,1,603,478,400,200,1,12,10,1,0,0,0
+concurrent,2,Firecrawl Local,docs.swift.org,1,1,8765,8336,8242,200,1,32,32,60,58,60,60
+concurrent,2,Firecrawl Local,www.energy-charts.info,1,1,1327,444,124,200,1,3,1,9,9,0,0
+concurrent,2,Firecrawl Local,www.demoblaze.com,1,1,391,437,391,200,1,18,18,9,9,0,0
+concurrent,2,Firecrawl Local,fakestoreapi.com,1,1,1100,1371,989,200,1,82,82,23,3,9,9
+concurrent,2,Firecrawl Local,ng-bootstrap.github.io,1,0,552,646,522,200,1,18,12,12,5,0,0
+concurrent,2,Firecrawl Local,clinicaltrials.gov,0,0,6750,16,0,200,0,12,0,27,0,0,0
+concurrent,2,Firecrawl Local,climateactiontracker.org,1,1,98,49,27,200,1,6,3,45,41,0,0
+concurrent,2,Firecrawl Local,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,0,0,0
+concurrent,2,Firecrawl Local,www.kaggle.com,1,1,1040,1043,353,200,1,10,4,63,10,0,0
+concurrent,2,Firecrawl Local,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,2,Firecrawl Local,www.practicesoftwaretesting.com,1,1,191,115,57,200,1,17,17,10,1,0,0
+concurrent,2,Firecrawl Local,www.jsdelivr.com,1,1,184,809,175,200,1,4,4,17,17,2,2
+concurrent,2,Crawl4AI,climateactiontracker.org,1,1,98,386,39,200,1,6,4,45,45,0,0
+concurrent,2,Crawl4AI,www.scrapingcourse.com,1,1,52,8,6,200,1,2,2,12,0,0,0
+concurrent,2,Crawl4AI,www.kaggle.com,1,1,1040,1439,316,200,1,10,4,63,7,0,0
+concurrent,2,Crawl4AI,quotes.toscrape.com,1,1,250,263,250,200,1,0,0,0,0,0,0
+concurrent,2,Crawl4AI,www.practicesoftwaretesting.com,1,1,191,247,113,200,1,17,8,10,1,0,0
+concurrent,2,Crawl4AI,www.jsdelivr.com,1,1,184,937,178,200,1,4,4,17,17,2,2
+concurrent,2,Crawl4AI,petstore.swagger.io,1,0,268,267,264,200,1,5,1,29,29,3,3
+concurrent,2,Crawl4AI,start.spring.io,1,1,50,43,17,200,1,0,0,2,2,0,0
+concurrent,2,Crawl4AI,vuetifyjs.com,1,1,3014,1592,1536,200,1,35,35,63,55,3,2
+concurrent,2,Crawl4AI,react-shopping-cart-67954.firebaseapp.com,1,1,263,55,18,200,1,1,1,1,1,0,0
+concurrent,2,Crawl4AI,ec.europa.eu,1,1,919,103,0,200,1,2,0,6,0,0,0
+concurrent,2,Crawl4AI,webscraper.io,1,1,178,401,178,200,1,12,12,6,6,0,0
+concurrent,2,Crawl4AI,rickandmortyapi.com,1,1,101,19,3,200,1,7,1,16,0,0,0
+concurrent,2,Crawl4AI,www.spacex.com,1,1,603,531,406,200,1,12,11,1,0,0,0
+concurrent,2,Crawl4AI,docs.swift.org,1,1,8765,27,0,200,1,32,0,60,0,60,0
+concurrent,2,Crawl4AI,www.energy-charts.info,1,1,1327,1900,778,200,1,3,2,9,9,0,0
+concurrent,2,Crawl4AI,www.demoblaze.com,1,1,391,252,0,200,1,18,0,9,0,0,0
+concurrent,2,Crawl4AI,fakestoreapi.com,1,1,1100,1368,953,200,1,82,75,23,23,9,9
+concurrent,2,Crawl4AI,ng-bootstrap.github.io,0,0,552,82,0,200,0,18,0,12,0,0,0
+concurrent,2,Crawl4AI,clinicaltrials.gov,1,0,6750,16,0,200,1,12,0,27,0,0,0
+concurrent,3,Bulkcrawl,clinicaltrials.gov,1,1,6750,16,0,200,1,12,0,27,0,0,0
+concurrent,3,Bulkcrawl,www.demoblaze.com,1,1,391,479,391,200,1,18,18,9,9,0,0
+concurrent,3,Bulkcrawl,webscraper.io,1,1,178,280,178,200,1,12,12,6,6,0,0
+concurrent,3,Bulkcrawl,petstore.swagger.io,1,1,268,282,258,200,1,5,5,29,29,3,1
+concurrent,3,Bulkcrawl,www.energy-charts.info,1,1,1327,1552,778,200,1,3,2,9,9,0,0
+concurrent,3,Bulkcrawl,vuetifyjs.com,1,0,3014,3031,2960,200,1,35,35,63,62,3,3
+concurrent,3,Bulkcrawl,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,12,0,0
+concurrent,3,Bulkcrawl,climateactiontracker.org,1,1,98,234,94,200,1,6,6,45,45,0,0
+concurrent,3,Bulkcrawl,fakestoreapi.com,1,1,1100,1321,872,200,1,82,82,23,22,9,9
+concurrent,3,Bulkcrawl,www.jsdelivr.com,1,1,184,816,175,200,1,4,4,17,17,2,2
+concurrent,3,Bulkcrawl,www.spacex.com,1,1,603,437,401,200,1,12,11,1,0,0,0
+concurrent,3,Bulkcrawl,ng-bootstrap.github.io,1,0,552,797,517,200,1,18,12,12,12,0,0
+concurrent,3,Bulkcrawl,www.practicesoftwaretesting.com,1,1,191,156,110,200,1,17,17,10,1,0,0
+concurrent,3,Bulkcrawl,docs.swift.org,1,1,8765,8847,8765,200,1,32,32,60,60,60,60
+concurrent,3,Bulkcrawl,start.spring.io,1,1,50,64,46,200,1,0,0,2,2,0,0
+concurrent,3,Bulkcrawl,rickandmortyapi.com,1,1,101,100,32,200,1,7,1,16,1,0,0
+concurrent,3,Bulkcrawl,react-shopping-cart-67954.firebaseapp.com,1,1,263,255,185,200,1,1,1,1,1,0,0
+concurrent,3,Bulkcrawl,ec.europa.eu,1,1,919,1243,821,200,1,2,2,6,2,0,0
+concurrent,3,Bulkcrawl,www.kaggle.com,1,1,1040,1406,226,200,1,10,4,63,10,0,0
+concurrent,3,Bulkcrawl,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,3,Firecrawl Local,docs.swift.org,1,1,8765,8336,8242,200,1,32,32,60,58,60,60
+concurrent,3,Firecrawl Local,start.spring.io,1,1,50,0,0,200,1,0,0,2,0,0,0
+concurrent,3,Firecrawl Local,rickandmortyapi.com,1,1,101,105,40,200,1,7,1,16,3,0,0
+concurrent,3,Firecrawl Local,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+concurrent,3,Firecrawl Local,ec.europa.eu,1,1,919,1200,560,200,1,2,2,6,6,0,0
+concurrent,3,Firecrawl Local,www.kaggle.com,1,1,1040,1043,353,200,1,10,4,63,10,0,0
+concurrent,3,Firecrawl Local,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,3,Firecrawl Local,clinicaltrials.gov,1,1,6750,13749,6700,200,1,12,12,27,27,0,0
+concurrent,3,Firecrawl Local,www.demoblaze.com,1,1,391,437,391,200,1,18,18,9,9,0,0
+concurrent,3,Firecrawl Local,webscraper.io,1,1,178,284,178,200,1,12,12,6,6,0,0
+concurrent,3,Firecrawl Local,petstore.swagger.io,1,1,268,302,263,200,1,5,5,29,29,3,1
+concurrent,3,Firecrawl Local,www.energy-charts.info,1,1,1327,444,124,200,1,3,1,9,9,0,0
+concurrent,3,Firecrawl Local,vuetifyjs.com,1,0,3014,3112,2984,200,1,35,35,63,26,3,1
+concurrent,3,Firecrawl Local,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,0,0,0
+concurrent,3,Firecrawl Local,climateactiontracker.org,1,1,98,49,27,200,1,6,3,45,41,0,0
+concurrent,3,Firecrawl Local,fakestoreapi.com,1,1,1100,1371,989,200,1,82,82,23,3,9,9
+concurrent,3,Firecrawl Local,www.jsdelivr.com,1,1,184,804,175,200,1,4,4,17,17,2,2
+concurrent,3,Firecrawl Local,www.spacex.com,1,1,603,478,400,200,1,12,10,1,0,0,0
+concurrent,3,Firecrawl Local,ng-bootstrap.github.io,1,0,552,646,522,200,1,18,12,12,5,0,0
+concurrent,3,Firecrawl Local,www.practicesoftwaretesting.com,1,1,191,115,57,200,1,17,17,10,1,0,0
+concurrent,3,Crawl4AI,www.scrapingcourse.com,1,1,52,54,52,200,1,2,2,12,12,0,0
+concurrent,3,Crawl4AI,climateactiontracker.org,1,1,98,386,39,200,1,6,4,45,45,0,0
+concurrent,3,Crawl4AI,fakestoreapi.com,1,1,1100,1368,953,200,1,82,75,23,23,9,9
+concurrent,3,Crawl4AI,www.jsdelivr.com,1,1,184,934,176,200,1,4,4,17,16,2,2
+concurrent,3,Crawl4AI,www.spacex.com,1,1,603,346,221,200,1,12,11,1,0,0,0
+concurrent,3,Crawl4AI,ng-bootstrap.github.io,0,0,552,82,0,200,0,18,0,12,0,0,0
+concurrent,3,Crawl4AI,www.practicesoftwaretesting.com,1,1,191,247,113,200,1,17,8,10,1,0,0
+concurrent,3,Crawl4AI,docs.swift.org,1,1,8765,9051,8765,200,1,32,32,60,60,60,60
+concurrent,3,Crawl4AI,start.spring.io,1,1,50,43,17,200,1,0,0,2,2,0,0
+concurrent,3,Crawl4AI,rickandmortyapi.com,1,1,101,19,3,200,1,7,1,16,0,0,0
+concurrent,3,Crawl4AI,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+concurrent,3,Crawl4AI,ec.europa.eu,1,1,919,65,0,200,1,2,0,6,0,0,0
+concurrent,3,Crawl4AI,www.kaggle.com,1,1,1040,79,49,200,1,10,2,63,3,0,0
+concurrent,3,Crawl4AI,quotes.toscrape.com,1,1,250,263,250,200,1,0,0,0,0,0,0
+concurrent,3,Crawl4AI,clinicaltrials.gov,1,1,6750,6832,94,200,1,12,0,27,3,0,0
+concurrent,3,Crawl4AI,www.demoblaze.com,1,1,391,645,391,200,1,18,18,9,9,0,0
+concurrent,3,Crawl4AI,webscraper.io,1,1,178,401,178,200,1,12,12,6,6,0,0
+concurrent,3,Crawl4AI,petstore.swagger.io,1,1,268,304,264,200,1,5,1,29,29,3,3
+concurrent,3,Crawl4AI,www.energy-charts.info,1,1,1327,1900,778,200,1,3,2,9,9,0,0
+concurrent,3,Crawl4AI,vuetifyjs.com,0,0,3014,0,0,200,0,35,0,63,0,3,0
+concurrent,4,Bulkcrawl,webscraper.io,1,0,178,280,178,200,1,12,12,6,6,0,0
+concurrent,4,Bulkcrawl,fakestoreapi.com,1,1,1100,1321,872,200,1,82,82,23,22,9,9
+concurrent,4,Bulkcrawl,www.spacex.com,1,1,603,437,401,200,1,12,11,1,0,0,0
+concurrent,4,Bulkcrawl,ng-bootstrap.github.io,1,0,552,797,517,200,1,18,12,12,12,0,0
+concurrent,4,Bulkcrawl,vuetifyjs.com,1,0,3014,3028,2962,200,1,35,35,63,62,3,3
+concurrent,4,Bulkcrawl,ec.europa.eu,1,1,919,1242,821,200,1,2,2,6,2,0,0
+concurrent,4,Bulkcrawl,www.jsdelivr.com,1,1,184,816,175,200,1,4,4,17,17,2,2
+concurrent,4,Bulkcrawl,www.practicesoftwaretesting.com,1,1,191,156,110,200,1,17,17,10,1,0,0
+concurrent,4,Bulkcrawl,clinicaltrials.gov,1,1,6750,16,0,200,1,12,0,27,0,0,0
+concurrent,4,Bulkcrawl,react-shopping-cart-67954.firebaseapp.com,1,1,263,255,185,200,1,1,1,1,1,0,0
+concurrent,4,Bulkcrawl,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,12,0,0
+concurrent,4,Bulkcrawl,www.kaggle.com,1,1,1040,1406,226,200,1,10,4,63,10,0,0
+concurrent,4,Bulkcrawl,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,4,Bulkcrawl,climateactiontracker.org,1,1,98,234,94,200,1,6,6,45,45,0,0
+concurrent,4,Bulkcrawl,rickandmortyapi.com,1,1,101,105,32,200,1,7,1,16,2,0,0
+concurrent,4,Bulkcrawl,petstore.swagger.io,1,1,268,260,258,200,1,5,5,29,29,3,1
+concurrent,4,Bulkcrawl,docs.swift.org,1,1,8765,8847,8765,200,1,32,32,60,60,60,60
+concurrent,4,Bulkcrawl,www.demoblaze.com,1,1,391,479,391,200,1,18,18,9,9,0,0
+concurrent,4,Bulkcrawl,start.spring.io,1,1,50,64,46,200,1,0,0,2,2,0,0
+concurrent,4,Bulkcrawl,www.energy-charts.info,1,1,1327,1552,778,200,1,3,2,9,9,0,0
+concurrent,4,Firecrawl Local,rickandmortyapi.com,1,1,101,100,32,200,1,7,1,16,2,0,0
+concurrent,4,Firecrawl Local,petstore.swagger.io,1,1,268,302,263,200,1,5,5,29,29,3,1
+concurrent,4,Firecrawl Local,docs.swift.org,1,1,8765,8336,8242,200,1,32,32,60,58,60,60
+concurrent,4,Firecrawl Local,www.demoblaze.com,1,1,391,437,391,200,1,18,18,9,9,0,0
+concurrent,4,Firecrawl Local,start.spring.io,1,1,50,0,0,200,1,0,0,2,0,0,0
+concurrent,4,Firecrawl Local,www.energy-charts.info,1,1,1327,444,124,200,1,3,1,9,9,0,0
+concurrent,4,Firecrawl Local,webscraper.io,0,0,178,284,178,201,1,12,12,6,6,0,0
+concurrent,4,Firecrawl Local,fakestoreapi.com,1,1,1100,1371,989,200,1,82,82,23,3,9,9
+concurrent,4,Firecrawl Local,www.spacex.com,1,1,603,478,400,200,1,12,10,1,0,0,0
+concurrent,4,Firecrawl Local,ng-bootstrap.github.io,1,0,552,646,522,200,1,18,12,12,5,0,0
+concurrent,4,Firecrawl Local,vuetifyjs.com,1,0,3014,3112,2984,200,1,35,35,63,26,3,1
+concurrent,4,Firecrawl Local,ec.europa.eu,1,1,919,1200,560,200,1,2,2,6,6,0,0
+concurrent,4,Firecrawl Local,www.jsdelivr.com,1,1,184,804,175,200,1,4,4,17,17,2,2
+concurrent,4,Firecrawl Local,www.practicesoftwaretesting.com,1,1,191,115,57,200,1,17,17,10,1,0,0
+concurrent,4,Firecrawl Local,clinicaltrials.gov,1,1,6750,13749,6700,200,1,12,12,27,27,0,0
+concurrent,4,Firecrawl Local,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+concurrent,4,Firecrawl Local,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,0,0,0
+concurrent,4,Firecrawl Local,www.kaggle.com,1,1,1040,1043,353,200,1,10,4,63,10,0,0
+concurrent,4,Firecrawl Local,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,4,Firecrawl Local,climateactiontracker.org,1,1,98,49,27,200,1,6,3,45,41,0,0
+concurrent,4,Crawl4AI,www.practicesoftwaretesting.com,1,1,191,247,113,200,1,17,8,10,1,0,0
+concurrent,4,Crawl4AI,clinicaltrials.gov,1,1,6750,6479,88,200,1,12,0,27,0,0,0
+concurrent,4,Crawl4AI,react-shopping-cart-67954.firebaseapp.com,1,1,263,55,18,200,1,1,1,1,1,0,0
+concurrent,4,Crawl4AI,www.scrapingcourse.com,1,1,52,8,6,200,1,2,2,12,0,0,0
+concurrent,4,Crawl4AI,www.kaggle.com,1,1,1040,79,49,200,1,10,2,63,3,0,0
+concurrent,4,Crawl4AI,quotes.toscrape.com,1,1,250,263,250,200,1,0,0,0,0,0,0
+concurrent,4,Crawl4AI,climateactiontracker.org,1,1,98,386,39,200,1,6,4,45,45,0,0
+concurrent,4,Crawl4AI,rickandmortyapi.com,1,1,101,19,3,200,1,7,1,16,0,0,0
+concurrent,4,Crawl4AI,petstore.swagger.io,1,1,268,304,264,200,1,5,1,29,29,3,3
+concurrent,4,Crawl4AI,docs.swift.org,1,1,8765,27,0,200,1,32,0,60,0,60,0
+concurrent,4,Crawl4AI,www.demoblaze.com,1,1,391,252,0,200,1,18,0,9,0,0,0
+concurrent,4,Crawl4AI,start.spring.io,1,1,50,43,17,200,1,0,0,2,2,0,0
+concurrent,4,Crawl4AI,www.energy-charts.info,1,1,1327,1900,778,200,1,3,2,9,9,0,0
+concurrent,4,Crawl4AI,webscraper.io,1,0,178,401,178,200,1,12,12,6,6,0,0
+concurrent,4,Crawl4AI,fakestoreapi.com,1,1,1100,1368,953,200,1,82,75,23,23,9,9
+concurrent,4,Crawl4AI,www.spacex.com,1,1,603,531,406,200,1,12,11,1,0,0,0
+concurrent,4,Crawl4AI,ng-bootstrap.github.io,0,0,552,82,0,200,0,18,0,12,0,0,0
+concurrent,4,Crawl4AI,vuetifyjs.com,0,0,3014,0,0,200,0,35,0,63,0,3,0
+concurrent,4,Crawl4AI,ec.europa.eu,1,1,919,1,0,200,1,2,0,6,0,0,0
+concurrent,4,Crawl4AI,www.jsdelivr.com,1,1,184,935,176,200,1,4,4,17,16,2,2
+concurrent,5,Bulkcrawl,www.energy-charts.info,1,1,1327,1552,778,200,1,3,2,9,9,0,0
+concurrent,5,Bulkcrawl,www.practicesoftwaretesting.com,1,1,191,156,110,200,1,17,17,10,1,0,0
+concurrent,5,Bulkcrawl,petstore.swagger.io,1,1,268,260,258,200,1,5,5,29,29,3,1
+concurrent,5,Bulkcrawl,climateactiontracker.org,1,1,98,234,94,200,1,6,6,45,45,0,0
+concurrent,5,Bulkcrawl,www.demoblaze.com,1,1,391,479,391,200,1,18,18,9,9,0,0
+concurrent,5,Bulkcrawl,ng-bootstrap.github.io,1,0,552,797,517,200,1,18,12,12,12,0,0
+concurrent,5,Bulkcrawl,rickandmortyapi.com,1,1,101,94,36,200,1,7,1,16,2,0,0
+concurrent,5,Bulkcrawl,www.jsdelivr.com,1,1,184,816,175,200,1,4,4,17,17,2,2
+concurrent,5,Bulkcrawl,www.kaggle.com,1,1,1040,1406,226,200,1,10,4,63,10,0,0
+concurrent,5,Bulkcrawl,react-shopping-cart-67954.firebaseapp.com,1,1,263,255,185,200,1,1,1,1,1,0,0
+concurrent,5,Bulkcrawl,clinicaltrials.gov,1,1,6750,16,0,200,1,12,0,27,0,0,0
+concurrent,5,Bulkcrawl,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,5,Bulkcrawl,www.spacex.com,1,1,603,437,401,200,1,12,11,1,0,0,0
+concurrent,5,Bulkcrawl,webscraper.io,1,1,178,280,178,200,1,12,12,6,6,0,0
+concurrent,5,Bulkcrawl,vuetifyjs.com,1,0,3014,3031,2960,200,1,35,35,63,62,3,3
+concurrent,5,Bulkcrawl,ec.europa.eu,1,1,919,1307,821,200,1,2,2,6,2,0,0
+concurrent,5,Bulkcrawl,start.spring.io,1,1,50,64,46,200,1,0,0,2,2,0,0
+concurrent,5,Bulkcrawl,docs.swift.org,1,1,8765,8847,8765,200,1,32,32,60,60,60,60
+concurrent,5,Bulkcrawl,fakestoreapi.com,1,1,1100,1321,872,200,1,82,82,23,22,9,9
+concurrent,5,Bulkcrawl,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,12,0,0
+concurrent,5,Firecrawl Local,webscraper.io,1,1,178,284,178,200,1,12,12,6,6,0,0
+concurrent,5,Firecrawl Local,vuetifyjs.com,1,0,3014,3112,2984,200,1,35,35,63,26,3,1
+concurrent,5,Firecrawl Local,ec.europa.eu,1,1,919,1136,560,200,1,2,2,6,6,0,0
+concurrent,5,Firecrawl Local,start.spring.io,1,1,50,0,0,200,1,0,0,2,0,0,0
+concurrent,5,Firecrawl Local,docs.swift.org,1,1,8765,8336,8242,200,1,32,32,60,58,60,60
+concurrent,5,Firecrawl Local,fakestoreapi.com,1,1,1100,1371,989,200,1,82,82,23,3,9,9
+concurrent,5,Firecrawl Local,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,0,0,0
+concurrent,5,Firecrawl Local,www.energy-charts.info,1,1,1327,444,124,200,1,3,1,9,9,0,0
+concurrent,5,Firecrawl Local,www.practicesoftwaretesting.com,1,1,191,115,57,200,1,17,17,10,1,0,0
+concurrent,5,Firecrawl Local,petstore.swagger.io,1,1,268,302,263,200,1,5,5,29,29,3,1
+concurrent,5,Firecrawl Local,climateactiontracker.org,1,1,98,49,27,200,1,6,3,45,41,0,0
+concurrent,5,Firecrawl Local,www.demoblaze.com,1,1,391,437,391,200,1,18,18,9,9,0,0
+concurrent,5,Firecrawl Local,ng-bootstrap.github.io,1,0,552,646,522,200,1,18,12,12,5,0,0
+concurrent,5,Firecrawl Local,rickandmortyapi.com,1,1,101,111,34,200,1,7,1,16,2,0,0
+concurrent,5,Firecrawl Local,www.jsdelivr.com,1,1,184,804,175,200,1,4,4,17,17,2,2
+concurrent,5,Firecrawl Local,www.kaggle.com,1,1,1040,1043,353,200,1,10,4,63,10,0,0
+concurrent,5,Firecrawl Local,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+concurrent,5,Firecrawl Local,clinicaltrials.gov,1,1,6750,13749,6700,200,1,12,12,27,27,0,0
+concurrent,5,Firecrawl Local,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,5,Firecrawl Local,www.spacex.com,1,1,603,478,400,200,1,12,10,1,0,0,0
+concurrent,5,Crawl4AI,www.jsdelivr.com,1,1,184,930,176,200,1,4,4,17,16,2,2
+concurrent,5,Crawl4AI,www.kaggle.com,1,1,1040,21,21,200,1,10,0,63,1,0,0
+concurrent,5,Crawl4AI,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+concurrent,5,Crawl4AI,clinicaltrials.gov,1,1,6750,6479,88,200,1,12,0,27,0,0,0
+concurrent,5,Crawl4AI,quotes.toscrape.com,1,1,250,263,250,200,1,0,0,0,0,0,0
+concurrent,5,Crawl4AI,www.spacex.com,1,1,603,2,0,200,1,12,0,1,0,0,0
+concurrent,5,Crawl4AI,webscraper.io,1,1,178,401,178,200,1,12,12,6,6,0,0
+concurrent,5,Crawl4AI,vuetifyjs.com,0,0,3014,0,0,200,0,35,0,63,0,3,0
+concurrent,5,Crawl4AI,ec.europa.eu,1,1,919,65,0,200,1,2,0,6,0,0,0
+concurrent,5,Crawl4AI,start.spring.io,1,1,50,43,17,200,1,0,0,2,2,0,0
+concurrent,5,Crawl4AI,docs.swift.org,1,1,8765,7880,7656,200,1,32,32,60,60,60,0
+concurrent,5,Crawl4AI,fakestoreapi.com,1,1,1100,1368,953,200,1,82,75,23,23,9,9
+concurrent,5,Crawl4AI,www.scrapingcourse.com,1,1,52,8,6,200,1,2,2,12,0,0,0
+concurrent,5,Crawl4AI,www.energy-charts.info,1,1,1327,1900,778,200,1,3,2,9,9,0,0
+concurrent,5,Crawl4AI,www.practicesoftwaretesting.com,1,1,191,247,113,200,1,17,8,10,1,0,0
+concurrent,5,Crawl4AI,petstore.swagger.io,1,1,268,304,264,200,1,5,1,29,29,3,3
+concurrent,5,Crawl4AI,climateactiontracker.org,1,1,98,386,39,200,1,6,4,45,45,0,0
+concurrent,5,Crawl4AI,www.demoblaze.com,1,1,391,643,391,200,1,18,18,9,9,0,0
+concurrent,5,Crawl4AI,ng-bootstrap.github.io,0,0,552,82,0,200,0,18,0,12,0,0,0
+concurrent,5,Crawl4AI,rickandmortyapi.com,1,1,101,19,3,200,1,7,1,16,0,0,0
+concurrent,6,Bulkcrawl,webscraper.io,1,1,178,280,178,200,1,12,12,6,6,0,0
+concurrent,6,Bulkcrawl,petstore.swagger.io,1,1,268,282,258,200,1,5,5,29,29,3,1
+concurrent,6,Bulkcrawl,clinicaltrials.gov,1,1,6750,16,0,200,1,12,0,27,0,0,0
+concurrent,6,Bulkcrawl,ng-bootstrap.github.io,1,0,552,797,517,200,1,18,12,12,12,0,0
+concurrent,6,Bulkcrawl,climateactiontracker.org,1,1,98,234,94,200,1,6,6,45,45,0,0
+concurrent,6,Bulkcrawl,ec.europa.eu,1,1,919,1307,821,200,1,2,2,6,2,0,0
+concurrent,6,Bulkcrawl,start.spring.io,1,1,50,64,46,200,1,0,0,2,2,0,0
+concurrent,6,Bulkcrawl,www.energy-charts.info,1,1,1327,1552,778,200,1,3,2,9,9,0,0
+concurrent,6,Bulkcrawl,www.demoblaze.com,1,1,391,479,391,200,1,18,18,9,9,0,0
+concurrent,6,Bulkcrawl,www.jsdelivr.com,1,1,184,816,175,200,1,4,4,17,17,2,2
+concurrent,6,Bulkcrawl,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,6,Bulkcrawl,rickandmortyapi.com,1,1,101,100,45,200,1,7,2,16,4,0,0
+concurrent,6,Bulkcrawl,vuetifyjs.com,1,0,3014,3028,2962,200,1,35,35,63,62,3,3
+concurrent,6,Bulkcrawl,fakestoreapi.com,1,1,1100,1321,872,200,1,82,82,23,22,9,9
+concurrent,6,Bulkcrawl,docs.swift.org,1,1,8765,8847,8765,200,1,32,32,60,60,60,60
+concurrent,6,Bulkcrawl,www.practicesoftwaretesting.com,1,1,191,156,110,200,1,17,17,10,1,0,0
+concurrent,6,Bulkcrawl,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,12,0,0
+concurrent,6,Bulkcrawl,www.kaggle.com,1,1,1040,1406,226,200,1,10,4,63,10,0,0
+concurrent,6,Bulkcrawl,www.spacex.com,1,1,603,437,401,200,1,12,11,1,0,0,0
+concurrent,6,Bulkcrawl,react-shopping-cart-67954.firebaseapp.com,1,1,263,255,185,200,1,1,1,1,1,0,0
+concurrent,6,Firecrawl Local,fakestoreapi.com,1,1,1100,1371,989,200,1,82,82,23,3,9,9
+concurrent,6,Firecrawl Local,docs.swift.org,1,1,8765,8336,8242,200,1,32,32,60,58,60,60
+concurrent,6,Firecrawl Local,www.practicesoftwaretesting.com,1,1,191,115,57,200,1,17,17,10,1,0,0
+concurrent,6,Firecrawl Local,www.scrapingcourse.com,1,1,52,52,52,200,1,2,2,12,0,0,0
+concurrent,6,Firecrawl Local,www.kaggle.com,1,1,1040,1043,353,200,1,10,4,63,10,0,0
+concurrent,6,Firecrawl Local,www.spacex.com,1,1,603,478,400,200,1,12,10,1,0,0,0
+concurrent,6,Firecrawl Local,react-shopping-cart-67954.firebaseapp.com,1,1,263,297,263,200,1,1,1,1,1,0,0
+concurrent,6,Firecrawl Local,webscraper.io,1,1,178,284,178,200,1,12,12,6,6,0,0
+concurrent,6,Firecrawl Local,petstore.swagger.io,1,1,268,302,263,200,1,5,5,29,29,3,1
+concurrent,6,Firecrawl Local,clinicaltrials.gov,1,1,6750,13749,6700,200,1,12,12,27,27,0,0
+concurrent,6,Firecrawl Local,ng-bootstrap.github.io,1,0,552,646,522,200,1,18,12,12,5,0,0
+concurrent,6,Firecrawl Local,climateactiontracker.org,1,1,98,49,27,200,1,6,3,45,41,0,0
+concurrent,6,Firecrawl Local,ec.europa.eu,1,1,919,1434,860,200,1,2,2,6,6,0,0
+concurrent,6,Firecrawl Local,start.spring.io,1,1,50,0,0,200,1,0,0,2,0,0,0
+concurrent,6,Firecrawl Local,www.energy-charts.info,1,1,1327,444,124,200,1,3,1,9,9,0,0
+concurrent,6,Firecrawl Local,www.demoblaze.com,1,1,391,437,391,200,1,18,18,9,9,0,0
+concurrent,6,Firecrawl Local,www.jsdelivr.com,1,1,184,809,175,200,1,4,4,17,17,2,2
+concurrent,6,Firecrawl Local,quotes.toscrape.com,1,1,250,254,250,200,1,0,0,0,0,0,0
+concurrent,6,Firecrawl Local,rickandmortyapi.com,1,1,101,111,31,200,1,7,1,16,3,0,0
+concurrent,6,Firecrawl Local,vuetifyjs.com,1,0,3014,3013,2986,200,1,35,35,63,26,3,1
+concurrent,6,Crawl4AI,start.spring.io,1,1,50,14,3,200,1,0,0,2,2,0,0
+concurrent,6,Crawl4AI,www.energy-charts.info,1,1,1327,1900,778,200,1,3,2,9,9,0,0
+concurrent,6,Crawl4AI,www.demoblaze.com,1,1,391,96,0,200,1,18,0,9,0,0,0
+concurrent,6,Crawl4AI,www.jsdelivr.com,1,1,184,904,176,200,1,4,4,17,16,2,2
+concurrent,6,Crawl4AI,quotes.toscrape.com,1,1,250,263,250,200,1,0,0,0,0,0,0
+concurrent,6,Crawl4AI,rickandmortyapi.com,1,1,101,19,3,200,1,7,1,16,0,0,0
+concurrent,6,Crawl4AI,vuetifyjs.com,0,0,3014,0,0,200,0,35,0,63,0,3,0
+concurrent,6,Crawl4AI,fakestoreapi.com,1,1,1100,1368,953,200,1,82,75,23,23,9,9
+concurrent,6,Crawl4AI,docs.swift.org,1,1,8765,8880,8765,200,1,32,32,60,60,60,60
+concurrent,6,Crawl4AI,www.practicesoftwaretesting.com,1,1,191,247,113,200,1,17,8,10,1,0,0
+concurrent,6,Crawl4AI,www.scrapingcourse.com,1,1,52,54,52,200,1,2,2,12,12,0,0
+concurrent,6,Crawl4AI,www.kaggle.com,1,1,1040,79,49,200,1,10,2,63,3,0,0
+concurrent,6,Crawl4AI,www.spacex.com,1,1,603,2,0,200,1,12,0,1,0,0,0
+concurrent,6,Crawl4AI,react-shopping-cart-67954.firebaseapp.com,1,1,263,55,18,200,1,1,1,1,1,0,0
+concurrent,6,Crawl4AI,webscraper.io,1,1,178,401,178,200,1,12,12,6,6,0,0
+concurrent,6,Crawl4AI,petstore.swagger.io,1,1,268,304,264,200,1,5,1,29,29,3,3
+concurrent,6,Crawl4AI,clinicaltrials.gov,1,1,6750,6832,94,200,1,12,0,27,3,0,0
+concurrent,6,Crawl4AI,ng-bootstrap.github.io,0,0,552,82,0,200,0,18,0,12,0,0,0
+concurrent,6,Crawl4AI,climateactiontracker.org,1,1,98,386,39,200,1,6,4,45,45,0,0
+concurrent,6,Crawl4AI,ec.europa.eu,1,1,919,65,0,200,1,2,0,6,0,0,0

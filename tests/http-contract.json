@@ -1,0 +1,214 @@
+[
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "hello",
+    "options": {},
+    "name": "plain",
+    "expected": {
+      "content": "hello",
+      "contentType": null,
+      "headers": {},
+      "status": 200
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "etag": "v1"
+    },
+    "body": "<p>Hello</p>",
+    "options": {},
+    "name": "html",
+    "expected": {
+      "content": "<p>Hello</p>",
+      "contentType": "text/html; charset=utf-8",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "etag": "v1"
+      },
+      "status": 200
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 404,
+    "headers": {},
+    "body": "missing",
+    "options": {},
+    "name": "missing",
+    "expected": {
+      "content": "missing",
+      "contentType": null,
+      "headers": {},
+      "status": 404
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 500,
+    "headers": {},
+    "body": "failed",
+    "options": {},
+    "name": "server-error",
+    "expected": {
+      "content": "failed",
+      "contentType": null,
+      "headers": {},
+      "status": 500
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "hello",
+    "options": {
+      "method": "HEAD"
+    },
+    "name": "head",
+    "expected": {
+      "content": "",
+      "contentType": null,
+      "headers": {},
+      "status": 200
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 302,
+    "headers": {
+      "location": "/final"
+    },
+    "body": "hello",
+    "options": {
+      "followRedirects": false
+    },
+    "name": "manual-redirect",
+    "expected": {
+      "content": "hello",
+      "contentType": null,
+      "headers": {
+        "location": "/final"
+      },
+      "status": 302
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "hello",
+    "options": {},
+    "name": "final-url",
+    "finalUrl": "https://example.com/final",
+    "expected": {
+      "content": "hello",
+      "contentType": null,
+      "headers": {},
+      "status": 200,
+      "finalUrl": "https://example.com/final"
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "Å 😀",
+    "options": {},
+    "name": "unicode",
+    "expected": {
+      "content": "Å 😀",
+      "contentType": null,
+      "headers": {},
+      "status": 200
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "﻿hello",
+    "options": {},
+    "name": "bom-textdecoder",
+    "expected": {
+      "content": "hello",
+      "contentType": null,
+      "headers": {},
+      "status": 200
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "﻿hello",
+    "options": {
+      "maxResponseBytes": 20
+    },
+    "name": "bom-buffer",
+    "expected": {
+      "content": "﻿hello",
+      "contentType": null,
+      "headers": {},
+      "status": 200
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "hello",
+    "options": {
+      "decompressGzip": true
+    },
+    "name": "gzip-option-uncompressed",
+    "expected": {
+      "content": "hello",
+      "contentType": null,
+      "headers": {},
+      "status": 200
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "hello",
+    "options": {
+      "maxResponseBytes": 5
+    },
+    "name": "limit-exact",
+    "expected": {
+      "content": "hello",
+      "contentType": null,
+      "headers": {},
+      "status": 200
+    }
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "hello",
+    "options": {
+      "maxResponseBytes": 4
+    },
+    "name": "limit-exceeded",
+    "error": "Response exceeds the 4 byte limit"
+  },
+  {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {},
+    "body": "😀",
+    "options": {
+      "maxResponseBytes": 3
+    },
+    "name": "unicode-byte-limit",
+    "error": "Response exceeds the 3 byte limit"
+  }
+]

@@ -1,0 +1,2051 @@
+[
+  {
+    "strategy": {
+      "preset": "cosine"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "matchedCount": 0,
+        "analyzedDocuments": 2,
+        "embeddingsUsed": false
+      },
+      "raw": []
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "score": 4.459431618637297,
+          "similarity": 0,
+          "wordCount": 21,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "similarity": 0,
+          "wordCount": 21,
+          "score": 4.459431618637297
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "score": 3.9068905956085187,
+          "similarity": 0,
+          "wordCount": 14,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "similarity": 0,
+          "wordCount": 14,
+          "score": 3.9068905956085187
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "ONE two one",
+          "score": 2,
+          "similarity": 0,
+          "wordCount": 3,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        },
+        {
+          "index": 1,
+          "type": "cosine-block",
+          "content": "more words",
+          "score": 1.584962500721156,
+          "similarity": 0,
+          "wordCount": 2,
+          "sourceDocument": 1,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 2,
+        "analyzedDocuments": 2,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "ONE two one",
+          "similarity": 0,
+          "wordCount": 3,
+          "score": 2
+        },
+        {
+          "index": 1,
+          "content": "more words",
+          "similarity": 0,
+          "wordCount": 2,
+          "score": 1.584962500721156
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "score": 4.459431618637297,
+          "similarity": 0,
+          "wordCount": 21,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "similarity": 0,
+          "wordCount": 21,
+          "score": 4.459431618637297
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "score": 3.9068905956085187,
+          "similarity": 0,
+          "wordCount": 14,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "similarity": 0,
+          "wordCount": 14,
+          "score": 3.9068905956085187
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "one two",
+      "topK": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "one two",
+      "topK": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "one two",
+      "topK": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "ONE two one",
+          "score": 2,
+          "similarity": 0.9486832980505138,
+          "wordCount": 3,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 2,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "ONE two one",
+          "similarity": 0.9486832980505138,
+          "wordCount": 3,
+          "score": 2
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "one two",
+      "topK": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "score": 4.459431618637297,
+          "similarity": 0.17541160386140586,
+          "wordCount": 21,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "similarity": 0.17541160386140586,
+          "wordCount": 21,
+          "score": 4.459431618637297
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "one two",
+      "topK": 1
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "score": 3.9068905956085187,
+          "similarity": 0,
+          "wordCount": 14,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "similarity": 0,
+          "wordCount": 14,
+          "score": 3.9068905956085187
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "minSimilarity": 2
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "minSimilarity": 2
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "minSimilarity": 2
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "ONE two one",
+          "score": 2,
+          "similarity": 0,
+          "wordCount": 3,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 2,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "ONE two one",
+          "similarity": 0,
+          "wordCount": 3,
+          "score": 2
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "minSimilarity": 2
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "score": 4.459431618637297,
+          "similarity": 0,
+          "wordCount": 21,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "similarity": 0,
+          "wordCount": 21,
+          "score": 4.459431618637297
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "minSimilarity": 2
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "score": 3.9068905956085187,
+          "similarity": 0,
+          "wordCount": 14,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "similarity": 0,
+          "wordCount": 14,
+          "score": 3.9068905956085187
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "xxx",
+      "embeddingModel": "fixture"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "xxx",
+      "embeddingModel": "fixture"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "xxx",
+      "embeddingModel": "fixture"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "ONE two one",
+          "score": 2,
+          "similarity": 0,
+          "wordCount": 3,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        },
+        {
+          "index": 1,
+          "type": "cosine-block",
+          "content": "more words",
+          "score": 1.584962500721156,
+          "similarity": 0,
+          "wordCount": 2,
+          "sourceDocument": 1,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 2,
+        "analyzedDocuments": 2,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "ONE two one",
+          "similarity": 0,
+          "wordCount": 3,
+          "score": 2
+        },
+        {
+          "index": 1,
+          "content": "more words",
+          "similarity": 0,
+          "wordCount": 2,
+          "score": 1.584962500721156
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "xxx",
+      "embeddingModel": "fixture"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "score": 4.459431618637297,
+          "similarity": 0,
+          "wordCount": 21,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>",
+          "similarity": 0,
+          "wordCount": 21,
+          "score": 4.459431618637297
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "cosine",
+      "wordCountThreshold": 1,
+      "semanticFilter": "xxx",
+      "embeddingModel": "fixture"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "markdown",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "cosine-block",
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "score": 3.9068905956085187,
+          "similarity": 0,
+          "wordCount": 14,
+          "sourceDocument": 0,
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "matchedCount": 1,
+        "analyzedDocuments": 1,
+        "embeddingsUsed": false
+      },
+      "raw": [
+        {
+          "index": 0,
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>",
+          "similarity": 0,
+          "wordCount": 14,
+          "score": 3.9068905956085187
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "noop"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "chunk",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "noop"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "chunk",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "content": ""
+        }
+      ],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "noop"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "chunk",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "content": "ONE two one"
+        },
+        {
+          "index": 1,
+          "content": "more words"
+        }
+      ],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "noop"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "chunk",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "content": "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+        }
+      ],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "noop"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "chunk",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "content": "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+        }
+      ],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "tableCount": 0
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "tableCount": 0
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "tableCount": 0
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "table",
+          "content": "{\"headers\":[\"A\",\"B\"],\"rows\":[[\"one\",\"two\"]]}",
+          "headers": [
+            "A",
+            "B"
+          ],
+          "rows": [
+            [
+              "one",
+              "two"
+            ]
+          ],
+          "caption": "Caption",
+          "sourceSection": 0
+        }
+      ],
+      "summary": {
+        "tableCount": 1
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "table",
+          "content": "{\"headers\":[\"OuterInner\"],\"rows\":[[\"Inner\"]]}",
+          "headers": [
+            "OuterInner"
+          ],
+          "rows": [
+            [
+              "Inner"
+            ]
+          ],
+          "caption": null,
+          "sourceSection": 0
+        },
+        {
+          "index": 1,
+          "type": "table",
+          "content": "{\"headers\":[\"Inner\"],\"rows\":[]}",
+          "headers": [
+            "Inner"
+          ],
+          "rows": [],
+          "caption": null,
+          "sourceSection": 0
+        }
+      ],
+      "summary": {
+        "tableCount": 2
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables",
+      "includeCaptions": false
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "tableCount": 0
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables",
+      "includeCaptions": false
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "tableCount": 0
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables",
+      "includeCaptions": false
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "tableCount": 0
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables",
+      "includeCaptions": false
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "table",
+          "content": "{\"headers\":[\"A\",\"B\"],\"rows\":[[\"one\",\"two\"]]}",
+          "headers": [
+            "A",
+            "B"
+          ],
+          "rows": [
+            [
+              "one",
+              "two"
+            ]
+          ],
+          "caption": null,
+          "sourceSection": 0
+        }
+      ],
+      "summary": {
+        "tableCount": 1
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "tables",
+      "includeCaptions": false
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "table",
+          "content": "{\"headers\":[\"OuterInner\"],\"rows\":[[\"Inner\"]]}",
+          "headers": [
+            "OuterInner"
+          ],
+          "rows": [
+            [
+              "Inner"
+            ]
+          ],
+          "caption": null,
+          "sourceSection": 0
+        },
+        {
+          "index": 1,
+          "type": "table",
+          "content": "{\"headers\":[\"Inner\"],\"rows\":[]}",
+          "headers": [
+            "Inner"
+          ],
+          "rows": [],
+          "caption": null,
+          "sourceSection": 0
+        }
+      ],
+      "summary": {
+        "tableCount": 2
+      },
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "first": "(one|two)",
+        "invalid": "[",
+        "missing": "(z)?two"
+      }
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"first\":[],\"invalid\":[],\"missing\":[]}",
+          "data": {
+            "first": [],
+            "invalid": [],
+            "missing": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 3
+      },
+      "raw": {
+        "first": [],
+        "invalid": [],
+        "missing": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "first": "(one|two)",
+        "invalid": "[",
+        "missing": "(z)?two"
+      }
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"first\":[],\"invalid\":[],\"missing\":[]}",
+          "data": {
+            "first": [],
+            "invalid": [],
+            "missing": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 3
+      },
+      "raw": {
+        "first": [],
+        "invalid": [],
+        "missing": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "first": "(one|two)",
+        "invalid": "[",
+        "missing": "(z)?two"
+      }
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"first\":[\"ONE\",\"two\",\"one\"],\"invalid\":[],\"missing\":[\"\"]}",
+          "data": {
+            "first": [
+              "ONE",
+              "two",
+              "one"
+            ],
+            "invalid": [],
+            "missing": [
+              ""
+            ]
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 3
+      },
+      "raw": {
+        "first": [
+          "ONE",
+          "two",
+          "one"
+        ],
+        "invalid": [],
+        "missing": [
+          ""
+        ]
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "first": "(one|two)",
+        "invalid": "[",
+        "missing": "(z)?two"
+      }
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"first\":[\"one\",\"two\"],\"invalid\":[],\"missing\":[\"\"]}",
+          "data": {
+            "first": [
+              "one",
+              "two"
+            ],
+            "invalid": [],
+            "missing": [
+              ""
+            ]
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 3
+      },
+      "raw": {
+        "first": [
+          "one",
+          "two"
+        ],
+        "invalid": [],
+        "missing": [
+          ""
+        ]
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "first": "(one|two)",
+        "invalid": "[",
+        "missing": "(z)?two"
+      }
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"first\":[],\"invalid\":[],\"missing\":[]}",
+          "data": {
+            "first": [],
+            "invalid": [],
+            "missing": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 3
+      },
+      "raw": {
+        "first": [],
+        "invalid": [],
+        "missing": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "g"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "g"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "g"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[\"ONE\",\"two\",\"one\",\"more\",\"words\"]}",
+          "data": {
+            "words": [
+              "ONE",
+              "two",
+              "one",
+              "more",
+              "words"
+            ]
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": [
+          "ONE",
+          "two",
+          "one",
+          "more",
+          "words"
+        ]
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "g"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[\"table\",\"caption\",\"Caption\",\"caption\",\"tr\",\"th\",\"A\",\"th\",\"th\",\"B\",\"th\",\"tr\",\"tr\",\"td\",\"one\",\"td\",\"td\",\"two\",\"td\",\"tr\",\"table\"]}",
+          "data": {
+            "words": [
+              "table",
+              "caption",
+              "Caption",
+              "caption",
+              "tr",
+              "th",
+              "A",
+              "th",
+              "th",
+              "B",
+              "th",
+              "tr",
+              "tr",
+              "td",
+              "one",
+              "td",
+              "td",
+              "two",
+              "td",
+              "tr",
+              "table"
+            ]
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": [
+          "table",
+          "caption",
+          "Caption",
+          "caption",
+          "tr",
+          "th",
+          "A",
+          "th",
+          "th",
+          "B",
+          "th",
+          "tr",
+          "tr",
+          "td",
+          "one",
+          "td",
+          "td",
+          "two",
+          "td",
+          "tr",
+          "table"
+        ]
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "g"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[\"table\",\"tr\",\"td\",\"Outer\",\"table\",\"tr\",\"td\",\"Inner\",\"td\",\"tr\",\"table\",\"td\",\"tr\",\"table\"]}",
+          "data": {
+            "words": [
+              "table",
+              "tr",
+              "td",
+              "Outer",
+              "table",
+              "tr",
+              "td",
+              "Inner",
+              "td",
+              "tr",
+              "table",
+              "td",
+              "tr",
+              "table"
+            ]
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": [
+          "table",
+          "tr",
+          "td",
+          "Outer",
+          "table",
+          "tr",
+          "td",
+          "Inner",
+          "td",
+          "tr",
+          "table",
+          "td",
+          "tr",
+          "table"
+        ]
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "y"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "y"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "y"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[\"ONE\"]}",
+          "data": {
+            "words": [
+              "ONE"
+            ]
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": [
+          "ONE"
+        ]
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "y"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "y"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "qq"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": []
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "qq"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "qq"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "ONE two one",
+        "more words"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "qq"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><caption> Caption </caption><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  },
+  {
+    "strategy": {
+      "preset": "regex",
+      "patterns": {
+        "words": "\\w+"
+      },
+      "flags": "qq"
+    },
+    "args": {
+      "url": "https://example.com/",
+      "sections": [
+        "<table><tr><td>Outer<table><tr><td>Inner</td></tr></table></td></tr></table>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "regex",
+          "content": "{\"words\":[]}",
+          "data": {
+            "words": []
+          },
+          "sourceUrl": "https://example.com/"
+        }
+      ],
+      "summary": {
+        "patternCount": 1
+      },
+      "raw": {
+        "words": []
+      }
+    }
+  }
+]

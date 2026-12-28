@@ -1,0 +1,6883 @@
+{
+  "corpus": [
+    {
+      "candidate": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+      "mime": "text/html",
+      "bytes": 260066,
+      "sha256": "9b12b90d552ae3d7e6743648a1b03fc5fd75cca5785141f9ce7be174e0a613dc",
+      "elements": 2829,
+      "anchors": 719,
+      "tables": 2,
+      "code": 602,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://docs.python.org/3/library/pathlib.html",
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "mime": "text/html",
+      "bytes": 271233,
+      "sha256": "77406f2fecaee31041d6b8a3427d4b8dc8297c45e91540d65db0f65be7bda549",
+      "elements": 6349,
+      "anchors": 489,
+      "tables": 2,
+      "code": 566,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://doc.rust-lang.org/std/collections/struct.HashMap.html",
+      "url": "https://doc.rust-lang.org/std/collections/struct.HashMap.html",
+      "mime": "text/html",
+      "bytes": 196442,
+      "sha256": "8055dc03a935856ff0240fce73f6149ce8bcaeb2945edf9f86b5466e19bdb1ff",
+      "elements": 2905,
+      "anchors": 843,
+      "tables": 0,
+      "code": 251,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://go.dev/doc/effective_go",
+      "url": "https://go.dev/doc/effective_go",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 142916,
+      "sha256": "9a72a7a4580f8852019a632d5bd07cf30a33adbd580752f4f800a685d9fa8ef3",
+      "elements": 1484,
+      "anchors": 123,
+      "tables": 0,
+      "code": 742,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://docs.djangoproject.com/en/5.2/topics/db/queries/",
+      "url": "https://docs.djangoproject.com/en/5.2/topics/db/queries/",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 276651,
+      "sha256": "98cf301e3fc0c89fd4acd3fffdee8ce88720d71ca3b0d809d815d39fb92afa3e",
+      "elements": 6334,
+      "anchors": 425,
+      "tables": 0,
+      "code": 635,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 79626,
+      "sha256": "752e74241b98a7c9e103fd42ec6ed4ddf351e5068341f14d047613d1e18634ef",
+      "elements": 1487,
+      "anchors": 309,
+      "tables": 1,
+      "code": 100,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "mime": "text/html; charset=UTF-8",
+      "bytes": 623300,
+      "sha256": "cabf4bdf7def1723981e3fe137ab28a0b71790cfa145f4fb4ceeed3a908d1e4e",
+      "elements": 7143,
+      "anchors": 1089,
+      "tables": 0,
+      "code": 446,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.postgresql.org/docs/current/datatype-numeric.html",
+      "url": "https://www.postgresql.org/docs/current/datatype-numeric.html",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 41321,
+      "sha256": "73b7aac51e5e75a4f26fd464a47b64860973c4d23dcef9b50ed9e587a11ca4e5",
+      "elements": 596,
+      "anchors": 66,
+      "tables": 3,
+      "code": 155,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.sqlite.org/lang_select.html",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 2038298,
+      "sha256": "95fb63200a502ee35b69c18ec3c7aeda199844f68f9854bd23105ca3228cf300",
+      "elements": 15827,
+      "anchors": 268,
+      "tables": 0,
+      "code": 5,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.w3.org/TR/css-grid-1/",
+      "url": "https://www.w3.org/TR/css-grid-1/",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 957488,
+      "sha256": "53a47980a217f0b976e1ab8fa0b56944421f7e6311deef96a6aa591ddc693317",
+      "elements": 8114,
+      "anchors": 3014,
+      "tables": 15,
+      "code": 78,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.rfc-editor.org/rfc/rfc9457.html",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+      "mime": "text/html",
+      "bytes": 94720,
+      "sha256": "f705945670a08239544e8ce53ba8a8c41d4b67ccfcd1a36c0eb4ee851a35bbab",
+      "elements": 978,
+      "anchors": 321,
+      "tables": 1,
+      "code": 9,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://en.wikipedia.org/wiki/Alan_Turing",
+      "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+      "mime": "text/html; charset=UTF-8",
+      "bytes": 1371575,
+      "sha256": "b9410eb17a13d2646ca425200eafce33498c49c7bb9c1e272a3d6c24d8c68c18",
+      "elements": 9754,
+      "anchors": 2852,
+      "tables": 10,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://de.wikipedia.org/wiki/Europ%C3%A4ische_Union",
+      "url": "https://de.wikipedia.org/wiki/Europ%C3%A4ische_Union",
+      "mime": "text/html; charset=UTF-8",
+      "bytes": 1525942,
+      "sha256": "a5da87e0e55f82deb4b99f86e27df5d1174f95ced0f71cde3df2d24ad00304cb",
+      "elements": 13285,
+      "anchors": 3426,
+      "tables": 42,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.gov.uk/browse/benefits",
+      "url": "https://www.gov.uk/browse/benefits",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 63664,
+      "sha256": "1fc59902fc64185c30675bf001f2e71f11f6b8335c3d89f69ceb6e5c3b3cad21",
+      "elements": 419,
+      "anchors": 77,
+      "tables": 0,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.nhs.uk/conditions/diabetes/",
+      "url": "https://www.nhs.uk/conditions/diabetes/",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 35084,
+      "sha256": "4bd357e95b62759476beef9983ae2993086ae9fec7535fb66b64e1e860f120d1",
+      "elements": 274,
+      "anchors": 43,
+      "tables": 1,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://science.nasa.gov/solar-system/mars/facts/",
+      "excluded": "page HTTP 404 text/html; charset=UTF-8"
+    },
+    {
+      "candidate": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta",
+      "excluded": "page HTTP 404 text/html; charset=UTF-8"
+    },
+    {
+      "candidate": "https://www.nobelprize.org/prizes/physics/2024/summary/",
+      "url": "https://www.nobelprize.org/prizes/physics/2024/summary/",
+      "mime": "text/html; charset=UTF-8",
+      "bytes": 191292,
+      "sha256": "ae926a6f00acb7e6fe33967cf85164f79387c8275e89d26dd1ae7f8eea90463b",
+      "elements": 619,
+      "anchors": 82,
+      "tables": 0,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://plato.stanford.edu/entries/logic-classical/",
+      "url": "https://plato.stanford.edu/entries/logic-classical/",
+      "mime": "text/html",
+      "bytes": 138852,
+      "sha256": "e1f21892694a345d157579c6c53f8c09a31be00d733cac7b11492a4f609671d3",
+      "elements": 982,
+      "anchors": 126,
+      "tables": 1,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html",
+      "excluded": "robots pacing"
+    },
+    {
+      "candidate": "https://www.britannica.com/science/photosynthesis",
+      "excluded": "page HTTP 403 text/html; charset=UTF-8"
+    },
+    {
+      "candidate": "https://www.nps.gov/yell/planyourvisit/index.htm",
+      "url": "https://www.nps.gov/yell/planyourvisit/index.htm",
+      "mime": "text/html;charset=UTF-8",
+      "bytes": 57138,
+      "sha256": "0bc195f739c9d493f782ee5b77c3c1988a957826ed721ebaa561f0218d1f3f36",
+      "elements": 513,
+      "anchors": 50,
+      "tables": 1,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.worldbank.org/en/topic/climatechange/overview",
+      "url": "https://www.worldbank.org/ext/en/topic/climate-change",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 83049,
+      "sha256": "69942af02924611223f7ad84d7864bc2b3224973fcfb0293f7bee72ac3f6a46e",
+      "elements": 1478,
+      "anchors": 57,
+      "tables": 0,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.loc.gov/item/2015650300/",
+      "excluded": "robots pacing"
+    },
+    {
+      "candidate": "https://www.gutenberg.org/ebooks/1342",
+      "url": "https://www.gutenberg.org/ebooks/1342",
+      "mime": "text/html;charset=utf-8",
+      "bytes": 25693,
+      "sha256": "afc11af27344a9e1c4a824c5ae6179e6fc3eb2cafcd2ab81ed830bb53f1c0058",
+      "elements": 375,
+      "anchors": 79,
+      "tables": 1,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.ietf.org/process/rfcs/",
+      "url": "https://www.ietf.org/process/rfcs/",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 90505,
+      "sha256": "8ce9229d7378858247c4896b9fa7199a2bd4eb6ed954d2f75fbd010bd2d5f9e1",
+      "elements": 692,
+      "anchors": 198,
+      "tables": 0,
+      "code": 4,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.openstreetmap.org/about",
+      "url": "https://www.openstreetmap.org/about",
+      "mime": "text/html; charset=utf-8",
+      "bytes": 17721,
+      "sha256": "7d21707cc475bddda6a61f26385e07a62773f10150e56ee2c2bff9575db31682",
+      "elements": 192,
+      "anchors": 33,
+      "tables": 0,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.cern/science/physics/standard-model",
+      "excluded": "robots HTTP 301"
+    },
+    {
+      "candidate": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+      "excluded": "robots pacing"
+    },
+    {
+      "candidate": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases",
+      "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases",
+      "mime": "text/html; charset=UTF-8",
+      "bytes": 67987,
+      "sha256": "2183cc33f6cc32358672a28a6325f77a9b00074c27dc5884329e7be903069a7b",
+      "elements": 624,
+      "anchors": 126,
+      "tables": 0,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "mime": "text/html",
+      "bytes": 167170,
+      "sha256": "a4bea91b54927cce4ff62a0e04ba29aca85bdc27759418804493d2e8b30268a6",
+      "elements": 2069,
+      "anchors": 592,
+      "tables": 0,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.iana.org/assignments/media-types/media-types.xhtml",
+      "url": "https://www.iana.org/assignments/media-types",
+      "mime": "text/html; charset=UTF-8",
+      "bytes": 716453,
+      "sha256": "6202dd845f9e6f6f59d07c94af0aae39f9b895e9e456cfbc7c5bcf8607b3d383",
+      "elements": 20805,
+      "anchors": 6197,
+      "tables": 14,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.bls.gov/news.release/empsit.t01.htm",
+      "url": "https://www.bls.gov/news.release/empsit.t01.htm",
+      "mime": "text/html",
+      "bytes": 115015,
+      "sha256": "da71abd901d0795d34c0bdd5c41312742c8759ab2547abfef236dd430805d4d3",
+      "elements": 1766,
+      "anchors": 214,
+      "tables": 1,
+      "code": 0,
+      "containsAmpersand": true
+    },
+    {
+      "candidate": "https://www.metmuseum.org/art/collection/search/436535",
+      "excluded": "robots HTTP 429"
+    },
+    {
+      "candidate": "https://www.imdb.com/title/tt0111161/",
+      "excluded": "robots denied"
+    },
+    {
+      "candidate": "https://www.scrum.org/resources/scrum-guide",
+      "excluded": "robots HTTP 403"
+    }
+  ],
+  "measurements": [
+    {
+      "kind": "live",
+      "macOS": "26.6.2",
+      "cores": 14,
+      "cpu": "Apple M3 Max",
+      "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "workers": 8,
+      "repeat": 1,
+      "rounds": 4,
+      "pages": 26,
+      "runs": [
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 4.707613,
+          "completed": 26,
+          "pagesPerSecond": 5.523,
+          "failures": [],
+          "cpuSeconds": 0.328164,
+          "peakRSSMiB": 29.734,
+          "links": 21804,
+          "markdownBytes": 0,
+          "outputs": [
+            [
+              3426,
+              0
+            ],
+            [
+              719,
+              0
+            ],
+            [
+              843,
+              0
+            ],
+            [
+              425,
+              0
+            ],
+            [
+              487,
+              0
+            ],
+            [
+              2852,
+              0
+            ],
+            [
+              123,
+              0
+            ],
+            [
+              1089,
+              0
+            ],
+            [
+              309,
+              0
+            ],
+            [
+              126,
+              0
+            ],
+            [
+              214,
+              0
+            ],
+            [
+              125,
+              0
+            ],
+            [
+              592,
+              0
+            ],
+            [
+              77,
+              0
+            ],
+            [
+              79,
+              0
+            ],
+            [
+              6195,
+              0
+            ],
+            [
+              198,
+              0
+            ],
+            [
+              43,
+              0
+            ],
+            [
+              74,
+              0
+            ],
+            [
+              49,
+              0
+            ],
+            [
+              33,
+              0
+            ],
+            [
+              66,
+              0
+            ],
+            [
+              321,
+              0
+            ],
+            [
+              268,
+              0
+            ],
+            [
+              3014,
+              0
+            ],
+            [
+              57,
+              0
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 4683,
+            "fetchMs": 4123
+          }
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 5.149604,
+          "completed": 26,
+          "pagesPerSecond": 5.049,
+          "failures": [],
+          "cpuSeconds": 0.360498,
+          "peakRSSMiB": 30.625,
+          "links": 9900,
+          "markdownBytes": 0,
+          "outputs": [
+            [
+              1910,
+              0
+            ],
+            [
+              543,
+              0
+            ],
+            [
+              132,
+              0
+            ],
+            [
+              104,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              1695,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              943,
+              0
+            ],
+            [
+              170,
+              0
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              169,
+              0
+            ],
+            [
+              96,
+              0
+            ],
+            [
+              420,
+              0
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              61,
+              0
+            ],
+            [
+              2854,
+              0
+            ],
+            [
+              127,
+              0
+            ],
+            [
+              31,
+              0
+            ],
+            [
+              48,
+              0
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              45,
+              0
+            ],
+            [
+              31,
+              0
+            ],
+            [
+              46,
+              0
+            ],
+            [
+              151,
+              0
+            ],
+            [
+              48,
+              0
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 5128,
+            "fetchMs": 4293
+          }
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 4.328816,
+          "completed": 26,
+          "pagesPerSecond": 6.006,
+          "failures": [],
+          "cpuSeconds": 0.551948,
+          "peakRSSMiB": 34.984,
+          "links": 9900,
+          "markdownBytes": 2373814,
+          "outputs": [
+            [
+              1910,
+              453209
+            ],
+            [
+              543,
+              37995
+            ],
+            [
+              132,
+              85935
+            ],
+            [
+              104,
+              82189
+            ],
+            [
+              34,
+              71894
+            ],
+            [
+              1695,
+              288070
+            ],
+            [
+              60,
+              102557
+            ],
+            [
+              943,
+              70616
+            ],
+            [
+              170,
+              12392
+            ],
+            [
+              64,
+              126305
+            ],
+            [
+              169,
+              7208
+            ],
+            [
+              96,
+              9233
+            ],
+            [
+              420,
+              39638
+            ],
+            [
+              50,
+              3457
+            ],
+            [
+              61,
+              7417
+            ],
+            [
+              2854,
+              494545
+            ],
+            [
+              127,
+              9330
+            ],
+            [
+              31,
+              4840
+            ],
+            [
+              48,
+              5756
+            ],
+            [
+              38,
+              6596
+            ],
+            [
+              30,
+              3141
+            ],
+            [
+              45,
+              18616
+            ],
+            [
+              31,
+              37057
+            ],
+            [
+              46,
+              64888
+            ],
+            [
+              151,
+              301072
+            ],
+            [
+              48,
+              29858
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 4310,
+            "fetchMs": 3395
+          }
+        },
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 2.454849,
+          "completed": 26,
+          "pagesPerSecond": 10.591,
+          "failures": [],
+          "cpuSeconds": 0.416729,
+          "peakRSSMiB": 42.969,
+          "links": 21804,
+          "markdownBytes": 2707401,
+          "outputs": [
+            [
+              3426,
+              477069
+            ],
+            [
+              719,
+              42879
+            ],
+            [
+              843,
+              115104
+            ],
+            [
+              425,
+              97535
+            ],
+            [
+              487,
+              89368
+            ],
+            [
+              2852,
+              317475
+            ],
+            [
+              123,
+              103270
+            ],
+            [
+              1089,
+              76777
+            ],
+            [
+              309,
+              16672
+            ],
+            [
+              126,
+              126755
+            ],
+            [
+              214,
+              8412
+            ],
+            [
+              125,
+              9593
+            ],
+            [
+              592,
+              39046
+            ],
+            [
+              77,
+              2595
+            ],
+            [
+              79,
+              7864
+            ],
+            [
+              6195,
+              610590
+            ],
+            [
+              198,
+              10442
+            ],
+            [
+              43,
+              4870
+            ],
+            [
+              74,
+              2031
+            ],
+            [
+              49,
+              5761
+            ],
+            [
+              33,
+              2977
+            ],
+            [
+              66,
+              20123
+            ],
+            [
+              321,
+              47158
+            ],
+            [
+              268,
+              63193
+            ],
+            [
+              3014,
+              379008
+            ],
+            [
+              57,
+              30834
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 2434,
+            "fetchMs": 1866
+          }
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 4.105942,
+          "completed": 26,
+          "pagesPerSecond": 6.332,
+          "failures": [],
+          "cpuSeconds": 0.398225,
+          "peakRSSMiB": 44.75,
+          "links": 21804,
+          "markdownBytes": 2707401,
+          "outputs": [
+            [
+              3426,
+              477069
+            ],
+            [
+              719,
+              42879
+            ],
+            [
+              843,
+              115104
+            ],
+            [
+              425,
+              97535
+            ],
+            [
+              487,
+              89368
+            ],
+            [
+              2852,
+              317475
+            ],
+            [
+              123,
+              103270
+            ],
+            [
+              1089,
+              76777
+            ],
+            [
+              309,
+              16672
+            ],
+            [
+              126,
+              126755
+            ],
+            [
+              214,
+              8412
+            ],
+            [
+              125,
+              9593
+            ],
+            [
+              592,
+              39046
+            ],
+            [
+              77,
+              2595
+            ],
+            [
+              79,
+              7864
+            ],
+            [
+              6195,
+              610590
+            ],
+            [
+              198,
+              10442
+            ],
+            [
+              43,
+              4870
+            ],
+            [
+              74,
+              2031
+            ],
+            [
+              49,
+              5761
+            ],
+            [
+              33,
+              2977
+            ],
+            [
+              66,
+              20123
+            ],
+            [
+              321,
+              47158
+            ],
+            [
+              268,
+              63193
+            ],
+            [
+              3014,
+              379008
+            ],
+            [
+              57,
+              30834
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 4085,
+            "fetchMs": 3397
+          }
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 3.79946,
+          "completed": 26,
+          "pagesPerSecond": 6.843,
+          "failures": [],
+          "cpuSeconds": 0.634782,
+          "peakRSSMiB": 36.75,
+          "links": 9900,
+          "markdownBytes": 2373814,
+          "outputs": [
+            [
+              1910,
+              453209
+            ],
+            [
+              543,
+              37995
+            ],
+            [
+              132,
+              85935
+            ],
+            [
+              104,
+              82189
+            ],
+            [
+              34,
+              71894
+            ],
+            [
+              1695,
+              288070
+            ],
+            [
+              60,
+              102557
+            ],
+            [
+              943,
+              70616
+            ],
+            [
+              170,
+              12392
+            ],
+            [
+              64,
+              126305
+            ],
+            [
+              169,
+              7208
+            ],
+            [
+              96,
+              9233
+            ],
+            [
+              420,
+              39638
+            ],
+            [
+              50,
+              3457
+            ],
+            [
+              61,
+              7417
+            ],
+            [
+              2854,
+              494545
+            ],
+            [
+              127,
+              9330
+            ],
+            [
+              31,
+              4840
+            ],
+            [
+              48,
+              5756
+            ],
+            [
+              38,
+              6596
+            ],
+            [
+              30,
+              3141
+            ],
+            [
+              45,
+              18616
+            ],
+            [
+              31,
+              37057
+            ],
+            [
+              46,
+              64888
+            ],
+            [
+              151,
+              301072
+            ],
+            [
+              48,
+              29858
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 3785,
+            "fetchMs": 2120
+          }
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 2.563979,
+          "completed": 26,
+          "pagesPerSecond": 10.14,
+          "failures": [],
+          "cpuSeconds": 0.346169,
+          "peakRSSMiB": 31.438,
+          "links": 9900,
+          "markdownBytes": 0,
+          "outputs": [
+            [
+              1910,
+              0
+            ],
+            [
+              543,
+              0
+            ],
+            [
+              132,
+              0
+            ],
+            [
+              104,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              1695,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              943,
+              0
+            ],
+            [
+              170,
+              0
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              169,
+              0
+            ],
+            [
+              96,
+              0
+            ],
+            [
+              420,
+              0
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              61,
+              0
+            ],
+            [
+              2854,
+              0
+            ],
+            [
+              127,
+              0
+            ],
+            [
+              31,
+              0
+            ],
+            [
+              48,
+              0
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              45,
+              0
+            ],
+            [
+              31,
+              0
+            ],
+            [
+              46,
+              0
+            ],
+            [
+              151,
+              0
+            ],
+            [
+              48,
+              0
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 2538,
+            "fetchMs": 1873
+          }
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 2.460805,
+          "completed": 26,
+          "pagesPerSecond": 10.566,
+          "failures": [],
+          "cpuSeconds": 0.280753,
+          "peakRSSMiB": 29.984,
+          "links": 21804,
+          "markdownBytes": 0,
+          "outputs": [
+            [
+              3426,
+              0
+            ],
+            [
+              719,
+              0
+            ],
+            [
+              843,
+              0
+            ],
+            [
+              425,
+              0
+            ],
+            [
+              487,
+              0
+            ],
+            [
+              2852,
+              0
+            ],
+            [
+              123,
+              0
+            ],
+            [
+              1089,
+              0
+            ],
+            [
+              309,
+              0
+            ],
+            [
+              126,
+              0
+            ],
+            [
+              214,
+              0
+            ],
+            [
+              125,
+              0
+            ],
+            [
+              592,
+              0
+            ],
+            [
+              77,
+              0
+            ],
+            [
+              79,
+              0
+            ],
+            [
+              6195,
+              0
+            ],
+            [
+              198,
+              0
+            ],
+            [
+              43,
+              0
+            ],
+            [
+              74,
+              0
+            ],
+            [
+              49,
+              0
+            ],
+            [
+              33,
+              0
+            ],
+            [
+              66,
+              0
+            ],
+            [
+              321,
+              0
+            ],
+            [
+              268,
+              0
+            ],
+            [
+              3014,
+              0
+            ],
+            [
+              57,
+              0
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 2436,
+            "fetchMs": 1796
+          }
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 2.472914,
+          "completed": 26,
+          "pagesPerSecond": 10.514,
+          "failures": [],
+          "cpuSeconds": 0.273268,
+          "peakRSSMiB": 30.719,
+          "links": 21804,
+          "markdownBytes": 0,
+          "outputs": [
+            [
+              3426,
+              0
+            ],
+            [
+              719,
+              0
+            ],
+            [
+              843,
+              0
+            ],
+            [
+              425,
+              0
+            ],
+            [
+              487,
+              0
+            ],
+            [
+              2852,
+              0
+            ],
+            [
+              123,
+              0
+            ],
+            [
+              1089,
+              0
+            ],
+            [
+              309,
+              0
+            ],
+            [
+              126,
+              0
+            ],
+            [
+              214,
+              0
+            ],
+            [
+              125,
+              0
+            ],
+            [
+              592,
+              0
+            ],
+            [
+              77,
+              0
+            ],
+            [
+              79,
+              0
+            ],
+            [
+              6195,
+              0
+            ],
+            [
+              198,
+              0
+            ],
+            [
+              43,
+              0
+            ],
+            [
+              74,
+              0
+            ],
+            [
+              49,
+              0
+            ],
+            [
+              33,
+              0
+            ],
+            [
+              66,
+              0
+            ],
+            [
+              321,
+              0
+            ],
+            [
+              268,
+              0
+            ],
+            [
+              3014,
+              0
+            ],
+            [
+              57,
+              0
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 2448,
+            "fetchMs": 1856
+          }
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 3.022113,
+          "completed": 26,
+          "pagesPerSecond": 8.603,
+          "failures": [],
+          "cpuSeconds": 0.324955,
+          "peakRSSMiB": 33.578,
+          "links": 9900,
+          "markdownBytes": 0,
+          "outputs": [
+            [
+              1910,
+              0
+            ],
+            [
+              543,
+              0
+            ],
+            [
+              132,
+              0
+            ],
+            [
+              104,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              1695,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              943,
+              0
+            ],
+            [
+              170,
+              0
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              169,
+              0
+            ],
+            [
+              96,
+              0
+            ],
+            [
+              420,
+              0
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              61,
+              0
+            ],
+            [
+              2854,
+              0
+            ],
+            [
+              127,
+              0
+            ],
+            [
+              31,
+              0
+            ],
+            [
+              48,
+              0
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              45,
+              0
+            ],
+            [
+              31,
+              0
+            ],
+            [
+              46,
+              0
+            ],
+            [
+              151,
+              0
+            ],
+            [
+              48,
+              0
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 2998,
+            "fetchMs": 2371
+          }
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 3.657605,
+          "completed": 26,
+          "pagesPerSecond": 7.108,
+          "failures": [],
+          "cpuSeconds": 0.552441,
+          "peakRSSMiB": 39.25,
+          "links": 9900,
+          "markdownBytes": 2373814,
+          "outputs": [
+            [
+              1910,
+              453209
+            ],
+            [
+              543,
+              37995
+            ],
+            [
+              132,
+              85935
+            ],
+            [
+              104,
+              82189
+            ],
+            [
+              34,
+              71894
+            ],
+            [
+              1695,
+              288070
+            ],
+            [
+              60,
+              102557
+            ],
+            [
+              943,
+              70616
+            ],
+            [
+              170,
+              12392
+            ],
+            [
+              64,
+              126305
+            ],
+            [
+              169,
+              7208
+            ],
+            [
+              96,
+              9233
+            ],
+            [
+              420,
+              39638
+            ],
+            [
+              50,
+              3457
+            ],
+            [
+              61,
+              7417
+            ],
+            [
+              2854,
+              494545
+            ],
+            [
+              127,
+              9330
+            ],
+            [
+              31,
+              4840
+            ],
+            [
+              48,
+              5756
+            ],
+            [
+              38,
+              6596
+            ],
+            [
+              30,
+              3141
+            ],
+            [
+              45,
+              18616
+            ],
+            [
+              31,
+              37057
+            ],
+            [
+              46,
+              64888
+            ],
+            [
+              151,
+              301072
+            ],
+            [
+              48,
+              29858
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 3640,
+            "fetchMs": 2817
+          }
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 8.663949,
+          "completed": 26,
+          "pagesPerSecond": 3.001,
+          "failures": [],
+          "cpuSeconds": 0.501079,
+          "peakRSSMiB": 45.281,
+          "links": 21804,
+          "markdownBytes": 2707401,
+          "outputs": [
+            [
+              3426,
+              477069
+            ],
+            [
+              719,
+              42879
+            ],
+            [
+              843,
+              115104
+            ],
+            [
+              425,
+              97535
+            ],
+            [
+              487,
+              89368
+            ],
+            [
+              2852,
+              317475
+            ],
+            [
+              123,
+              103270
+            ],
+            [
+              1089,
+              76777
+            ],
+            [
+              309,
+              16672
+            ],
+            [
+              126,
+              126755
+            ],
+            [
+              214,
+              8412
+            ],
+            [
+              125,
+              9593
+            ],
+            [
+              592,
+              39046
+            ],
+            [
+              77,
+              2595
+            ],
+            [
+              79,
+              7864
+            ],
+            [
+              6195,
+              610590
+            ],
+            [
+              198,
+              10442
+            ],
+            [
+              43,
+              4870
+            ],
+            [
+              74,
+              2031
+            ],
+            [
+              49,
+              5761
+            ],
+            [
+              33,
+              2977
+            ],
+            [
+              66,
+              20123
+            ],
+            [
+              321,
+              47158
+            ],
+            [
+              268,
+              63193
+            ],
+            [
+              3014,
+              379008
+            ],
+            [
+              57,
+              30834
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 8648,
+            "fetchMs": 7995
+          }
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 2.41907,
+          "completed": 26,
+          "pagesPerSecond": 10.748,
+          "failures": [],
+          "cpuSeconds": 0.388978,
+          "peakRSSMiB": 43.094,
+          "links": 21804,
+          "markdownBytes": 2707401,
+          "outputs": [
+            [
+              3426,
+              477069
+            ],
+            [
+              719,
+              42879
+            ],
+            [
+              843,
+              115104
+            ],
+            [
+              425,
+              97535
+            ],
+            [
+              487,
+              89368
+            ],
+            [
+              2852,
+              317475
+            ],
+            [
+              123,
+              103270
+            ],
+            [
+              1089,
+              76777
+            ],
+            [
+              309,
+              16672
+            ],
+            [
+              126,
+              126755
+            ],
+            [
+              214,
+              8412
+            ],
+            [
+              125,
+              9593
+            ],
+            [
+              592,
+              39046
+            ],
+            [
+              77,
+              2595
+            ],
+            [
+              79,
+              7864
+            ],
+            [
+              6195,
+              610590
+            ],
+            [
+              198,
+              10442
+            ],
+            [
+              43,
+              4870
+            ],
+            [
+              74,
+              2031
+            ],
+            [
+              49,
+              5761
+            ],
+            [
+              33,
+              2977
+            ],
+            [
+              66,
+              20123
+            ],
+            [
+              321,
+              47158
+            ],
+            [
+              268,
+              63193
+            ],
+            [
+              3014,
+              379008
+            ],
+            [
+              57,
+              30834
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 2397,
+            "fetchMs": 2068
+          }
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 3.371526,
+          "completed": 26,
+          "pagesPerSecond": 7.712,
+          "failures": [],
+          "cpuSeconds": 0.48656,
+          "peakRSSMiB": 36.141,
+          "links": 9900,
+          "markdownBytes": 2373814,
+          "outputs": [
+            [
+              1910,
+              453209
+            ],
+            [
+              543,
+              37995
+            ],
+            [
+              132,
+              85935
+            ],
+            [
+              104,
+              82189
+            ],
+            [
+              34,
+              71894
+            ],
+            [
+              1695,
+              288070
+            ],
+            [
+              60,
+              102557
+            ],
+            [
+              943,
+              70616
+            ],
+            [
+              170,
+              12392
+            ],
+            [
+              64,
+              126305
+            ],
+            [
+              169,
+              7208
+            ],
+            [
+              96,
+              9233
+            ],
+            [
+              420,
+              39638
+            ],
+            [
+              50,
+              3457
+            ],
+            [
+              61,
+              7417
+            ],
+            [
+              2854,
+              494545
+            ],
+            [
+              127,
+              9330
+            ],
+            [
+              31,
+              4840
+            ],
+            [
+              48,
+              5756
+            ],
+            [
+              38,
+              6596
+            ],
+            [
+              30,
+              3141
+            ],
+            [
+              45,
+              18616
+            ],
+            [
+              31,
+              37057
+            ],
+            [
+              46,
+              64888
+            ],
+            [
+              151,
+              301072
+            ],
+            [
+              48,
+              29858
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 3356,
+            "fetchMs": 2900
+          }
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 2.268635,
+          "completed": 26,
+          "pagesPerSecond": 11.461,
+          "failures": [],
+          "cpuSeconds": 0.342095,
+          "peakRSSMiB": 29.703,
+          "links": 9900,
+          "markdownBytes": 0,
+          "outputs": [
+            [
+              1910,
+              0
+            ],
+            [
+              543,
+              0
+            ],
+            [
+              132,
+              0
+            ],
+            [
+              104,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              1695,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              943,
+              0
+            ],
+            [
+              170,
+              0
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              169,
+              0
+            ],
+            [
+              96,
+              0
+            ],
+            [
+              420,
+              0
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              61,
+              0
+            ],
+            [
+              2854,
+              0
+            ],
+            [
+              127,
+              0
+            ],
+            [
+              31,
+              0
+            ],
+            [
+              48,
+              0
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              45,
+              0
+            ],
+            [
+              31,
+              0
+            ],
+            [
+              46,
+              0
+            ],
+            [
+              151,
+              0
+            ],
+            [
+              48,
+              0
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 2251,
+            "fetchMs": 1815
+          }
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 2.543686,
+          "completed": 26,
+          "pagesPerSecond": 10.221,
+          "failures": [],
+          "cpuSeconds": 0.231905,
+          "peakRSSMiB": 31.453,
+          "links": 21804,
+          "markdownBytes": 0,
+          "outputs": [
+            [
+              3426,
+              0
+            ],
+            [
+              719,
+              0
+            ],
+            [
+              843,
+              0
+            ],
+            [
+              425,
+              0
+            ],
+            [
+              487,
+              0
+            ],
+            [
+              2852,
+              0
+            ],
+            [
+              123,
+              0
+            ],
+            [
+              1089,
+              0
+            ],
+            [
+              309,
+              0
+            ],
+            [
+              126,
+              0
+            ],
+            [
+              214,
+              0
+            ],
+            [
+              125,
+              0
+            ],
+            [
+              592,
+              0
+            ],
+            [
+              77,
+              0
+            ],
+            [
+              79,
+              0
+            ],
+            [
+              6195,
+              0
+            ],
+            [
+              198,
+              0
+            ],
+            [
+              43,
+              0
+            ],
+            [
+              74,
+              0
+            ],
+            [
+              49,
+              0
+            ],
+            [
+              33,
+              0
+            ],
+            [
+              66,
+              0
+            ],
+            [
+              321,
+              0
+            ],
+            [
+              268,
+              0
+            ],
+            [
+              3014,
+              0
+            ],
+            [
+              57,
+              0
+            ]
+          ],
+          "lastResult": {
+            "url": "https://www.sqlite.org/lang_select.html",
+            "completedMs": 2525,
+            "fetchMs": 2274
+          }
+        }
+      ],
+      "medians": [
+        {
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 2.5083,
+          "pagesPerSecond": 10.3675,
+          "cpuSeconds": 0.27701,
+          "peakRSSMiB": 30.3515,
+          "completed": 26.0
+        },
+        {
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 2.793046,
+          "pagesPerSecond": 9.3715,
+          "cpuSeconds": 0.344132,
+          "peakRSSMiB": 31.0315,
+          "completed": 26.0
+        },
+        {
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 3.280396,
+          "pagesPerSecond": 8.4615,
+          "cpuSeconds": 0.407477,
+          "peakRSSMiB": 43.922,
+          "completed": 26.0
+        },
+        {
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 3.728533,
+          "pagesPerSecond": 6.9755,
+          "cpuSeconds": 0.552194,
+          "peakRSSMiB": 36.4455,
+          "completed": 26.0
+        }
+      ]
+    },
+    {
+      "kind": "replay",
+      "macOS": "26.6.2",
+      "cores": 14,
+      "cpu": "Apple M3 Max",
+      "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "workers": 8,
+      "repeat": 8,
+      "rounds": 8,
+      "pages": 26,
+      "runs": [
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.070505,
+          "completed": 208,
+          "pagesPerSecond": 2950.163,
+          "failures": [],
+          "cpuSeconds": 0.429598,
+          "peakRSSMiB": 49.812,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.090187,
+          "completed": 208,
+          "pagesPerSecond": 2306.325,
+          "failures": [],
+          "cpuSeconds": 0.562732,
+          "peakRSSMiB": 50.641,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.283762,
+          "completed": 208,
+          "pagesPerSecond": 733.01,
+          "failures": [],
+          "cpuSeconds": 2.05268,
+          "peakRSSMiB": 76.297,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.209178,
+          "completed": 208,
+          "pagesPerSecond": 994.37,
+          "failures": [],
+          "cpuSeconds": 1.436763,
+          "peakRSSMiB": 94.266,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.206276,
+          "completed": 208,
+          "pagesPerSecond": 1008.356,
+          "failures": [],
+          "cpuSeconds": 1.458529,
+          "peakRSSMiB": 81.906,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.271132,
+          "completed": 208,
+          "pagesPerSecond": 767.153,
+          "failures": [],
+          "cpuSeconds": 1.969437,
+          "peakRSSMiB": 80.125,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.09339,
+          "completed": 208,
+          "pagesPerSecond": 2227.23,
+          "failures": [],
+          "cpuSeconds": 0.572907,
+          "peakRSSMiB": 47.672,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.073622,
+          "completed": 208,
+          "pagesPerSecond": 2825.226,
+          "failures": [],
+          "cpuSeconds": 0.445494,
+          "peakRSSMiB": 46.188,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.068277,
+          "completed": 208,
+          "pagesPerSecond": 3046.431,
+          "failures": [],
+          "cpuSeconds": 0.432446,
+          "peakRSSMiB": 44.438,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.089209,
+          "completed": 208,
+          "pagesPerSecond": 2331.598,
+          "failures": [],
+          "cpuSeconds": 0.570857,
+          "peakRSSMiB": 47.797,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.262208,
+          "completed": 208,
+          "pagesPerSecond": 793.264,
+          "failures": [],
+          "cpuSeconds": 1.948149,
+          "peakRSSMiB": 73.922,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.206851,
+          "completed": 208,
+          "pagesPerSecond": 1005.555,
+          "failures": [],
+          "cpuSeconds": 1.453502,
+          "peakRSSMiB": 85.875,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.204942,
+          "completed": 208,
+          "pagesPerSecond": 1014.92,
+          "failures": [],
+          "cpuSeconds": 1.474824,
+          "peakRSSMiB": 81.344,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.264619,
+          "completed": 208,
+          "pagesPerSecond": 786.035,
+          "failures": [],
+          "cpuSeconds": 1.869131,
+          "peakRSSMiB": 71.828,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.092084,
+          "completed": 208,
+          "pagesPerSecond": 2258.796,
+          "failures": [],
+          "cpuSeconds": 0.573194,
+          "peakRSSMiB": 48.625,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.069131,
+          "completed": 208,
+          "pagesPerSecond": 3008.777,
+          "failures": [],
+          "cpuSeconds": 0.431189,
+          "peakRSSMiB": 50.453,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 5,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.068756,
+          "completed": 208,
+          "pagesPerSecond": 3025.191,
+          "failures": [],
+          "cpuSeconds": 0.440645,
+          "peakRSSMiB": 43.625,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 5,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.093582,
+          "completed": 208,
+          "pagesPerSecond": 2222.647,
+          "failures": [],
+          "cpuSeconds": 0.577747,
+          "peakRSSMiB": 47.422,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 5,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.28635,
+          "completed": 208,
+          "pagesPerSecond": 726.384,
+          "failures": [],
+          "cpuSeconds": 2.061494,
+          "peakRSSMiB": 76.312,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 5,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.205302,
+          "completed": 208,
+          "pagesPerSecond": 1013.143,
+          "failures": [],
+          "cpuSeconds": 1.465071,
+          "peakRSSMiB": 80.703,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 6,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.204278,
+          "completed": 208,
+          "pagesPerSecond": 1018.219,
+          "failures": [],
+          "cpuSeconds": 1.432028,
+          "peakRSSMiB": 85.391,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 6,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.268108,
+          "completed": 208,
+          "pagesPerSecond": 775.808,
+          "failures": [],
+          "cpuSeconds": 1.915542,
+          "peakRSSMiB": 73.531,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 6,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.090675,
+          "completed": 208,
+          "pagesPerSecond": 2293.916,
+          "failures": [],
+          "cpuSeconds": 0.576781,
+          "peakRSSMiB": 51.797,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 6,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.069952,
+          "completed": 208,
+          "pagesPerSecond": 2973.455,
+          "failures": [],
+          "cpuSeconds": 0.437038,
+          "peakRSSMiB": 44.0,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 7,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.067227,
+          "completed": 208,
+          "pagesPerSecond": 3093.991,
+          "failures": [],
+          "cpuSeconds": 0.427517,
+          "peakRSSMiB": 46.203,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 7,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.089982,
+          "completed": 208,
+          "pagesPerSecond": 2311.565,
+          "failures": [],
+          "cpuSeconds": 0.578758,
+          "peakRSSMiB": 47.719,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 7,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.271682,
+          "completed": 208,
+          "pagesPerSecond": 765.601,
+          "failures": [],
+          "cpuSeconds": 1.943768,
+          "peakRSSMiB": 74.219,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 7,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.20836,
+          "completed": 208,
+          "pagesPerSecond": 998.273,
+          "failures": [],
+          "cpuSeconds": 1.486027,
+          "peakRSSMiB": 82.203,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 8,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.205882,
+          "completed": 208,
+          "pagesPerSecond": 1010.285,
+          "failures": [],
+          "cpuSeconds": 1.434768,
+          "peakRSSMiB": 85.109,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 8,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.271258,
+          "completed": 208,
+          "pagesPerSecond": 766.797,
+          "failures": [],
+          "cpuSeconds": 1.969031,
+          "peakRSSMiB": 68.438,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 8,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.090369,
+          "completed": 208,
+          "pagesPerSecond": 2301.664,
+          "failures": [],
+          "cpuSeconds": 0.556719,
+          "peakRSSMiB": 48.406,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 8,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.071144,
+          "completed": 208,
+          "pagesPerSecond": 2923.658,
+          "failures": [],
+          "cpuSeconds": 0.444015,
+          "peakRSSMiB": 45.188,
+          "links": 174432,
+          "markdownBytes": 0
+        }
+      ],
+      "medians": [
+        {
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.069542,
+          "pagesPerSecond": 2991.116,
+          "cpuSeconds": 0.434742,
+          "peakRSSMiB": 45.688,
+          "completed": 208.0
+        },
+        {
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.090522,
+          "pagesPerSecond": 2297.79,
+          "cpuSeconds": 0.573051,
+          "peakRSSMiB": 48.1015,
+          "completed": 208.0
+        },
+        {
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.206079,
+          "pagesPerSecond": 1009.3205,
+          "cpuSeconds": 1.456015,
+          "peakRSSMiB": 83.656,
+          "completed": 208.0
+        },
+        {
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.271195,
+          "pagesPerSecond": 766.975,
+          "cpuSeconds": 1.95859,
+          "peakRSSMiB": 74.0705,
+          "completed": 208.0
+        }
+      ]
+    },
+    {
+      "kind": "replay",
+      "macOS": "26.6.2",
+      "cores": 14,
+      "cpu": "Apple M3 Max",
+      "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "workers": 8,
+      "repeat": 8,
+      "rounds": 6,
+      "pages": 15,
+      "runs": [
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.061241,
+          "completed": 120,
+          "pagesPerSecond": 1959.465,
+          "failures": [],
+          "cpuSeconds": 0.38261,
+          "peakRSSMiB": 50.172,
+          "links": 164904,
+          "markdownBytes": 0
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.080658,
+          "completed": 120,
+          "pagesPerSecond": 1487.756,
+          "failures": [],
+          "cpuSeconds": 0.509711,
+          "peakRSSMiB": 54.031,
+          "links": 74296,
+          "markdownBytes": 0
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.247993,
+          "completed": 120,
+          "pagesPerSecond": 483.886,
+          "failures": [],
+          "cpuSeconds": 1.786614,
+          "peakRSSMiB": 71.438,
+          "links": 74296,
+          "markdownBytes": 17138328
+        },
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.183434,
+          "completed": 120,
+          "pagesPerSecond": 654.185,
+          "failures": [],
+          "cpuSeconds": 1.290088,
+          "peakRSSMiB": 93.906,
+          "links": 164904,
+          "markdownBytes": 19782128
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.188665,
+          "completed": 120,
+          "pagesPerSecond": 636.049,
+          "failures": [],
+          "cpuSeconds": 1.327861,
+          "peakRSSMiB": 92.203,
+          "links": 164904,
+          "markdownBytes": 19782128
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.257164,
+          "completed": 120,
+          "pagesPerSecond": 466.629,
+          "failures": [],
+          "cpuSeconds": 1.861629,
+          "peakRSSMiB": 74.75,
+          "links": 74296,
+          "markdownBytes": 17138328
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.080821,
+          "completed": 120,
+          "pagesPerSecond": 1484.756,
+          "failures": [],
+          "cpuSeconds": 0.527117,
+          "peakRSSMiB": 48.016,
+          "links": 74296,
+          "markdownBytes": 0
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.061391,
+          "completed": 120,
+          "pagesPerSecond": 1954.688,
+          "failures": [],
+          "cpuSeconds": 0.395151,
+          "peakRSSMiB": 44.484,
+          "links": 164904,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.062757,
+          "completed": 120,
+          "pagesPerSecond": 1912.14,
+          "failures": [],
+          "cpuSeconds": 0.38858,
+          "peakRSSMiB": 49.062,
+          "links": 164904,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.081014,
+          "completed": 120,
+          "pagesPerSecond": 1481.224,
+          "failures": [],
+          "cpuSeconds": 0.525422,
+          "peakRSSMiB": 53.766,
+          "links": 74296,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.250099,
+          "completed": 120,
+          "pagesPerSecond": 479.811,
+          "failures": [],
+          "cpuSeconds": 1.828538,
+          "peakRSSMiB": 74.844,
+          "links": 74296,
+          "markdownBytes": 17138328
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.185025,
+          "completed": 120,
+          "pagesPerSecond": 648.562,
+          "failures": [],
+          "cpuSeconds": 1.274684,
+          "peakRSSMiB": 93.141,
+          "links": 164904,
+          "markdownBytes": 19782128
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.185918,
+          "completed": 120,
+          "pagesPerSecond": 645.447,
+          "failures": [],
+          "cpuSeconds": 1.312329,
+          "peakRSSMiB": 89.219,
+          "links": 164904,
+          "markdownBytes": 19782128
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.235359,
+          "completed": 120,
+          "pagesPerSecond": 509.859,
+          "failures": [],
+          "cpuSeconds": 1.717683,
+          "peakRSSMiB": 73.469,
+          "links": 74296,
+          "markdownBytes": 17138328
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.086634,
+          "completed": 120,
+          "pagesPerSecond": 1385.141,
+          "failures": [],
+          "cpuSeconds": 0.542381,
+          "peakRSSMiB": 50.047,
+          "links": 74296,
+          "markdownBytes": 0
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.06118,
+          "completed": 120,
+          "pagesPerSecond": 1961.428,
+          "failures": [],
+          "cpuSeconds": 0.375925,
+          "peakRSSMiB": 47.594,
+          "links": 164904,
+          "markdownBytes": 0
+        },
+        {
+          "round": 5,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.062721,
+          "completed": 120,
+          "pagesPerSecond": 1913.239,
+          "failures": [],
+          "cpuSeconds": 0.384093,
+          "peakRSSMiB": 50.922,
+          "links": 164904,
+          "markdownBytes": 0
+        },
+        {
+          "round": 5,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.088157,
+          "completed": 120,
+          "pagesPerSecond": 1361.211,
+          "failures": [],
+          "cpuSeconds": 0.553754,
+          "peakRSSMiB": 59.328,
+          "links": 74296,
+          "markdownBytes": 0
+        },
+        {
+          "round": 5,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.251445,
+          "completed": 120,
+          "pagesPerSecond": 477.241,
+          "failures": [],
+          "cpuSeconds": 1.777864,
+          "peakRSSMiB": 76.484,
+          "links": 74296,
+          "markdownBytes": 17138328
+        },
+        {
+          "round": 5,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.185996,
+          "completed": 120,
+          "pagesPerSecond": 645.174,
+          "failures": [],
+          "cpuSeconds": 1.309233,
+          "peakRSSMiB": 87.953,
+          "links": 164904,
+          "markdownBytes": 19782128
+        },
+        {
+          "round": 6,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.194725,
+          "completed": 120,
+          "pagesPerSecond": 616.254,
+          "failures": [],
+          "cpuSeconds": 1.40368,
+          "peakRSSMiB": 90.266,
+          "links": 164904,
+          "markdownBytes": 19782128
+        },
+        {
+          "round": 6,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.247688,
+          "completed": 120,
+          "pagesPerSecond": 484.481,
+          "failures": [],
+          "cpuSeconds": 1.790945,
+          "peakRSSMiB": 73.016,
+          "links": 74296,
+          "markdownBytes": 17138328
+        },
+        {
+          "round": 6,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.080908,
+          "completed": 120,
+          "pagesPerSecond": 1483.16,
+          "failures": [],
+          "cpuSeconds": 0.500513,
+          "peakRSSMiB": 50.469,
+          "links": 74296,
+          "markdownBytes": 0
+        },
+        {
+          "round": 6,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.062372,
+          "completed": 120,
+          "pagesPerSecond": 1923.939,
+          "failures": [],
+          "cpuSeconds": 0.386173,
+          "peakRSSMiB": 49.844,
+          "links": 164904,
+          "markdownBytes": 0
+        }
+      ],
+      "minElements": 1000,
+      "medians": [
+        {
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.061881,
+          "pagesPerSecond": 1939.3135,
+          "cpuSeconds": 0.385133,
+          "peakRSSMiB": 49.453,
+          "completed": 120.0
+        },
+        {
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.080961,
+          "pagesPerSecond": 1482.192,
+          "cpuSeconds": 0.526269,
+          "peakRSSMiB": 52.1175,
+          "completed": 120.0
+        },
+        {
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.185957,
+          "pagesPerSecond": 645.3105,
+          "cpuSeconds": 1.310781,
+          "peakRSSMiB": 91.2345,
+          "completed": 120.0
+        },
+        {
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.249046,
+          "pagesPerSecond": 481.8485,
+          "cpuSeconds": 1.788779,
+          "peakRSSMiB": 74.1095,
+          "completed": 120.0
+        }
+      ]
+    },
+    {
+      "kind": "replay",
+      "macOS": "26.6.2",
+      "cores": 14,
+      "cpu": "Apple M3 Max",
+      "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "workers": 1,
+      "repeat": 4,
+      "rounds": 4,
+      "pages": 26,
+      "runs": [
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.158968,
+          "completed": 104,
+          "pagesPerSecond": 654.219,
+          "failures": [],
+          "cpuSeconds": 0.15477,
+          "peakRSSMiB": 24.25,
+          "links": 87216,
+          "markdownBytes": 0
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.187763,
+          "completed": 104,
+          "pagesPerSecond": 553.889,
+          "failures": [],
+          "cpuSeconds": 0.184796,
+          "peakRSSMiB": 22.641,
+          "links": 39660,
+          "markdownBytes": 0
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.649928,
+          "completed": 104,
+          "pagesPerSecond": 160.018,
+          "failures": [],
+          "cpuSeconds": 0.646184,
+          "peakRSSMiB": 25.906,
+          "links": 39660,
+          "markdownBytes": 9496216
+        },
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.51867,
+          "completed": 104,
+          "pagesPerSecond": 200.513,
+          "failures": [],
+          "cpuSeconds": 0.512546,
+          "peakRSSMiB": 35.812,
+          "links": 87216,
+          "markdownBytes": 10846568
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.514701,
+          "completed": 104,
+          "pagesPerSecond": 202.059,
+          "failures": [],
+          "cpuSeconds": 0.509894,
+          "peakRSSMiB": 33.562,
+          "links": 87216,
+          "markdownBytes": 10846568
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.647992,
+          "completed": 104,
+          "pagesPerSecond": 160.496,
+          "failures": [],
+          "cpuSeconds": 0.645662,
+          "peakRSSMiB": 27.828,
+          "links": 39660,
+          "markdownBytes": 9496216
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.187554,
+          "completed": 104,
+          "pagesPerSecond": 554.507,
+          "failures": [],
+          "cpuSeconds": 0.184075,
+          "peakRSSMiB": 22.922,
+          "links": 39660,
+          "markdownBytes": 0
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.154652,
+          "completed": 104,
+          "pagesPerSecond": 672.48,
+          "failures": [],
+          "cpuSeconds": 0.152381,
+          "peakRSSMiB": 20.719,
+          "links": 87216,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.158359,
+          "completed": 104,
+          "pagesPerSecond": 656.737,
+          "failures": [],
+          "cpuSeconds": 0.155728,
+          "peakRSSMiB": 25.172,
+          "links": 87216,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.188148,
+          "completed": 104,
+          "pagesPerSecond": 552.758,
+          "failures": [],
+          "cpuSeconds": 0.185053,
+          "peakRSSMiB": 20.781,
+          "links": 39660,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.646149,
+          "completed": 104,
+          "pagesPerSecond": 160.954,
+          "failures": [],
+          "cpuSeconds": 0.643279,
+          "peakRSSMiB": 25.656,
+          "links": 39660,
+          "markdownBytes": 9496216
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.513904,
+          "completed": 104,
+          "pagesPerSecond": 202.372,
+          "failures": [],
+          "cpuSeconds": 0.509004,
+          "peakRSSMiB": 35.234,
+          "links": 87216,
+          "markdownBytes": 10846568
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.513876,
+          "completed": 104,
+          "pagesPerSecond": 202.384,
+          "failures": [],
+          "cpuSeconds": 0.50942,
+          "peakRSSMiB": 34.969,
+          "links": 87216,
+          "markdownBytes": 10846568
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.64997,
+          "completed": 104,
+          "pagesPerSecond": 160.007,
+          "failures": [],
+          "cpuSeconds": 0.647052,
+          "peakRSSMiB": 25.906,
+          "links": 39660,
+          "markdownBytes": 9496216
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.186858,
+          "completed": 104,
+          "pagesPerSecond": 556.571,
+          "failures": [],
+          "cpuSeconds": 0.18375,
+          "peakRSSMiB": 20.828,
+          "links": 39660,
+          "markdownBytes": 0
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.153943,
+          "completed": 104,
+          "pagesPerSecond": 675.577,
+          "failures": [],
+          "cpuSeconds": 0.151422,
+          "peakRSSMiB": 24.172,
+          "links": 87216,
+          "markdownBytes": 0
+        }
+      ],
+      "medians": [
+        {
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.156506,
+          "pagesPerSecond": 664.6085,
+          "cpuSeconds": 0.153575,
+          "peakRSSMiB": 24.211,
+          "completed": 104.0
+        },
+        {
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.187659,
+          "pagesPerSecond": 554.198,
+          "cpuSeconds": 0.184435,
+          "peakRSSMiB": 21.7345,
+          "completed": 104.0
+        },
+        {
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.514302,
+          "pagesPerSecond": 202.2155,
+          "cpuSeconds": 0.509657,
+          "peakRSSMiB": 35.1015,
+          "completed": 104.0
+        },
+        {
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.64896,
+          "pagesPerSecond": 160.257,
+          "cpuSeconds": 0.645923,
+          "peakRSSMiB": 25.906,
+          "completed": 104.0
+        }
+      ]
+    },
+    {
+      "kind": "replay",
+      "macOS": "26.6.2",
+      "cores": 14,
+      "cpu": "Apple M3 Max",
+      "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "workers": 16,
+      "repeat": 8,
+      "rounds": 4,
+      "pages": 26,
+      "runs": [
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.054827,
+          "completed": 208,
+          "pagesPerSecond": 3793.777,
+          "failures": [],
+          "cpuSeconds": 0.478476,
+          "peakRSSMiB": 70.297,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.068529,
+          "completed": 208,
+          "pagesPerSecond": 3035.224,
+          "failures": [],
+          "cpuSeconds": 0.640231,
+          "peakRSSMiB": 65.453,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 1,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.202776,
+          "completed": 208,
+          "pagesPerSecond": 1025.762,
+          "failures": [],
+          "cpuSeconds": 2.382221,
+          "peakRSSMiB": 104.766,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 1,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.16212,
+          "completed": 208,
+          "pagesPerSecond": 1283.004,
+          "failures": [],
+          "cpuSeconds": 1.704297,
+          "peakRSSMiB": 128.688,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.170772,
+          "completed": 208,
+          "pagesPerSecond": 1218.0,
+          "failures": [],
+          "cpuSeconds": 1.733124,
+          "peakRSSMiB": 121.156,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.200069,
+          "completed": 208,
+          "pagesPerSecond": 1039.644,
+          "failures": [],
+          "cpuSeconds": 2.365342,
+          "peakRSSMiB": 92.984,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 2,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.069931,
+          "completed": 208,
+          "pagesPerSecond": 2974.368,
+          "failures": [],
+          "cpuSeconds": 0.643726,
+          "peakRSSMiB": 64.562,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 2,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.053125,
+          "completed": 208,
+          "pagesPerSecond": 3915.319,
+          "failures": [],
+          "cpuSeconds": 0.457334,
+          "peakRSSMiB": 63.016,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.055404,
+          "completed": 208,
+          "pagesPerSecond": 3754.213,
+          "failures": [],
+          "cpuSeconds": 0.473523,
+          "peakRSSMiB": 61.172,
+          "links": 174432,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.068313,
+          "completed": 208,
+          "pagesPerSecond": 3044.797,
+          "failures": [],
+          "cpuSeconds": 0.632927,
+          "peakRSSMiB": 64.875,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 3,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.201918,
+          "completed": 208,
+          "pagesPerSecond": 1030.122,
+          "failures": [],
+          "cpuSeconds": 2.355951,
+          "peakRSSMiB": 109.016,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 3,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.161765,
+          "completed": 208,
+          "pagesPerSecond": 1285.814,
+          "failures": [],
+          "cpuSeconds": 1.762393,
+          "peakRSSMiB": 119.766,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.158557,
+          "completed": 208,
+          "pagesPerSecond": 1311.828,
+          "failures": [],
+          "cpuSeconds": 1.693913,
+          "peakRSSMiB": 118.016,
+          "links": 174432,
+          "markdownBytes": 21693136
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.204592,
+          "completed": 208,
+          "pagesPerSecond": 1016.659,
+          "failures": [],
+          "cpuSeconds": 2.318258,
+          "peakRSSMiB": 91.438,
+          "links": 79320,
+          "markdownBytes": 18992432
+        },
+        {
+          "round": 4,
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.068081,
+          "completed": 208,
+          "pagesPerSecond": 3055.201,
+          "failures": [],
+          "cpuSeconds": 0.615969,
+          "peakRSSMiB": 65.812,
+          "links": 79320,
+          "markdownBytes": 0
+        },
+        {
+          "round": 4,
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.051913,
+          "completed": 208,
+          "pagesPerSecond": 4006.694,
+          "failures": [],
+          "cpuSeconds": 0.459335,
+          "peakRSSMiB": 63.406,
+          "links": 174432,
+          "markdownBytes": 0
+        }
+      ],
+      "medians": [
+        {
+          "engine": "bulkcrawl",
+          "mode": "links",
+          "seconds": 0.053976,
+          "pagesPerSecond": 3854.548,
+          "cpuSeconds": 0.466429,
+          "peakRSSMiB": 63.211,
+          "completed": 208.0
+        },
+        {
+          "engine": "spider",
+          "mode": "links",
+          "seconds": 0.068421,
+          "pagesPerSecond": 3040.0105,
+          "cpuSeconds": 0.636579,
+          "peakRSSMiB": 65.164,
+          "completed": 208.0
+        },
+        {
+          "engine": "bulkcrawl",
+          "mode": "markdown",
+          "seconds": 0.161942,
+          "pagesPerSecond": 1284.409,
+          "cpuSeconds": 1.718711,
+          "peakRSSMiB": 120.461,
+          "completed": 208.0
+        },
+        {
+          "engine": "spider",
+          "mode": "markdown",
+          "seconds": 0.202347,
+          "pagesPerSecond": 1027.942,
+          "cpuSeconds": 2.360647,
+          "peakRSSMiB": 98.875,
+          "completed": 208.0
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "replay": {
+      "mean": {
+        "bulkcrawl": {
+          "words": {
+            "precision": 0.9375979929495794,
+            "recall": 0.9975193610007401,
+            "f1": 0.9646907050360556
+          },
+          "phrases": {
+            "precision": 0.9326236192510271,
+            "recall": 0.9919821746225436,
+            "f1": 0.9594592539159762
+          },
+          "linksRecall": 0.9981395376706172,
+          "linksRecallPages": 26,
+          "linksPrecision": 0.9985320023487962,
+          "linksPrecisionPages": 26,
+          "markdownRecall": 0.9981395376706172,
+          "markdownRecallPages": 26,
+          "markdownPrecision": 0.9985320023487962,
+          "markdownPrecisionPages": 26,
+          "linksInternalRecall": 0.9995579133510168,
+          "linksInternalRecallPages": 26,
+          "markdownInternalRecall": 0.9995579133510168,
+          "markdownInternalRecallPages": 26,
+          "tableTextRecall": 0.9860325675038972,
+          "tableTextRecallPages": 14,
+          "preTextRecall": 1.0,
+          "preTextRecallPages": 11,
+          "tableInOutput": 0.6428571428571429,
+          "tableInOutputPages": 14,
+          "preInOutput": 1,
+          "preInOutputPages": 11,
+          "sameTargets": 1,
+          "sameTargetsPages": 26
+        },
+        "spider": {
+          "words": {
+            "precision": 0.8882233215408307,
+            "recall": 0.9996859478365436,
+            "f1": 0.9281199896916658
+          },
+          "phrases": {
+            "precision": 0.8854043441903001,
+            "recall": 0.9967053277624537,
+            "f1": 0.9251393192633904
+          },
+          "linksRecall": 0.958036676792809,
+          "linksRecallPages": 26,
+          "linksPrecision": 0.9751446223244602,
+          "linksPrecisionPages": 26,
+          "markdownRecall": 0.958036676792809,
+          "markdownRecallPages": 26,
+          "markdownPrecision": 0.9751446223244602,
+          "markdownPrecisionPages": 26,
+          "linksInternalRecall": 0.9884347216181429,
+          "linksInternalRecallPages": 26,
+          "markdownInternalRecall": 0.9884347216181429,
+          "markdownInternalRecallPages": 26,
+          "tableTextRecall": 0.9939567926561532,
+          "tableTextRecallPages": 14,
+          "preTextRecall": 1.0,
+          "preTextRecallPages": 11,
+          "tableInOutput": 0.21428571428571427,
+          "tableInOutputPages": 14,
+          "preInOutput": 1,
+          "preInOutputPages": 11,
+          "sameTargets": 1,
+          "sameTargetsPages": 26
+        }
+      },
+      "pages": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+          "referenceWords": 3363,
+          "referenceTargets": 544,
+          "bulkcrawl": {
+            "linksTargets": 544,
+            "internalTargets": 521,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 544,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 3383,
+            "words": {
+              "precision": 0.9917233224948271,
+              "recall": 0.9976211715730003,
+              "f1": 0.9946635042988438
+            },
+            "phrases": {
+              "precision": 0.9893522626441881,
+              "recall": 0.9952395120499852,
+              "f1": 0.9922871551468407
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 542,
+            "internalTargets": 521,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9944852941176471,
+            "linksPrecision": 0.9981549815498155,
+            "markdownTargets": 542,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9944852941176471,
+            "markdownPrecision": 0.9981549815498155,
+            "sameTargets": true,
+            "outputWords": 3505,
+            "words": {
+              "precision": 0.9594864479315264,
+              "recall": 1.0,
+              "f1": 0.9793244030285382
+            },
+            "phrases": {
+              "precision": 0.9588923779617471,
+              "recall": 0.9994049390062482,
+              "f1": 0.9787296037296037
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "referenceWords": 8823,
+          "referenceTargets": 33,
+          "bulkcrawl": {
+            "linksTargets": 33,
+            "internalTargets": 24,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 33,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9008,
+            "words": {
+              "precision": 0.9794626998223801,
+              "recall": 1.0,
+              "f1": 0.9896248107228983
+            },
+            "phrases": {
+              "precision": 0.9792360648456585,
+              "recall": 0.9997732683369233,
+              "f1": 0.9893981039995512
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 33,
+            "internalTargets": 24,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 33,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9157,
+            "words": {
+              "precision": 0.9635251719995632,
+              "recall": 1.0,
+              "f1": 0.9814238042269188
+            },
+            "phrases": {
+              "precision": 0.9632987438558165,
+              "recall": 0.9997732683369233,
+              "f1": 0.9811971517578995
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/collections/struct.HashMap.html",
+          "referenceWords": 6706,
+          "referenceTargets": 131,
+          "bulkcrawl": {
+            "linksTargets": 131,
+            "internalTargets": 75,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9618320610687023,
+            "linksPrecision": 0.9618320610687023,
+            "markdownTargets": 131,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9618320610687023,
+            "markdownPrecision": 0.9618320610687023,
+            "sameTargets": true,
+            "outputWords": 6782,
+            "words": {
+              "precision": 0.983338248304335,
+              "recall": 0.9944825529376677,
+              "f1": 0.9888790035587188
+            },
+            "phrases": {
+              "precision": 0.9603244837758113,
+              "recall": 0.9712112171837709,
+              "f1": 0.9657371699792346
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 131,
+            "internalTargets": 75,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.648854961832061,
+            "linksPrecision": 0.648854961832061,
+            "markdownTargets": 131,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.648854961832061,
+            "markdownPrecision": 0.648854961832061,
+            "sameTargets": true,
+            "outputWords": 9386,
+            "words": {
+              "precision": 0.7143618154698487,
+              "recall": 0.9998508798091261,
+              "f1": 0.8333333333333334
+            },
+            "phrases": {
+              "precision": 0.7034313725490197,
+              "recall": 0.9846360381861575,
+              "f1": 0.820611636001989
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://go.dev/doc/effective_go",
+          "referenceWords": 16521,
+          "referenceTargets": 59,
+          "bulkcrawl": {
+            "linksTargets": 59,
+            "internalTargets": 38,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 59,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 16599,
+            "words": {
+              "precision": 0.9953009217422736,
+              "recall": 1.0,
+              "f1": 0.9976449275362319
+            },
+            "phrases": {
+              "precision": 0.9952401036331867,
+              "recall": 0.9999394636479205,
+              "f1": 0.9975842493054716
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 59,
+            "internalTargets": 38,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 59,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 16600,
+            "words": {
+              "precision": 0.9952409638554217,
+              "recall": 1.0,
+              "f1": 0.9976148063162344
+            },
+            "phrases": {
+              "precision": 0.9951801421858055,
+              "recall": 0.9999394636479205,
+              "f1": 0.9975541262795543
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://docs.djangoproject.com/en/5.2/topics/db/queries/",
+          "referenceWords": 9369,
+          "referenceTargets": 104,
+          "bulkcrawl": {
+            "linksTargets": 104,
+            "internalTargets": 59,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 104,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9951,
+            "words": {
+              "precision": 0.9415134157371119,
+              "recall": 1.0,
+              "f1": 0.9698757763975155
+            },
+            "phrases": {
+              "precision": 0.9415016584581365,
+              "recall": 1.0,
+              "f1": 0.9698695382066681
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 103,
+            "internalTargets": 59,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9903846153846154,
+            "linksPrecision": 1.0,
+            "markdownTargets": 103,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9903846153846154,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9942,
+            "words": {
+              "precision": 0.9423657211828605,
+              "recall": 1.0,
+              "f1": 0.970327792449899
+            },
+            "phrases": {
+              "precision": 0.9423541247484909,
+              "recall": 1.0,
+              "f1": 0.9703216449992231
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html",
+          "referenceWords": 1222,
+          "referenceTargets": 169,
+          "bulkcrawl": {
+            "linksTargets": 169,
+            "internalTargets": 164,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 169,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1230,
+            "words": {
+              "precision": 0.9934959349593496,
+              "recall": 1.0,
+              "f1": 0.9967373572593801
+            },
+            "phrases": {
+              "precision": 0.993485342019544,
+              "recall": 1.0,
+              "f1": 0.9967320261437909
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 169,
+            "internalTargets": 164,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 169,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1253,
+            "words": {
+              "precision": 0.9752593774940144,
+              "recall": 1.0,
+              "f1": 0.9874747474747475
+            },
+            "phrases": {
+              "precision": 0.973621103117506,
+              "recall": 0.9983606557377049,
+              "f1": 0.9858356940509915
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+          "referenceWords": 8986,
+          "referenceTargets": 944,
+          "bulkcrawl": {
+            "linksTargets": 944,
+            "internalTargets": 888,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 944,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 8991,
+            "words": {
+              "precision": 0.9994438883327772,
+              "recall": 1.0,
+              "f1": 0.9997218668298381
+            },
+            "phrases": {
+              "precision": 0.9992212704416509,
+              "recall": 0.9997773820124666,
+              "f1": 0.99949924887331
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 942,
+            "internalTargets": 888,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.996822033898305,
+            "linksPrecision": 0.9989384288747346,
+            "markdownTargets": 942,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.996822033898305,
+            "markdownPrecision": 0.9989384288747346,
+            "sameTargets": true,
+            "outputWords": 9134,
+            "words": {
+              "precision": 0.9837968031530545,
+              "recall": 1.0,
+              "f1": 0.9918322295805739
+            },
+            "phrases": {
+              "precision": 0.9831362242663163,
+              "recall": 0.9993321460373998,
+              "f1": 0.9911680282623095
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/datatype-numeric.html",
+          "referenceWords": 2493,
+          "referenceTargets": 44,
+          "bulkcrawl": {
+            "linksTargets": 44,
+            "internalTargets": 44,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 44,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 2599,
+            "words": {
+              "precision": 0.9592150827241247,
+              "recall": 1.0,
+              "f1": 0.9791830322073841
+            },
+            "phrases": {
+              "precision": 0.9591836734693877,
+              "recall": 1.0,
+              "f1": 0.9791666666666666
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 44,
+            "internalTargets": 44,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 44,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 2599,
+            "words": {
+              "precision": 0.9592150827241247,
+              "recall": 1.0,
+              "f1": 0.9791830322073841
+            },
+            "phrases": {
+              "precision": 0.9591836734693877,
+              "recall": 1.0,
+              "f1": 0.9791666666666666
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://www.sqlite.org/lang_select.html",
+          "referenceWords": 9327,
+          "referenceTargets": 45,
+          "bulkcrawl": {
+            "linksTargets": 45,
+            "internalTargets": 42,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 45,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9125,
+            "words": {
+              "precision": 0.9967123287671232,
+              "recall": 0.9751259783424466,
+              "f1": 0.9858009971818773
+            },
+            "phrases": {
+              "precision": 0.9799408089444261,
+              "recall": 0.9587131367292225,
+              "f1": 0.9692107545533392
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 45,
+            "internalTargets": 42,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 45,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9496,
+            "words": {
+              "precision": 0.9822030328559394,
+              "recall": 1.0,
+              "f1": 0.9910216224831323
+            },
+            "phrases": {
+              "precision": 0.9529176321887508,
+              "recall": 0.9701876675603217,
+              "f1": 0.961475104947128
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://www.w3.org/TR/css-grid-1/",
+          "referenceWords": 28206,
+          "referenceTargets": 150,
+          "bulkcrawl": {
+            "linksTargets": 150,
+            "internalTargets": 63,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 150,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 33251,
+            "words": {
+              "precision": 0.8451174400769902,
+              "recall": 0.996277387789832,
+              "f1": 0.9144930601884245
+            },
+            "phrases": {
+              "precision": 0.8353935456705465,
+              "recall": 0.9848248475393562,
+              "f1": 0.9039753958309602
+            },
+            "tableTextRecall": 0.9206963249516441,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 150,
+            "internalTargets": 63,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 150,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 32930,
+            "words": {
+              "precision": 0.8565441846340722,
+              "recall": 1.0,
+              "f1": 0.9227296519235803
+            },
+            "phrases": {
+              "precision": 0.8551081146744413,
+              "recall": 0.9983335697064246,
+              "f1": 0.9211869397369626
+            },
+            "tableTextRecall": 0.9671179883945842,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+          "referenceWords": 4806,
+          "referenceTargets": 30,
+          "bulkcrawl": {
+            "linksTargets": 30,
+            "internalTargets": 19,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 30,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 4809,
+            "words": {
+              "precision": 0.9993761696818465,
+              "recall": 1.0,
+              "f1": 0.9996879875195008
+            },
+            "phrases": {
+              "precision": 0.9989598502184315,
+              "recall": 0.9995836802664446,
+              "f1": 0.9992716678805535
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 30,
+            "internalTargets": 19,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 30,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 4809,
+            "words": {
+              "precision": 0.9993761696818465,
+              "recall": 1.0,
+              "f1": 0.9996879875195008
+            },
+            "phrases": {
+              "precision": 0.9989598502184315,
+              "recall": 0.9995836802664446,
+              "f1": 0.9992716678805535
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+          "referenceWords": 17902,
+          "referenceTargets": 1745,
+          "bulkcrawl": {
+            "linksTargets": 1745,
+            "internalTargets": 1085,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 1745,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 19832,
+            "words": {
+              "precision": 0.9025816861637758,
+              "recall": 0.9998882806390348,
+              "f1": 0.9487464885779403
+            },
+            "phrases": {
+              "precision": 0.9022692889561271,
+              "recall": 0.9995530726256984,
+              "f1": 0.9484230055658627
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 1694,
+            "internalTargets": 1085,
+            "linksInternalRecall": 0.9880184331797235,
+            "linksRecall": 0.9587392550143267,
+            "linksPrecision": 0.987603305785124,
+            "markdownTargets": 1694,
+            "markdownInternalRecall": 0.9880184331797235,
+            "markdownRecall": 0.9587392550143267,
+            "markdownPrecision": 0.987603305785124,
+            "sameTargets": true,
+            "outputWords": 19830,
+            "words": {
+              "precision": 0.9018154311649017,
+              "recall": 0.99893866607083,
+              "f1": 0.9478956853599068
+            },
+            "phrases": {
+              "precision": 0.8975690942102078,
+              "recall": 0.9942458100558659,
+              "f1": 0.9434372349448685
+            },
+            "tableTextRecall": 0.9781021897810219,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/Europ%C3%A4ische_Union",
+          "referenceWords": 24106,
+          "referenceTargets": 2022,
+          "bulkcrawl": {
+            "linksTargets": 2022,
+            "internalTargets": 1382,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 2022,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 25078,
+            "words": {
+              "precision": 0.9588882686019619,
+              "recall": 0.9975524765618519,
+              "f1": 0.9778383214053351
+            },
+            "phrases": {
+              "precision": 0.953660870952305,
+              "recall": 0.9921174908728841,
+              "f1": 0.9725091500610004
+            },
+            "tableTextRecall": 0.9724704177734846,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 1909,
+            "internalTargets": 1382,
+            "linksInternalRecall": 0.8827785817655571,
+            "linksRecall": 0.8461918892185954,
+            "linksPrecision": 0.896280775275013,
+            "markdownTargets": 1909,
+            "markdownInternalRecall": 0.8827785817655571,
+            "markdownRecall": 0.8461918892185954,
+            "markdownPrecision": 0.896280775275013,
+            "sameTargets": true,
+            "outputWords": 25173,
+            "words": {
+              "precision": 0.9573352401382433,
+              "recall": 0.9997096158632706,
+              "f1": 0.978063678240224
+            },
+            "phrases": {
+              "precision": 0.953160382980414,
+              "recall": 0.9953534683040159,
+              "f1": 0.9738001014713343
+            },
+            "tableTextRecall": 0.9852692586331804,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://www.gov.uk/browse/benefits",
+          "referenceWords": 243,
+          "referenceTargets": 49,
+          "bulkcrawl": {
+            "linksTargets": 49,
+            "internalTargets": 46,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 49,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 283,
+            "words": {
+              "precision": 0.8586572438162544,
+              "recall": 1.0,
+              "f1": 0.9239543726235742
+            },
+            "phrases": {
+              "precision": 0.8576512455516014,
+              "recall": 1.0,
+              "f1": 0.9233716475095786
+            }
+          },
+          "spider": {
+            "linksTargets": 49,
+            "internalTargets": 46,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 49,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 435,
+            "words": {
+              "precision": 0.5586206896551724,
+              "recall": 1.0,
+              "f1": 0.7168141592920354
+            },
+            "phrases": {
+              "precision": 0.5565819861431871,
+              "recall": 1.0,
+              "f1": 0.7151335311572701
+            }
+          }
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/diabetes/",
+          "referenceWords": 645,
+          "referenceTargets": 31,
+          "bulkcrawl": {
+            "linksTargets": 31,
+            "internalTargets": 27,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 31,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 641,
+            "words": {
+              "precision": 0.9937597503900156,
+              "recall": 0.9875968992248062,
+              "f1": 0.9906687402799378
+            },
+            "phrases": {
+              "precision": 0.9906103286384976,
+              "recall": 0.9844479004665629,
+              "f1": 0.9875195007800313
+            },
+            "tableTextRecall": 0.9176470588235294,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 30,
+            "internalTargets": 27,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.967741935483871,
+            "linksPrecision": 1.0,
+            "markdownTargets": 30,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.967741935483871,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 655,
+            "words": {
+              "precision": 0.9847328244274809,
+              "recall": 1.0,
+              "f1": 0.9923076923076923
+            },
+            "phrases": {
+              "precision": 0.9846860643185299,
+              "recall": 1.0,
+              "f1": 0.9922839506172839
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true
+          }
+        },
+        {
+          "url": "https://www.nobelprize.org/prizes/physics/2024/summary/",
+          "referenceWords": 148,
+          "referenceTargets": 47,
+          "bulkcrawl": {
+            "linksTargets": 47,
+            "internalTargets": 37,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 47,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 213,
+            "words": {
+              "precision": 0.6948356807511737,
+              "recall": 1.0,
+              "f1": 0.8199445983379502
+            },
+            "phrases": {
+              "precision": 0.6635071090047393,
+              "recall": 0.958904109589041,
+              "f1": 0.7843137254901961
+            }
+          },
+          "spider": {
+            "linksTargets": 47,
+            "internalTargets": 37,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9361702127659575,
+            "linksPrecision": 0.9361702127659575,
+            "markdownTargets": 47,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9361702127659575,
+            "markdownPrecision": 0.9361702127659575,
+            "sameTargets": true,
+            "outputWords": 712,
+            "words": {
+              "precision": 0.20786516853932585,
+              "recall": 1.0,
+              "f1": 0.34418604651162793
+            },
+            "phrases": {
+              "precision": 0.2056338028169014,
+              "recall": 1.0,
+              "f1": 0.3411214953271028
+            }
+          }
+        },
+        {
+          "url": "https://plato.stanford.edu/entries/logic-classical/",
+          "referenceWords": 18667,
+          "referenceTargets": 62,
+          "bulkcrawl": {
+            "linksTargets": 62,
+            "internalTargets": 52,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 62,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 18834,
+            "words": {
+              "precision": 0.9911330572369119,
+              "recall": 1.0,
+              "f1": 0.9955467854190555
+            },
+            "phrases": {
+              "precision": 0.9911321155480034,
+              "recall": 1.0,
+              "f1": 0.9955463103714964
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          },
+          "spider": {
+            "linksTargets": 63,
+            "internalTargets": 52,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9838709677419355,
+            "linksPrecision": 0.9682539682539683,
+            "markdownTargets": 63,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9838709677419355,
+            "markdownPrecision": 0.9682539682539683,
+            "sameTargets": true,
+            "outputWords": 18915,
+            "words": {
+              "precision": 0.9867829764736982,
+              "recall": 0.9998928590560883,
+              "f1": 0.9932946623383535
+            },
+            "phrases": {
+              "precision": 0.9863057156453233,
+              "recall": 0.9994106616662202,
+              "f1": 0.9928149449145777
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://www.nps.gov/yell/planyourvisit/index.htm",
+          "referenceWords": 305,
+          "referenceTargets": 37,
+          "bulkcrawl": {
+            "linksTargets": 37,
+            "internalTargets": 27,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 37,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 404,
+            "words": {
+              "precision": 0.754950495049505,
+              "recall": 1.0,
+              "f1": 0.8603667136812412
+            },
+            "phrases": {
+              "precision": 0.7487562189054726,
+              "recall": 0.9933993399339934,
+              "f1": 0.8539007092198582
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          },
+          "spider": {
+            "linksTargets": 37,
+            "internalTargets": 27,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 37,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 484,
+            "words": {
+              "precision": 0.6260330578512396,
+              "recall": 0.9934426229508196,
+              "f1": 0.7680608365019012
+            },
+            "phrases": {
+              "precision": 0.6161825726141079,
+              "recall": 0.9801980198019802,
+              "f1": 0.756687898089172
+            },
+            "tableTextRecall": 0.9849056603773585,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://www.worldbank.org/ext/en/topic/climate-change",
+          "referenceWords": 3439,
+          "referenceTargets": 50,
+          "bulkcrawl": {
+            "linksTargets": 50,
+            "internalTargets": 25,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 50,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 3439,
+            "words": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "phrases": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "spider": {
+            "linksTargets": 47,
+            "internalTargets": 25,
+            "linksInternalRecall": 0.84,
+            "linksRecall": 0.88,
+            "linksPrecision": 0.9361702127659575,
+            "markdownTargets": 47,
+            "markdownInternalRecall": 0.84,
+            "markdownRecall": 0.88,
+            "markdownPrecision": 0.9361702127659575,
+            "sameTargets": true,
+            "outputWords": 3439,
+            "words": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "phrases": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "url": "https://www.gutenberg.org/ebooks/1342",
+          "referenceWords": 461,
+          "referenceTargets": 61,
+          "bulkcrawl": {
+            "linksTargets": 61,
+            "internalTargets": 35,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 61,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 561,
+            "words": {
+              "precision": 0.82174688057041,
+              "recall": 1.0,
+              "f1": 0.9021526418786693
+            },
+            "phrases": {
+              "precision": 0.8032200357781754,
+              "recall": 0.9782135076252724,
+              "f1": 0.8821218074656189
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          },
+          "spider": {
+            "linksTargets": 60,
+            "internalTargets": 35,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9672131147540983,
+            "linksPrecision": 0.9833333333333333,
+            "markdownTargets": 60,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9672131147540983,
+            "markdownPrecision": 0.9833333333333333,
+            "sameTargets": true,
+            "outputWords": 515,
+            "words": {
+              "precision": 0.8951456310679612,
+              "recall": 1.0,
+              "f1": 0.944672131147541
+            },
+            "phrases": {
+              "precision": 0.8947368421052632,
+              "recall": 1.0,
+              "f1": 0.9444444444444444
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://www.ietf.org/process/rfcs/",
+          "referenceWords": 1290,
+          "referenceTargets": 126,
+          "bulkcrawl": {
+            "linksTargets": 126,
+            "internalTargets": 92,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 126,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1328,
+            "words": {
+              "precision": 0.9713855421686747,
+              "recall": 1.0,
+              "f1": 0.985485103132162
+            },
+            "phrases": {
+              "precision": 0.971342383107089,
+              "recall": 1.0,
+              "f1": 0.9854628921193573
+            }
+          },
+          "spider": {
+            "linksTargets": 126,
+            "internalTargets": 92,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 126,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1295,
+            "words": {
+              "precision": 0.9961389961389961,
+              "recall": 1.0,
+              "f1": 0.9980657640232108
+            },
+            "phrases": {
+              "precision": 0.9961330239752514,
+              "recall": 1.0,
+              "f1": 0.9980627663696242
+            }
+          }
+        },
+        {
+          "url": "https://www.openstreetmap.org/about",
+          "referenceWords": 324,
+          "referenceTargets": 29,
+          "bulkcrawl": {
+            "linksTargets": 29,
+            "internalTargets": 13,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 29,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 325,
+            "words": {
+              "precision": 0.9969230769230769,
+              "recall": 1.0,
+              "f1": 0.9984591679506933
+            },
+            "phrases": {
+              "precision": 0.9969040247678018,
+              "recall": 1.0,
+              "f1": 0.9984496124031008
+            }
+          },
+          "spider": {
+            "linksTargets": 29,
+            "internalTargets": 13,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 29,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 329,
+            "words": {
+              "precision": 0.9848024316109423,
+              "recall": 1.0,
+              "f1": 0.9923430321592649
+            },
+            "phrases": {
+              "precision": 0.9847094801223242,
+              "recall": 1.0,
+              "f1": 0.9922958397534669
+            }
+          }
+        },
+        {
+          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases",
+          "referenceWords": 1009,
+          "referenceTargets": 98,
+          "bulkcrawl": {
+            "linksTargets": 97,
+            "internalTargets": 87,
+            "linksInternalRecall": 0.9885057471264368,
+            "linksRecall": 0.9897959183673469,
+            "linksPrecision": 1.0,
+            "markdownTargets": 97,
+            "markdownInternalRecall": 0.9885057471264368,
+            "markdownRecall": 0.9897959183673469,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1109,
+            "words": {
+              "precision": 0.9098286744815148,
+              "recall": 1.0,
+              "f1": 0.9527856468366384
+            },
+            "phrases": {
+              "precision": 0.9096657633242999,
+              "recall": 1.0,
+              "f1": 0.9526963103122044
+            }
+          },
+          "spider": {
+            "linksTargets": 95,
+            "internalTargets": 87,
+            "linksInternalRecall": 0.9885057471264368,
+            "linksRecall": 0.9693877551020408,
+            "linksPrecision": 1.0,
+            "markdownTargets": 95,
+            "markdownInternalRecall": 0.9885057471264368,
+            "markdownRecall": 0.9693877551020408,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1117,
+            "words": {
+              "precision": 0.9033124440465533,
+              "recall": 1.0,
+              "f1": 0.949200376293509
+            },
+            "phrases": {
+              "precision": 0.9031390134529148,
+              "recall": 1.0,
+              "f1": 0.9491046182846371
+            }
+          }
+        },
+        {
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "referenceWords": 1276,
+          "referenceTargets": 538,
+          "bulkcrawl": {
+            "linksTargets": 538,
+            "internalTargets": 407,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 538,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1373,
+            "words": {
+              "precision": 0.9278951201747997,
+              "recall": 0.9984326018808778,
+              "f1": 0.9618724046810117
+            },
+            "phrases": {
+              "precision": 0.924872355944566,
+              "recall": 0.9952904238618524,
+              "f1": 0.9587901701323251
+            }
+          },
+          "spider": {
+            "linksTargets": 419,
+            "internalTargets": 407,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.7788104089219331,
+            "linksPrecision": 1.0,
+            "markdownTargets": 419,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.7788104089219331,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1455,
+            "words": {
+              "precision": 0.8769759450171821,
+              "recall": 1.0,
+              "f1": 0.934456243134383
+            },
+            "phrases": {
+              "precision": 0.8768066070199587,
+              "recall": 1.0,
+              "f1": 0.9343601026769344
+            }
+          }
+        },
+        {
+          "url": "https://www.iana.org/assignments/media-types",
+          "referenceWords": 32436,
+          "referenceTargets": 2881,
+          "bulkcrawl": {
+            "linksTargets": 2881,
+            "internalTargets": 1363,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 2881,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 32470,
+            "words": {
+              "precision": 0.9989528795811519,
+              "recall": 1.0,
+              "f1": 0.9994761655316919
+            },
+            "phrases": {
+              "precision": 0.9989528150794629,
+              "recall": 1.0,
+              "f1": 0.9994761332470494
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 2853,
+            "internalTargets": 1363,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9902811523776467,
+            "linksPrecision": 1.0,
+            "markdownTargets": 2853,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9902811523776467,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 32443,
+            "words": {
+              "precision": 0.9997842369694541,
+              "recall": 1.0,
+              "f1": 0.99989210684505
+            },
+            "phrases": {
+              "precision": 0.9997842236675811,
+              "recall": 1.0,
+              "f1": 0.9998921001926783
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true
+          }
+        },
+        {
+          "url": "https://www.bls.gov/news.release/empsit.t01.htm",
+          "referenceWords": 1133,
+          "referenceTargets": 168,
+          "bulkcrawl": {
+            "linksTargets": 168,
+            "internalTargets": 146,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 168,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1229,
+            "words": {
+              "precision": 0.9113100081366965,
+              "recall": 0.9885260370697264,
+              "f1": 0.9483488569009314
+            },
+            "phrases": {
+              "precision": 0.9038304808475958,
+              "recall": 0.9805481874447391,
+              "f1": 0.9406276505513147
+            },
+            "tableTextRecall": 0.9936421435059037,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 168,
+            "internalTargets": 146,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 168,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1283,
+            "words": {
+              "precision": 0.8830865159781761,
+              "recall": 1.0,
+              "f1": 0.9379139072847682
+            },
+            "phrases": {
+              "precision": 0.8790007806401249,
+              "recall": 0.995579133510168,
+              "f1": 0.9336650082918739
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          }
+        }
+      ]
+    },
+    "live": {
+      "mean": {
+        "bulkcrawl": {
+          "words": {
+            "precision": 0.9376529495553801,
+            "recall": 0.9975193610007401,
+            "f1": 0.964718969314613
+          },
+          "phrases": {
+            "precision": 0.9326783598665864,
+            "recall": 0.9919821746225436,
+            "f1": 0.9594874018990744
+          },
+          "linksRecall": 0.9981395376706172,
+          "linksRecallPages": 26,
+          "linksPrecision": 0.9985320023487962,
+          "linksPrecisionPages": 26,
+          "markdownRecall": 0.9981395376706172,
+          "markdownRecallPages": 26,
+          "markdownPrecision": 0.9985320023487962,
+          "markdownPrecisionPages": 26,
+          "linksInternalRecall": 0.9995579133510168,
+          "linksInternalRecallPages": 26,
+          "markdownInternalRecall": 0.9995579133510168,
+          "markdownInternalRecallPages": 26,
+          "tableTextRecall": 0.9860325675038972,
+          "tableTextRecallPages": 14,
+          "preTextRecall": 1.0,
+          "preTextRecallPages": 11,
+          "tableInOutput": 0.6428571428571429,
+          "tableInOutputPages": 14,
+          "preInOutput": 1,
+          "preInOutputPages": 11,
+          "sameTargets": 1,
+          "sameTargetsPages": 26
+        },
+        "spider": {
+          "words": {
+            "precision": 0.8881901908038337,
+            "recall": 0.9996025171674296,
+            "f1": 0.9280620389250844
+          },
+          "phrases": {
+            "precision": 0.8852209772473472,
+            "recall": 0.9964539451581299,
+            "f1": 0.9249227674729089
+          },
+          "linksRecall": 0.958036676792809,
+          "linksRecallPages": 26,
+          "linksPrecision": 0.9751446223244602,
+          "linksPrecisionPages": 26,
+          "markdownRecall": 0.958036676792809,
+          "markdownRecallPages": 26,
+          "markdownPrecision": 0.9751446223244602,
+          "markdownPrecisionPages": 26,
+          "linksInternalRecall": 0.9884347216181429,
+          "linksInternalRecallPages": 26,
+          "markdownInternalRecall": 0.9884347216181429,
+          "markdownInternalRecallPages": 26,
+          "tableTextRecall": 0.9924039976250973,
+          "tableTextRecallPages": 14,
+          "preTextRecall": 1.0,
+          "preTextRecallPages": 11,
+          "tableInOutput": 0.21428571428571427,
+          "tableInOutputPages": 14,
+          "preInOutput": 1,
+          "preInOutputPages": 11,
+          "sameTargets": 1,
+          "sameTargetsPages": 26
+        }
+      },
+      "pages": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+          "referenceWords": 3363,
+          "referenceTargets": 544,
+          "bulkcrawl": {
+            "linksTargets": 544,
+            "internalTargets": 521,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 544,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 3383,
+            "words": {
+              "precision": 0.9917233224948271,
+              "recall": 0.9976211715730003,
+              "f1": 0.9946635042988438
+            },
+            "phrases": {
+              "precision": 0.9893522626441881,
+              "recall": 0.9952395120499852,
+              "f1": 0.9922871551468407
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 542,
+            "internalTargets": 521,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9944852941176471,
+            "linksPrecision": 0.9981549815498155,
+            "markdownTargets": 542,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9944852941176471,
+            "markdownPrecision": 0.9981549815498155,
+            "sameTargets": true,
+            "outputWords": 3505,
+            "words": {
+              "precision": 0.9594864479315264,
+              "recall": 1.0,
+              "f1": 0.9793244030285382
+            },
+            "phrases": {
+              "precision": 0.9588923779617471,
+              "recall": 0.9994049390062482,
+              "f1": 0.9787296037296037
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "referenceWords": 8823,
+          "referenceTargets": 33,
+          "bulkcrawl": {
+            "linksTargets": 33,
+            "internalTargets": 24,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 33,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9008,
+            "words": {
+              "precision": 0.9794626998223801,
+              "recall": 1.0,
+              "f1": 0.9896248107228983
+            },
+            "phrases": {
+              "precision": 0.9792360648456585,
+              "recall": 0.9997732683369233,
+              "f1": 0.9893981039995512
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 33,
+            "internalTargets": 24,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 33,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9157,
+            "words": {
+              "precision": 0.9635251719995632,
+              "recall": 1.0,
+              "f1": 0.9814238042269188
+            },
+            "phrases": {
+              "precision": 0.9632987438558165,
+              "recall": 0.9997732683369233,
+              "f1": 0.9811971517578995
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://doc.rust-lang.org/std/collections/struct.HashMap.html",
+          "referenceWords": 6706,
+          "referenceTargets": 131,
+          "bulkcrawl": {
+            "linksTargets": 131,
+            "internalTargets": 75,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9618320610687023,
+            "linksPrecision": 0.9618320610687023,
+            "markdownTargets": 131,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9618320610687023,
+            "markdownPrecision": 0.9618320610687023,
+            "sameTargets": true,
+            "outputWords": 6781,
+            "words": {
+              "precision": 0.983483262055744,
+              "recall": 0.9944825529376677,
+              "f1": 0.9889523244605917
+            },
+            "phrases": {
+              "precision": 0.9604661454491813,
+              "recall": 0.9712112171837709,
+              "f1": 0.9658087962619595
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 131,
+            "internalTargets": 75,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.648854961832061,
+            "linksPrecision": 0.648854961832061,
+            "markdownTargets": 131,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.648854961832061,
+            "markdownPrecision": 0.648854961832061,
+            "sameTargets": true,
+            "outputWords": 9386,
+            "words": {
+              "precision": 0.7143618154698487,
+              "recall": 0.9998508798091261,
+              "f1": 0.8333333333333334
+            },
+            "phrases": {
+              "precision": 0.7034313725490197,
+              "recall": 0.9846360381861575,
+              "f1": 0.820611636001989
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://go.dev/doc/effective_go",
+          "referenceWords": 16521,
+          "referenceTargets": 59,
+          "bulkcrawl": {
+            "linksTargets": 59,
+            "internalTargets": 38,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 59,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 16581,
+            "words": {
+              "precision": 0.9963814003980459,
+              "recall": 1.0,
+              "f1": 0.9981874206996556
+            },
+            "phrases": {
+              "precision": 0.9963206466011219,
+              "recall": 0.9999394636479205,
+              "f1": 0.998126775031724
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 59,
+            "internalTargets": 38,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 59,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 16582,
+            "words": {
+              "precision": 0.9963213122663128,
+              "recall": 1.0,
+              "f1": 0.9981572667129868
+            },
+            "phrases": {
+              "precision": 0.9962605548854041,
+              "recall": 0.9999394636479205,
+              "f1": 0.9980966192332095
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://docs.djangoproject.com/en/5.2/topics/db/queries/",
+          "referenceWords": 9369,
+          "referenceTargets": 104,
+          "bulkcrawl": {
+            "linksTargets": 104,
+            "internalTargets": 59,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 104,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9951,
+            "words": {
+              "precision": 0.9415134157371119,
+              "recall": 1.0,
+              "f1": 0.9698757763975155
+            },
+            "phrases": {
+              "precision": 0.9415016584581365,
+              "recall": 1.0,
+              "f1": 0.9698695382066681
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 103,
+            "internalTargets": 59,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9903846153846154,
+            "linksPrecision": 1.0,
+            "markdownTargets": 103,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9903846153846154,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9942,
+            "words": {
+              "precision": 0.9423657211828605,
+              "recall": 1.0,
+              "f1": 0.970327792449899
+            },
+            "phrases": {
+              "precision": 0.9423541247484909,
+              "recall": 1.0,
+              "f1": 0.9703216449992231
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html",
+          "referenceWords": 1222,
+          "referenceTargets": 169,
+          "bulkcrawl": {
+            "linksTargets": 169,
+            "internalTargets": 164,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 169,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1230,
+            "words": {
+              "precision": 0.9934959349593496,
+              "recall": 1.0,
+              "f1": 0.9967373572593801
+            },
+            "phrases": {
+              "precision": 0.993485342019544,
+              "recall": 1.0,
+              "f1": 0.9967320261437909
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 169,
+            "internalTargets": 164,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 169,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1253,
+            "words": {
+              "precision": 0.9752593774940144,
+              "recall": 1.0,
+              "f1": 0.9874747474747475
+            },
+            "phrases": {
+              "precision": 0.973621103117506,
+              "recall": 0.9983606557377049,
+              "f1": 0.9858356940509915
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+          "referenceWords": 8986,
+          "referenceTargets": 944,
+          "bulkcrawl": {
+            "linksTargets": 944,
+            "internalTargets": 888,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 944,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 8991,
+            "words": {
+              "precision": 0.9994438883327772,
+              "recall": 1.0,
+              "f1": 0.9997218668298381
+            },
+            "phrases": {
+              "precision": 0.9992212704416509,
+              "recall": 0.9997773820124666,
+              "f1": 0.99949924887331
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 942,
+            "internalTargets": 888,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.996822033898305,
+            "linksPrecision": 0.9989384288747346,
+            "markdownTargets": 942,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.996822033898305,
+            "markdownPrecision": 0.9989384288747346,
+            "sameTargets": true,
+            "outputWords": 9134,
+            "words": {
+              "precision": 0.9837968031530545,
+              "recall": 1.0,
+              "f1": 0.9918322295805739
+            },
+            "phrases": {
+              "precision": 0.9831362242663163,
+              "recall": 0.9993321460373998,
+              "f1": 0.9911680282623095
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/datatype-numeric.html",
+          "referenceWords": 2493,
+          "referenceTargets": 44,
+          "bulkcrawl": {
+            "linksTargets": 44,
+            "internalTargets": 44,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 44,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 2599,
+            "words": {
+              "precision": 0.9592150827241247,
+              "recall": 1.0,
+              "f1": 0.9791830322073841
+            },
+            "phrases": {
+              "precision": 0.9591836734693877,
+              "recall": 1.0,
+              "f1": 0.9791666666666666
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 44,
+            "internalTargets": 44,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 44,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 2599,
+            "words": {
+              "precision": 0.9592150827241247,
+              "recall": 1.0,
+              "f1": 0.9791830322073841
+            },
+            "phrases": {
+              "precision": 0.9591836734693877,
+              "recall": 1.0,
+              "f1": 0.9791666666666666
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://www.sqlite.org/lang_select.html",
+          "referenceWords": 9327,
+          "referenceTargets": 45,
+          "bulkcrawl": {
+            "linksTargets": 45,
+            "internalTargets": 42,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 45,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9125,
+            "words": {
+              "precision": 0.9967123287671232,
+              "recall": 0.9751259783424466,
+              "f1": 0.9858009971818773
+            },
+            "phrases": {
+              "precision": 0.9799408089444261,
+              "recall": 0.9587131367292225,
+              "f1": 0.9692107545533392
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 45,
+            "internalTargets": 42,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 45,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 9496,
+            "words": {
+              "precision": 0.9822030328559394,
+              "recall": 1.0,
+              "f1": 0.9910216224831323
+            },
+            "phrases": {
+              "precision": 0.9529176321887508,
+              "recall": 0.9701876675603217,
+              "f1": 0.961475104947128
+            },
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://www.w3.org/TR/css-grid-1/",
+          "referenceWords": 28206,
+          "referenceTargets": 150,
+          "bulkcrawl": {
+            "linksTargets": 150,
+            "internalTargets": 63,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 150,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 33243,
+            "words": {
+              "precision": 0.8453208194206299,
+              "recall": 0.996277387789832,
+              "f1": 0.9146121173656203
+            },
+            "phrases": {
+              "precision": 0.8355945970337836,
+              "recall": 0.9848248475393562,
+              "f1": 0.9040930913825372
+            },
+            "tableTextRecall": 0.9206963249516441,
+            "tableInOutput": true,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 150,
+            "internalTargets": 63,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 150,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 32930,
+            "words": {
+              "precision": 0.8565441846340722,
+              "recall": 1.0,
+              "f1": 0.9227296519235803
+            },
+            "phrases": {
+              "precision": 0.8551081146744413,
+              "recall": 0.9983335697064246,
+              "f1": 0.9211869397369626
+            },
+            "tableTextRecall": 0.9671179883945842,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+          "referenceWords": 4806,
+          "referenceTargets": 30,
+          "bulkcrawl": {
+            "linksTargets": 30,
+            "internalTargets": 19,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 30,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 4809,
+            "words": {
+              "precision": 0.9993761696818465,
+              "recall": 1.0,
+              "f1": 0.9996879875195008
+            },
+            "phrases": {
+              "precision": 0.9989598502184315,
+              "recall": 0.9995836802664446,
+              "f1": 0.9992716678805535
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          },
+          "spider": {
+            "linksTargets": 30,
+            "internalTargets": 19,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 30,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 4809,
+            "words": {
+              "precision": 0.9993761696818465,
+              "recall": 1.0,
+              "f1": 0.9996879875195008
+            },
+            "phrases": {
+              "precision": 0.9989598502184315,
+              "recall": 0.9995836802664446,
+              "f1": 0.9992716678805535
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false,
+            "preTextRecall": 1.0,
+            "preInOutput": true
+          }
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+          "referenceWords": 17902,
+          "referenceTargets": 1745,
+          "bulkcrawl": {
+            "linksTargets": 1745,
+            "internalTargets": 1085,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 1745,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 19832,
+            "words": {
+              "precision": 0.9025816861637758,
+              "recall": 0.9998882806390348,
+              "f1": 0.9487464885779403
+            },
+            "phrases": {
+              "precision": 0.9022692889561271,
+              "recall": 0.9995530726256984,
+              "f1": 0.9484230055658627
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 1694,
+            "internalTargets": 1085,
+            "linksInternalRecall": 0.9880184331797235,
+            "linksRecall": 0.9587392550143267,
+            "linksPrecision": 0.987603305785124,
+            "markdownTargets": 1694,
+            "markdownInternalRecall": 0.9880184331797235,
+            "markdownRecall": 0.9587392550143267,
+            "markdownPrecision": 0.987603305785124,
+            "sameTargets": true,
+            "outputWords": 19830,
+            "words": {
+              "precision": 0.9018154311649017,
+              "recall": 0.99893866607083,
+              "f1": 0.9478956853599068
+            },
+            "phrases": {
+              "precision": 0.8975690942102078,
+              "recall": 0.9942458100558659,
+              "f1": 0.9434372349448685
+            },
+            "tableTextRecall": 0.9781021897810219,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/Europ%C3%A4ische_Union",
+          "referenceWords": 24106,
+          "referenceTargets": 2022,
+          "bulkcrawl": {
+            "linksTargets": 2022,
+            "internalTargets": 1382,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 2022,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 25078,
+            "words": {
+              "precision": 0.9588882686019619,
+              "recall": 0.9975524765618519,
+              "f1": 0.9778383214053351
+            },
+            "phrases": {
+              "precision": 0.953660870952305,
+              "recall": 0.9921174908728841,
+              "f1": 0.9725091500610004
+            },
+            "tableTextRecall": 0.9724704177734846,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 1909,
+            "internalTargets": 1382,
+            "linksInternalRecall": 0.8827785817655571,
+            "linksRecall": 0.8461918892185954,
+            "linksPrecision": 0.896280775275013,
+            "markdownTargets": 1909,
+            "markdownInternalRecall": 0.8827785817655571,
+            "markdownRecall": 0.8461918892185954,
+            "markdownPrecision": 0.896280775275013,
+            "sameTargets": true,
+            "outputWords": 25173,
+            "words": {
+              "precision": 0.9573352401382433,
+              "recall": 0.9997096158632706,
+              "f1": 0.978063678240224
+            },
+            "phrases": {
+              "precision": 0.953160382980414,
+              "recall": 0.9953534683040159,
+              "f1": 0.9738001014713343
+            },
+            "tableTextRecall": 0.9852692586331804,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://www.gov.uk/browse/benefits",
+          "referenceWords": 243,
+          "referenceTargets": 49,
+          "bulkcrawl": {
+            "linksTargets": 49,
+            "internalTargets": 46,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 49,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 283,
+            "words": {
+              "precision": 0.8586572438162544,
+              "recall": 1.0,
+              "f1": 0.9239543726235742
+            },
+            "phrases": {
+              "precision": 0.8576512455516014,
+              "recall": 1.0,
+              "f1": 0.9233716475095786
+            }
+          },
+          "spider": {
+            "linksTargets": 49,
+            "internalTargets": 46,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 49,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 435,
+            "words": {
+              "precision": 0.5586206896551724,
+              "recall": 1.0,
+              "f1": 0.7168141592920354
+            },
+            "phrases": {
+              "precision": 0.5565819861431871,
+              "recall": 1.0,
+              "f1": 0.7151335311572701
+            }
+          }
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/diabetes/",
+          "referenceWords": 645,
+          "referenceTargets": 31,
+          "bulkcrawl": {
+            "linksTargets": 31,
+            "internalTargets": 27,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 31,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 641,
+            "words": {
+              "precision": 0.9937597503900156,
+              "recall": 0.9875968992248062,
+              "f1": 0.9906687402799378
+            },
+            "phrases": {
+              "precision": 0.9906103286384976,
+              "recall": 0.9844479004665629,
+              "f1": 0.9875195007800313
+            },
+            "tableTextRecall": 0.9176470588235294,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 30,
+            "internalTargets": 27,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.967741935483871,
+            "linksPrecision": 1.0,
+            "markdownTargets": 30,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.967741935483871,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 655,
+            "words": {
+              "precision": 0.9847328244274809,
+              "recall": 1.0,
+              "f1": 0.9923076923076923
+            },
+            "phrases": {
+              "precision": 0.9846860643185299,
+              "recall": 1.0,
+              "f1": 0.9922839506172839
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true
+          }
+        },
+        {
+          "url": "https://www.nobelprize.org/prizes/physics/2024/summary/",
+          "referenceWords": 148,
+          "referenceTargets": 47,
+          "bulkcrawl": {
+            "linksTargets": 47,
+            "internalTargets": 37,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 47,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 213,
+            "words": {
+              "precision": 0.6948356807511737,
+              "recall": 1.0,
+              "f1": 0.8199445983379502
+            },
+            "phrases": {
+              "precision": 0.6635071090047393,
+              "recall": 0.958904109589041,
+              "f1": 0.7843137254901961
+            }
+          },
+          "spider": {
+            "linksTargets": 47,
+            "internalTargets": 37,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9361702127659575,
+            "linksPrecision": 0.9361702127659575,
+            "markdownTargets": 47,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9361702127659575,
+            "markdownPrecision": 0.9361702127659575,
+            "sameTargets": true,
+            "outputWords": 712,
+            "words": {
+              "precision": 0.20786516853932585,
+              "recall": 1.0,
+              "f1": 0.34418604651162793
+            },
+            "phrases": {
+              "precision": 0.2056338028169014,
+              "recall": 1.0,
+              "f1": 0.3411214953271028
+            }
+          }
+        },
+        {
+          "url": "https://plato.stanford.edu/entries/logic-classical/",
+          "referenceWords": 18667,
+          "referenceTargets": 62,
+          "bulkcrawl": {
+            "linksTargets": 62,
+            "internalTargets": 52,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 62,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 18834,
+            "words": {
+              "precision": 0.9911330572369119,
+              "recall": 1.0,
+              "f1": 0.9955467854190555
+            },
+            "phrases": {
+              "precision": 0.9911321155480034,
+              "recall": 1.0,
+              "f1": 0.9955463103714964
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          },
+          "spider": {
+            "linksTargets": 63,
+            "internalTargets": 52,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9838709677419355,
+            "linksPrecision": 0.9682539682539683,
+            "markdownTargets": 63,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9838709677419355,
+            "markdownPrecision": 0.9682539682539683,
+            "sameTargets": true,
+            "outputWords": 18915,
+            "words": {
+              "precision": 0.9867829764736982,
+              "recall": 0.9998928590560883,
+              "f1": 0.9932946623383535
+            },
+            "phrases": {
+              "precision": 0.9863057156453233,
+              "recall": 0.9994106616662202,
+              "f1": 0.9928149449145777
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://www.nps.gov/yell/planyourvisit/index.htm",
+          "referenceWords": 305,
+          "referenceTargets": 37,
+          "bulkcrawl": {
+            "linksTargets": 37,
+            "internalTargets": 27,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 37,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 404,
+            "words": {
+              "precision": 0.754950495049505,
+              "recall": 1.0,
+              "f1": 0.8603667136812412
+            },
+            "phrases": {
+              "precision": 0.7487562189054726,
+              "recall": 0.9933993399339934,
+              "f1": 0.8539007092198582
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          },
+          "spider": {
+            "linksTargets": 37,
+            "internalTargets": 27,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 37,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 484,
+            "words": {
+              "precision": 0.6260330578512396,
+              "recall": 0.9934426229508196,
+              "f1": 0.7680608365019012
+            },
+            "phrases": {
+              "precision": 0.6161825726141079,
+              "recall": 0.9801980198019802,
+              "f1": 0.756687898089172
+            },
+            "tableTextRecall": 0.9849056603773585,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://www.worldbank.org/ext/en/topic/climate-change",
+          "referenceWords": 3439,
+          "referenceTargets": 50,
+          "bulkcrawl": {
+            "linksTargets": 50,
+            "internalTargets": 25,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 50,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 3439,
+            "words": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "phrases": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "spider": {
+            "linksTargets": 47,
+            "internalTargets": 25,
+            "linksInternalRecall": 0.84,
+            "linksRecall": 0.88,
+            "linksPrecision": 0.9361702127659575,
+            "markdownTargets": 47,
+            "markdownInternalRecall": 0.84,
+            "markdownRecall": 0.88,
+            "markdownPrecision": 0.9361702127659575,
+            "sameTargets": true,
+            "outputWords": 3439,
+            "words": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "phrases": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "url": "https://www.gutenberg.org/ebooks/1342",
+          "referenceWords": 461,
+          "referenceTargets": 61,
+          "bulkcrawl": {
+            "linksTargets": 61,
+            "internalTargets": 35,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 61,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 561,
+            "words": {
+              "precision": 0.82174688057041,
+              "recall": 1.0,
+              "f1": 0.9021526418786693
+            },
+            "phrases": {
+              "precision": 0.8032200357781754,
+              "recall": 0.9782135076252724,
+              "f1": 0.8821218074656189
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          },
+          "spider": {
+            "linksTargets": 60,
+            "internalTargets": 35,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9672131147540983,
+            "linksPrecision": 0.9833333333333333,
+            "markdownTargets": 60,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9672131147540983,
+            "markdownPrecision": 0.9833333333333333,
+            "sameTargets": true,
+            "outputWords": 515,
+            "words": {
+              "precision": 0.8932038834951457,
+              "recall": 0.9978308026030369,
+              "f1": 0.9426229508196722
+            },
+            "phrases": {
+              "precision": 0.8888888888888888,
+              "recall": 0.9934640522875817,
+              "f1": 0.9382716049382716
+            },
+            "tableTextRecall": 0.9782608695652174,
+            "tableInOutput": false
+          }
+        },
+        {
+          "url": "https://www.ietf.org/process/rfcs/",
+          "referenceWords": 1290,
+          "referenceTargets": 126,
+          "bulkcrawl": {
+            "linksTargets": 126,
+            "internalTargets": 92,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 126,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1328,
+            "words": {
+              "precision": 0.9713855421686747,
+              "recall": 1.0,
+              "f1": 0.985485103132162
+            },
+            "phrases": {
+              "precision": 0.971342383107089,
+              "recall": 1.0,
+              "f1": 0.9854628921193573
+            }
+          },
+          "spider": {
+            "linksTargets": 126,
+            "internalTargets": 92,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 126,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1295,
+            "words": {
+              "precision": 0.9961389961389961,
+              "recall": 1.0,
+              "f1": 0.9980657640232108
+            },
+            "phrases": {
+              "precision": 0.9961330239752514,
+              "recall": 1.0,
+              "f1": 0.9980627663696242
+            }
+          }
+        },
+        {
+          "url": "https://www.openstreetmap.org/about",
+          "referenceWords": 324,
+          "referenceTargets": 29,
+          "bulkcrawl": {
+            "linksTargets": 29,
+            "internalTargets": 13,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 29,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 325,
+            "words": {
+              "precision": 0.9969230769230769,
+              "recall": 1.0,
+              "f1": 0.9984591679506933
+            },
+            "phrases": {
+              "precision": 0.9969040247678018,
+              "recall": 1.0,
+              "f1": 0.9984496124031008
+            }
+          },
+          "spider": {
+            "linksTargets": 29,
+            "internalTargets": 13,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 29,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 329,
+            "words": {
+              "precision": 0.9848024316109423,
+              "recall": 1.0,
+              "f1": 0.9923430321592649
+            },
+            "phrases": {
+              "precision": 0.9847094801223242,
+              "recall": 1.0,
+              "f1": 0.9922958397534669
+            }
+          }
+        },
+        {
+          "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases",
+          "referenceWords": 1009,
+          "referenceTargets": 98,
+          "bulkcrawl": {
+            "linksTargets": 97,
+            "internalTargets": 87,
+            "linksInternalRecall": 0.9885057471264368,
+            "linksRecall": 0.9897959183673469,
+            "linksPrecision": 1.0,
+            "markdownTargets": 97,
+            "markdownInternalRecall": 0.9885057471264368,
+            "markdownRecall": 0.9897959183673469,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1109,
+            "words": {
+              "precision": 0.9098286744815148,
+              "recall": 1.0,
+              "f1": 0.9527856468366384
+            },
+            "phrases": {
+              "precision": 0.9096657633242999,
+              "recall": 1.0,
+              "f1": 0.9526963103122044
+            }
+          },
+          "spider": {
+            "linksTargets": 95,
+            "internalTargets": 87,
+            "linksInternalRecall": 0.9885057471264368,
+            "linksRecall": 0.9693877551020408,
+            "linksPrecision": 1.0,
+            "markdownTargets": 95,
+            "markdownInternalRecall": 0.9885057471264368,
+            "markdownRecall": 0.9693877551020408,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1117,
+            "words": {
+              "precision": 0.9033124440465533,
+              "recall": 1.0,
+              "f1": 0.949200376293509
+            },
+            "phrases": {
+              "precision": 0.9031390134529148,
+              "recall": 1.0,
+              "f1": 0.9491046182846371
+            }
+          }
+        },
+        {
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "referenceWords": 1276,
+          "referenceTargets": 538,
+          "bulkcrawl": {
+            "linksTargets": 538,
+            "internalTargets": 407,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 538,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1373,
+            "words": {
+              "precision": 0.9278951201747997,
+              "recall": 0.9984326018808778,
+              "f1": 0.9618724046810117
+            },
+            "phrases": {
+              "precision": 0.924872355944566,
+              "recall": 0.9952904238618524,
+              "f1": 0.9587901701323251
+            }
+          },
+          "spider": {
+            "linksTargets": 419,
+            "internalTargets": 407,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.7788104089219331,
+            "linksPrecision": 1.0,
+            "markdownTargets": 419,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.7788104089219331,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1455,
+            "words": {
+              "precision": 0.8769759450171821,
+              "recall": 1.0,
+              "f1": 0.934456243134383
+            },
+            "phrases": {
+              "precision": 0.8768066070199587,
+              "recall": 1.0,
+              "f1": 0.9343601026769344
+            }
+          }
+        },
+        {
+          "url": "https://www.iana.org/assignments/media-types",
+          "referenceWords": 32436,
+          "referenceTargets": 2881,
+          "bulkcrawl": {
+            "linksTargets": 2881,
+            "internalTargets": 1363,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 2881,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 32470,
+            "words": {
+              "precision": 0.9989528795811519,
+              "recall": 1.0,
+              "f1": 0.9994761655316919
+            },
+            "phrases": {
+              "precision": 0.9989528150794629,
+              "recall": 1.0,
+              "f1": 0.9994761332470494
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 2853,
+            "internalTargets": 1363,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 0.9902811523776467,
+            "linksPrecision": 1.0,
+            "markdownTargets": 2853,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 0.9902811523776467,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 32443,
+            "words": {
+              "precision": 0.9997842369694541,
+              "recall": 1.0,
+              "f1": 0.99989210684505
+            },
+            "phrases": {
+              "precision": 0.9997842236675811,
+              "recall": 1.0,
+              "f1": 0.9998921001926783
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": true
+          }
+        },
+        {
+          "url": "https://www.bls.gov/news.release/empsit.t01.htm",
+          "referenceWords": 1133,
+          "referenceTargets": 168,
+          "bulkcrawl": {
+            "linksTargets": 168,
+            "internalTargets": 146,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 168,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1229,
+            "words": {
+              "precision": 0.9113100081366965,
+              "recall": 0.9885260370697264,
+              "f1": 0.9483488569009314
+            },
+            "phrases": {
+              "precision": 0.9038304808475958,
+              "recall": 0.9805481874447391,
+              "f1": 0.9406276505513147
+            },
+            "tableTextRecall": 0.9936421435059037,
+            "tableInOutput": true
+          },
+          "spider": {
+            "linksTargets": 168,
+            "internalTargets": 146,
+            "linksInternalRecall": 1.0,
+            "linksRecall": 1.0,
+            "linksPrecision": 1.0,
+            "markdownTargets": 168,
+            "markdownInternalRecall": 1.0,
+            "markdownRecall": 1.0,
+            "markdownPrecision": 1.0,
+            "sameTargets": true,
+            "outputWords": 1283,
+            "words": {
+              "precision": 0.8830865159781761,
+              "recall": 1.0,
+              "f1": 0.9379139072847682
+            },
+            "phrases": {
+              "precision": 0.8790007806401249,
+              "recall": 0.995579133510168,
+              "f1": 0.9336650082918739
+            },
+            "tableTextRecall": 1.0,
+            "tableInOutput": false
+          }
+        }
+      ]
+    }
+  },
+  "liveOutputOrder": "Pairs of link count and Markdown bytes, sorted by URL",
+  "parity": {
+    "binaries": [
+      "31a3390a20ff2b0fa0081b168a0c94cb4de834ee571bb991edb52d348d040583",
+      "670426810a89bebb61cbcd74710f30877a217203752e8645a9eb54f3c9e67d98"
+    ],
+    "pages": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://docs.python.org/3/library/pathlib.html",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://doc.rust-lang.org/std/collections/struct.HashMap.html",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://go.dev/doc/effective_go",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://docs.djangoproject.com/en/5.2/topics/db/queries/",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.postgresql.org/docs/current/datatype-numeric.html",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.sqlite.org/lang_select.html",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.w3.org/TR/css-grid-1/",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://de.wikipedia.org/wiki/Europ%C3%A4ische_Union",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.gov.uk/browse/benefits",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.nhs.uk/conditions/diabetes/",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.nobelprize.org/prizes/physics/2024/summary/",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://plato.stanford.edu/entries/logic-classical/",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.nps.gov/yell/planyourvisit/index.htm",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.worldbank.org/ext/en/topic/climate-change",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.gutenberg.org/ebooks/1342",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.ietf.org/process/rfcs/",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.openstreetmap.org/about",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.iana.org/assignments/media-types",
+        "identical": true,
+        "changed": []
+      },
+      {
+        "url": "https://www.bls.gov/news.release/empsit.t01.htm",
+        "identical": true,
+        "changed": []
+      }
+    ]
+  }
+}

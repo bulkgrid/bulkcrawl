@@ -1,0 +1,457 @@
+[
+  {
+    "query": "term",
+    "options": {},
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": [
+      {
+        "url": "https://example.com/a",
+        "title": "A",
+        "description": "first",
+        "age": "old",
+        "language": "en"
+      },
+      {
+        "url": "https://example.com/a",
+        "title": "normalized duplicate",
+        "age": "new"
+      },
+      {
+        "url": "https://example.com/b",
+        "title": "B",
+        "age": "fallback"
+      }
+    ]
+  },
+  {
+    "query": "",
+    "options": {},
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "query": "term",
+    "options": {
+      "maxUrls": 1
+    },
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": [
+      {
+        "url": "https://example.com/a",
+        "title": "A",
+        "description": "first",
+        "age": "old",
+        "language": "en"
+      }
+    ]
+  },
+  {
+    "query": "",
+    "options": {
+      "maxUrls": 1
+    },
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "query": "term",
+    "options": {
+      "maxUrls": 0
+    },
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": [
+      {
+        "url": "https://example.com/a",
+        "title": "A",
+        "description": "first",
+        "age": "old",
+        "language": "en"
+      }
+    ]
+  },
+  {
+    "query": "",
+    "options": {
+      "maxUrls": 0
+    },
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "query": "term",
+    "options": {
+      "maxUrls": 2
+    },
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": [
+      {
+        "url": "https://example.com/a",
+        "title": "A",
+        "description": "first",
+        "age": "old",
+        "language": "en"
+      },
+      {
+        "url": "https://example.com/a",
+        "title": "normalized duplicate",
+        "age": "new"
+      }
+    ]
+  },
+  {
+    "query": "",
+    "options": {
+      "maxUrls": 2
+    },
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "query": "term",
+    "options": {
+      "maxUrls": 4,
+      "count": 12,
+      "language": "sv"
+    },
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": [
+      {
+        "url": "https://example.com/a",
+        "title": "A",
+        "description": "first",
+        "age": "old",
+        "language": "en"
+      },
+      {
+        "url": "https://example.com/a",
+        "title": "normalized duplicate",
+        "age": "new"
+      },
+      {
+        "url": "https://example.com/b",
+        "title": "B",
+        "age": "fallback"
+      }
+    ]
+  },
+  {
+    "query": "",
+    "options": {
+      "maxUrls": 4,
+      "count": 12,
+      "language": "sv"
+    },
+    "data": {
+      "web": {
+        "results": [
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "A",
+            "description": "first",
+            "page_age": "old",
+            "language": "en"
+          },
+          {
+            "url": "https://EXAMPLE.com/a/?utm_source=one#x",
+            "title": "duplicate"
+          },
+          {
+            "url": "https://example.com/a",
+            "title": "normalized duplicate",
+            "age": "new"
+          },
+          {
+            "url": "invalid",
+            "title": "invalid"
+          },
+          {
+            "url": "https://example.com/b",
+            "title": "B",
+            "age": null,
+            "page_age": "fallback"
+          }
+        ]
+      }
+    },
+    "expected": []
+  }
+]

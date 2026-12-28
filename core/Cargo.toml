@@ -1,0 +1,46 @@
+[package]
+name = "bulkcrawl-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Rust web crawler and browser automation engine"
+publish = false
+
+# The HTTP and discovery engine can be built independently of Chromium.
+[workspace]
+
+[dependencies]
+anyhow = "1"
+bytes = "1"
+compact_str = { version = "0.8", features = ["serde"] }
+thin-vec = { version = "0.2", features = ["serde"] }
+flate2 = "1"
+indexmap = "2"
+percent-encoding = "2"
+quick-xml = "0.41"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+url = "2"
+
+serde_json = { version = "1", features = ["preserve_order"] }
+
+html5ever = "0.40.1"
+markup5ever_rcdom = "0.40.1"
+
+pulldown-cmark = "0.13"
+
+base64 = "0.22"
+
+brotli-decompressor = "=5.0.3"
+regress = { version = "=0.12.0", features = ["utf16"] }
+scraper = { version = "=0.24.0", default-features = false, features = ["deterministic"] }
+boa_engine = "=0.20.0"
+zip = { version = "8.6", default-features = false }
+jsonschema = { version = "0.63.2", default-features = false }
+rusqlite = { version = "0.38", features = ["bundled"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "json", "http2"] }
+tokio = { version = "1", features = ["rt", "time", "macros", "net", "sync"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }

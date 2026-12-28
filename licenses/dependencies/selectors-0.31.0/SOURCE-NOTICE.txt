@@ -1,0 +1,12 @@
+selectors 0.31.0
+https://github.com/servo/stylo/tree/7f8df16fddb15b6ac9097f8ab25caffff1a7095e
+Authors listed by Cargo: The Servo Project Developers
+Declared license: MPL-2.0
+Bundled terms: ../../sources/MPL-2.0.txt
+Unmodified source: ../../sources/selectors-0.31.0.crate
+SHA-256: 5685b6ae43bfcf7d2e7dfcfb5d8e8f61b46442c902531e41a32a9a8bf0ee0fb6
+
+From lib.rs:
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */

@@ -1,0 +1,22 @@
+{
+  "name": "@bulkgrid/bulkcrawl",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Native crawling, self-hosted REST and Bulkgrid Cloud for Node.js and TypeScript",
+  "engines": { "node": ">=22.18" },
+  "main": "./index.cjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./index.cjs",
+      "default": "./index.cjs"
+    }
+  },
+  "files": ["index.cjs", "hooks.cjs", "api.cjs", "index.d.ts", "api.d.ts", "bulkcrawl.node"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-timeout=180000 ../../tests/bindings.test.cjs ../../tests/browser.test.cjs ../../tests/http.test.cjs ../../tests/http-crawl.test.cjs"
+  }
+}

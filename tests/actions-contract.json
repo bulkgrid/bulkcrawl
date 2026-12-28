@@ -1,0 +1,165 @@
+[
+  {
+    "action": {
+      "type": "click",
+      "selector": ".many"
+    },
+    "expected": {
+      "method": "clickAll",
+      "selector": ".many"
+    },
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "click"
+    },
+    "expected": null,
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "click",
+      "selector": ".missing"
+    },
+    "expected": {
+      "method": "clickAll",
+      "selector": ".missing"
+    },
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "type",
+      "selector": "#input",
+      "text": "hello"
+    },
+    "expected": {
+      "method": "fill",
+      "selector": "#input",
+      "text": "hello"
+    },
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "type",
+      "selector": "#input",
+      "text": ""
+    },
+    "expected": null,
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "wait",
+      "milliseconds": 12,
+      "selector": "#ignored"
+    },
+    "expected": {
+      "method": "waitForTimeout",
+      "milliseconds": 12
+    },
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "wait",
+      "milliseconds": 0,
+      "selector": "#ready"
+    },
+    "expected": {
+      "method": "waitForSelector",
+      "selector": "#ready"
+    },
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "wait",
+      "milliseconds": -1
+    },
+    "expected": {
+      "method": "waitForTimeout",
+      "milliseconds": -1
+    },
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "wait"
+    },
+    "expected": null,
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "scroll",
+      "x": 0,
+      "y": 17
+    },
+    "expected": {
+      "method": "scroll",
+      "x": 0,
+      "y": 17
+    },
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "scroll",
+      "x": 4
+    },
+    "expected": {
+      "method": "scroll",
+      "x": 4,
+      "y": null
+    },
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "press",
+      "key": "Enter"
+    },
+    "expected": {
+      "method": "press",
+      "key": "Enter"
+    },
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "press"
+    },
+    "expected": null,
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "screenshot"
+    },
+    "expected": null,
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "unknown"
+    },
+    "expected": null,
+    "continuedAfterFailure": false
+  },
+  {
+    "action": {
+      "type": "type",
+      "selector": "#throws",
+      "text": "fail"
+    },
+    "expected": {
+      "method": "fill",
+      "selector": "#throws",
+      "text": "fail"
+    },
+    "continuedAfterFailure": true
+  }
+]

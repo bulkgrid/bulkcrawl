@@ -1,0 +1,378 @@
+[
+  {
+    "kind": "filter",
+    "cookies": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "urls": [
+      "https://example.com/docs"
+    ],
+    "expected": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  {
+    "kind": "filter",
+    "cookies": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "urls": [
+      "https://sub.example.com/docs/a"
+    ],
+    "expected": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  {
+    "kind": "filter",
+    "cookies": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "urls": [
+      "https://example.com/docstuff"
+    ],
+    "expected": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  {
+    "kind": "filter",
+    "cookies": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "urls": [
+      "https://otherexample.com/docs"
+    ],
+    "expected": []
+  },
+  {
+    "kind": "filter",
+    "cookies": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "urls": [
+      "http://example.com/docs"
+    ],
+    "expected": []
+  },
+  {
+    "kind": "rewrite",
+    "cookies": [
+      {
+        "name": "a",
+        "value": "v",
+        "url": "https://example.com/dir/page"
+      }
+    ],
+    "expected": [
+      {
+        "name": "a",
+        "value": "v",
+        "url": "https://example.com/dir/page",
+        "domain": "example.com",
+        "path": "/dir/",
+        "secure": true
+      }
+    ]
+  },
+  {
+    "kind": "rewrite",
+    "cookies": [
+      {
+        "name": "a",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/"
+      }
+    ],
+    "expected": [
+      {
+        "name": "a",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/"
+      }
+    ]
+  },
+  {
+    "kind": "rewrite",
+    "cookies": [
+      {
+        "name": "a",
+        "value": "v"
+      }
+    ],
+    "error": "Cookie should have a url or a domain/path pair"
+  },
+  {
+    "kind": "rewrite",
+    "cookies": [
+      {
+        "name": "a",
+        "value": "v",
+        "url": "about:blank"
+      }
+    ],
+    "error": "Blank page can not have cookie \"a\""
+  },
+  {
+    "kind": "rewrite",
+    "cookies": [
+      {
+        "name": "a",
+        "value": "v",
+        "url": "https://example.com/",
+        "domain": "example.com"
+      }
+    ],
+    "error": "Cookie should have either url or domain"
+  },
+  {
+    "kind": "rewrite",
+    "cookies": [
+      {
+        "name": "a",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/",
+        "expires": -2
+      }
+    ],
+    "error": "Cookie should have a valid expires, only -1 or a positive number for the unix timestamp in seconds is allowed"
+  },
+  {
+    "kind": "clear",
+    "cookies": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      },
+      {
+        "name": "keep",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "options": {
+      "name": "fixture"
+    },
+    "expected": [
+      {
+        "name": "fixture",
+        "value": "",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": 0,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  {
+    "kind": "clear",
+    "cookies": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      },
+      {
+        "name": "keep",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "options": {
+      "name": {
+        "pattern": "FIX",
+        "flags": "i"
+      }
+    },
+    "expected": [
+      {
+        "name": "fixture",
+        "value": "",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": 0,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  {
+    "kind": "clear",
+    "cookies": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      },
+      {
+        "name": "keep",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "options": {
+      "domain": "example.com",
+      "path": "/missing"
+    },
+    "expected": []
+  },
+  {
+    "kind": "clear",
+    "cookies": [
+      {
+        "name": "fixture",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      },
+      {
+        "name": "keep",
+        "value": "v",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": -1,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "options": {
+      "name": ""
+    },
+    "expected": [
+      {
+        "name": "fixture",
+        "value": "",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": 0,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      },
+      {
+        "name": "keep",
+        "value": "",
+        "domain": "example.com",
+        "path": "/docs",
+        "expires": 0,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ]
+  }
+]

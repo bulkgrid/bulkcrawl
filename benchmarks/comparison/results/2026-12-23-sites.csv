@@ -1,0 +1,21 @@
+url,region_css,ready_css,reference_text_sha256
+https://fakestoreapi.com/docs,main,main h1,965d752edb970c8a58ca5ae8771af1770616be76c42018ef6fcfe6c549dad698
+https://petstore.swagger.io/,.swagger-ui,.opblock-summary,be1d8a60b14d7ac29b39d76621e8c22c33baee778baa13160d714e0e8581dc95
+https://www.energy-charts.info/charts/power/chart.htm?l=en&c=DE,main,main table td,3618496a79bf2cccba38416ae84412a8c334c25e478f0170c1e835b66f62e83f
+https://clinicaltrials.gov/study/NCT04280705,main,main h2,7b58911da0eeafd34e68d32f5a7537712d38cdff3c4de6bd7715d4756ce9f375
+https://rickandmortyapi.com/,main,main article h2,5213dbb4d85b44ae3e7a572c00b1196623916d3f8ba1f030a443f57886184397
+https://react-shopping-cart-67954.firebaseapp.com/,main,main main p,c8acc090034033160ff8c878af81cafc836a1961f996d20e931121b44e003907
+https://www.practicesoftwaretesting.com/,.container:has(a.card),a.card,612487a2784cba4150f2c140b62886c551a43bc62eb4823377cb159199c2c14c
+https://climateactiontracker.org/countries/,main,main h1,b19683dab39024c7d9e37206a60919c918a1409e6b17f7c7a7ad4822d078799c
+https://quotes.toscrape.com/js/,.quote,.quote .text,29d4e2f04e86f952da92277162fab7b57e786a9c3458b7c294fa57b85cca4148
+https://www.demoblaze.com/,#tbodyid,#tbodyid .card-title,76a4fc38ffefaa36775bb0adbaa7ddc0f1cf280f48e879ee25d95cb0f64667d1
+https://webscraper.io/test-sites/e-commerce/ajax/computers/laptops,.ecomerce-items,.ecomerce-items .description,304b607dabec992e508c3cfbef381e44dc55915c820e05627ecbaa08034ae836
+https://www.scrapingcourse.com/javascript-rendering,main,.product-name,20c75fea6bbc18c6db4cc872e9279f039d72f34c2cb6b062b117b3193dce534b
+https://www.kaggle.com/datasets,[role=main],[role=main] h2,9a5e3c86fcdf32d987e081e8273d8bdb0c87bbabbc4c20842efc6761cc16f0bd
+https://www.spacex.com/launches,upcoming-launches-page,td.mission-name,e0449d499730fdf80da8afb5d34fcde38d62eb0878cf85a841644e48f19fb735
+https://ng-bootstrap.github.io/#/components/accordion/examples,ngbd-examples-page,.accordion-body,71e0cd049e09de12271a4bd6fbda5bad4f3c286d85c78f52d6424db3f0c881d0
+https://vuetifyjs.com/en/components/data-tables/basics/,main,main h1,576815c8a0ee81284f55d1e0324c57e1f27a0aab89a125b5298468e62ff5ce7d
+https://docs.swift.org/latest/documentation/the-swift-programming-language/thebasics/,main,main h1,df3c987dbee32219b8025ebf31a0716fd3a3c9d5bdc8ab0f807a6beb2f255b9f
+https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table?lang=en,main,main [role=gridcell],5dc9835d62782c6ba618eb669244a890603f91a653ac5c86e0481c98b790ecbe
+https://start.spring.io/,body,#input-artifact,8c9767b774293fc9dbc71f19e213b17a6ba14a18ce64e1a9a3e7d08e14b62f03
+https://www.jsdelivr.com/package/npm/lodash,.main-content,.package-readme h1,ba98ef34e9964141fc7989ab328f39cabefe0e7c8698cf2fce8fa57a1c5893c1

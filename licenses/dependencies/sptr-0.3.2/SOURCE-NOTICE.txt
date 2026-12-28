@@ -1,0 +1,15 @@
+sptr 0.3.2
+https://github.com/Gankra/sptr/tree/e59792814876b4948279ec3121921fbe827b1077
+Declared license: MIT OR Apache-2.0
+Bundled terms: ../../sources/Apache-2.0.txt
+Unmodified source: ../../sources/sptr-0.3.2.crate
+SHA-256: 3b9b39299b249ad65f3b7e96443bad61c02ca5cd3589f46cb6d610a0fd6c0d6a
+
+From Cargo.toml.orig:
+[package]
+name = "sptr"
+version = "0.3.2"
+edition = "2018"
+license = "MIT OR Apache-2.0"
+description = "sptr: The Strict Provenance Polyfill"
+repository = "https://github.com/Gankra/sptr"

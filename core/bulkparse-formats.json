@@ -1,0 +1,182 @@
+{
+  "txt": {
+    "format": "text",
+    "mime": "text/plain",
+    "requiresOcr": false
+  },
+  "text": {
+    "format": "text",
+    "mime": "text/plain",
+    "requiresOcr": false
+  },
+  "md": {
+    "format": "markdown",
+    "mime": "text/markdown",
+    "requiresOcr": false
+  },
+  "markdown": {
+    "format": "markdown",
+    "mime": "text/markdown",
+    "requiresOcr": false
+  },
+  "csv": {
+    "format": "csv",
+    "mime": "text/csv",
+    "requiresOcr": false
+  },
+  "tsv": {
+    "format": "tsv",
+    "mime": "text/tab-separated-values",
+    "requiresOcr": false
+  },
+  "ipynb": {
+    "format": "notebook",
+    "mime": "application/x-ipynb+json",
+    "requiresOcr": false
+  },
+  "notebook": {
+    "format": "notebook",
+    "mime": "application/x-ipynb+json",
+    "requiresOcr": false
+  },
+  "docx": {
+    "format": "docx",
+    "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "requiresOcr": false
+  },
+  "docm": {
+    "format": "docx",
+    "mime": "application/vnd.ms-word.document.macroenabled.12",
+    "requiresOcr": false
+  },
+  "pdf": {
+    "format": "pdf",
+    "mime": "application/pdf",
+    "requiresOcr": false
+  },
+  "image": {
+    "format": "image",
+    "mime": "image/png",
+    "requiresOcr": true
+  },
+  "png": {
+    "format": "image",
+    "mime": "image/png",
+    "requiresOcr": true
+  },
+  "jpg": {
+    "format": "image",
+    "mime": "image/jpeg",
+    "requiresOcr": true
+  },
+  "jpeg": {
+    "format": "image",
+    "mime": "image/jpeg",
+    "requiresOcr": true
+  },
+  "gif": {
+    "format": "image",
+    "mime": "image/gif",
+    "requiresOcr": true
+  },
+  "webp": {
+    "format": "image",
+    "mime": "image/webp",
+    "requiresOcr": true
+  },
+  "tif": {
+    "format": "image",
+    "mime": "image/tiff",
+    "requiresOcr": true
+  },
+  "tiff": {
+    "format": "image",
+    "mime": "image/tiff",
+    "requiresOcr": true
+  },
+  "xlsx": {
+    "format": "xlsx",
+    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "requiresOcr": false
+  },
+  "xlsm": {
+    "format": "xlsx",
+    "mime": "application/vnd.ms-excel.sheet.macroenabled.12",
+    "requiresOcr": false
+  },
+  "xls": {
+    "format": "xls",
+    "mime": "application/vnd.ms-excel",
+    "requiresOcr": false
+  },
+  "xlsb": {
+    "format": "xlsb",
+    "mime": "application/vnd.ms-excel.sheet.binary.macroenabled.12",
+    "requiresOcr": false
+  },
+  "pptx": {
+    "format": "pptx",
+    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "requiresOcr": false
+  },
+  "pptm": {
+    "format": "pptx",
+    "mime": "application/vnd.ms-powerpoint.presentation.macroenabled.12",
+    "requiresOcr": false
+  },
+  "ppsx": {
+    "format": "pptx",
+    "mime": "application/vnd.openxmlformats-officedocument.presentationml.slideshow",
+    "requiresOcr": false
+  },
+  "ppsm": {
+    "format": "pptx",
+    "mime": "application/vnd.ms-powerpoint.slideshow.macroenabled.12",
+    "requiresOcr": false
+  },
+  "ppt": {
+    "format": "ppt",
+    "mime": "application/vnd.ms-powerpoint",
+    "requiresOcr": false
+  },
+  "pps": {
+    "format": "ppt",
+    "mime": "application/vnd.ms-powerpoint",
+    "requiresOcr": false
+  },
+  "pot": {
+    "format": "ppt",
+    "mime": "application/vnd.ms-powerpoint",
+    "requiresOcr": false
+  },
+  "odt": {
+    "format": "odt",
+    "mime": "application/vnd.oasis.opendocument.text",
+    "requiresOcr": false
+  },
+  "ods": {
+    "format": "ods",
+    "mime": "application/vnd.oasis.opendocument.spreadsheet",
+    "requiresOcr": false
+  },
+  "odp": {
+    "format": "odp",
+    "mime": "application/vnd.oasis.opendocument.presentation",
+    "requiresOcr": false
+  },
+  "epub": {
+    "format": "epub",
+    "mime": "application/epub+zip",
+    "requiresOcr": false
+  },
+  "rtf": {
+    "format": "rtf",
+    "mime": "application/rtf",
+    "requiresOcr": false
+  },
+  "doc": {
+    "format": "doc",
+    "mime": "application/msword",
+    "requiresOcr": false
+  }
+}

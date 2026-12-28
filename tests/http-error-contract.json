@@ -1,0 +1,74 @@
+[
+  {
+    "status": 400,
+    "expected": {
+      "url": "https://example.com/missing",
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Failed to fetch page: HTTP 400",
+        "code": "CRAWL_ERROR"
+      }
+    }
+  },
+  {
+    "status": 404,
+    "expected": {
+      "url": "https://example.com/missing",
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Failed to fetch page: HTTP 404",
+        "code": "CRAWL_ERROR"
+      }
+    }
+  },
+  {
+    "status": 410,
+    "expected": {
+      "url": "https://example.com/missing",
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Failed to fetch page: HTTP 410",
+        "code": "CRAWL_ERROR"
+      }
+    }
+  },
+  {
+    "status": 500,
+    "expected": {
+      "url": "https://example.com/missing",
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Failed to fetch page: HTTP 500",
+        "code": "CRAWL_ERROR"
+      }
+    }
+  },
+  {
+    "status": 502,
+    "expected": {
+      "url": "https://example.com/missing",
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Failed to fetch page: HTTP 502",
+        "code": "CRAWL_ERROR"
+      }
+    }
+  },
+  {
+    "status": 504,
+    "expected": {
+      "url": "https://example.com/missing",
+      "success": false,
+      "data": null,
+      "error": {
+        "message": "Failed to fetch page: HTTP 504",
+        "code": "CRAWL_ERROR"
+      }
+    }
+  }
+]

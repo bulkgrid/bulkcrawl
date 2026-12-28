@@ -1,0 +1,6359 @@
+[
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "baseFields": [
+          {
+            "name": "id",
+            "type": "attribute",
+            "attribute": "data-id"
+          }
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "href",
+            "type": "attribute",
+            "selector": ".name",
+            "attribute": "href",
+            "default": "missing"
+          },
+          {
+            "name": "missingText",
+            "type": "text",
+            "selector": ".absent",
+            "default": "unused"
+          },
+          {
+            "name": "html",
+            "type": "html",
+            "selector": ".name"
+          },
+          {
+            "name": "nested",
+            "type": "nested",
+            "selector": "ul",
+            "fields": [
+              {
+                "name": "content",
+                "type": "text"
+              }
+            ],
+            "default": null
+          },
+          {
+            "name": "list",
+            "type": "nested_list",
+            "selector": "li",
+            "fields": [
+              {
+                "name": "content",
+                "type": "text"
+              }
+            ],
+            "default": []
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "Number(price) * 2"
+          },
+          {
+            "name": "oops",
+            "type": "computed",
+            "expression": "missing()",
+            "default": 42
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"id\":\"a\",\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"href\":\"/a\",\"missingText\":\"Fish & Chips $12AB\",\"html\":\"<a class=\\\"name\\\" href=\\\"/a\\\"> Fish &amp; Chips </a>\",\"nested\":{\"content\":\"AB\"},\"list\":[{\"content\":\"A\"},{\"content\":\"B\"}],\"computed\":24,\"oops\":42}",
+          "data": {
+            "id": "a",
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "href": "/a",
+            "missingText": "Fish & Chips $12AB",
+            "html": "<a class=\"name\" href=\"/a\"> Fish &amp; Chips </a>",
+            "nested": {
+              "content": "AB"
+            },
+            "list": [
+              {
+                "content": "A"
+              },
+              {
+                "content": "B"
+              }
+            ],
+            "computed": 24,
+            "oops": 42
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"id\":\"b\",\"name\":\"SECOND\",\"price\":\"7\",\"href\":\"missing\",\"missingText\":\"Second$7\",\"html\":\"<a class=\\\"name\\\">Second</a>\",\"nested\":null,\"list\":[],\"computed\":14,\"oops\":42}",
+          "data": {
+            "id": "b",
+            "name": "SECOND",
+            "price": "7",
+            "href": "missing",
+            "missingText": "Second$7",
+            "html": "<a class=\"name\">Second</a>",
+            "nested": null,
+            "list": [],
+            "computed": 14,
+            "oops": 42
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "id": "a",
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "href": "/a",
+          "missingText": "Fish & Chips $12AB",
+          "html": "<a class=\"name\" href=\"/a\"> Fish &amp; Chips </a>",
+          "nested": {
+            "content": "AB"
+          },
+          "list": [
+            {
+              "content": "A"
+            },
+            {
+              "content": "B"
+            }
+          ],
+          "computed": 24,
+          "oops": 42
+        },
+        {
+          "id": "b",
+          "name": "SECOND",
+          "price": "7",
+          "href": "missing",
+          "missingText": "Second$7",
+          "html": "<a class=\"name\">Second</a>",
+          "nested": null,
+          "list": [],
+          "computed": 14,
+          "oops": 42
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "text": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Second$7\"}",
+          "data": {
+            "text": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "text": "Fish & Chips $12AB"
+        },
+        {
+          "text": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "div:contains(Fish)",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "text": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Fish & Chips $12AB"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "div:not(:contains(Fish))",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Second$7\"}",
+          "data": {
+            "text": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "div:has(a:contains(Fish))",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "text": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Fish & Chips $12AB"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "div:icontains(fish)",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "text": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Fish & Chips $12AB"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "div:eq(1)",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Second$7\"}",
+          "data": {
+            "text": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "div:eq(-1)",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Second$7\"}",
+          "data": {
+            "text": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "div.item > a",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish & Chips\"}",
+          "data": {
+            "text": "Fish & Chips"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Second\"}",
+          "data": {
+            "text": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "text": "Fish & Chips"
+        },
+        {
+          "text": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "main > div:nth-of-type(2)",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Second$7\"}",
+          "data": {
+            "text": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "div:has(ul)",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "text": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Fish & Chips $12AB"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "div:not(:has(ul))",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Second$7\"}",
+          "data": {
+            "text": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "a[href]",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish & Chips\"}",
+          "data": {
+            "text": "Fish & Chips"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Fish & Chips"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item, a",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "text": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish & Chips\"}",
+          "data": {
+            "text": "Fish & Chips"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 2,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Second$7\"}",
+          "data": {
+            "text": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 3,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Second\"}",
+          "data": {
+            "text": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 4
+      },
+      "raw": [
+        {
+          "text": "Fish & Chips $12AB"
+        },
+        {
+          "text": "Fish & Chips"
+        },
+        {
+          "text": "Second$7"
+        },
+        {
+          "text": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "[",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "error": true
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "script",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "itemCount": 0
+      },
+      "raw": []
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "style",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "itemCount": 0
+      },
+      "raw": []
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "   ",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips\"}",
+          "data": {
+            "value": "Fish & Chips"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second\"}",
+          "data": {
+            "value": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips"
+        },
+        {
+          "value": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "."
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "value": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips $12AB"
+        },
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "./"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "value": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips $12AB"
+        },
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "//span"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"$12\"}",
+          "data": {
+            "value": "$12"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"$7\"}",
+          "data": {
+            "value": "$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "$12"
+        },
+        {
+          "value": "$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a[@class='name']"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips\"}",
+          "data": {
+            "value": "Fish & Chips"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second\"}",
+          "data": {
+            "value": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips"
+        },
+        {
+          "value": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ""
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "value": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips $12AB"
+        },
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[@class='item']",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips\"}",
+          "data": {
+            "value": "Fish & Chips"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second\"}",
+          "data": {
+            "value": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips"
+        },
+        {
+          "value": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[@class='item']",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "."
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "value": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips $12AB"
+        },
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[@class='item']",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "./"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "value": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips $12AB"
+        },
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[@class='item']",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "//span"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"$12\"}",
+          "data": {
+            "value": "$12"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"$7\"}",
+          "data": {
+            "value": "$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "$12"
+        },
+        {
+          "value": "$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[@class='item']",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a[@class='name']"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips\"}",
+          "data": {
+            "value": "Fish & Chips"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second\"}",
+          "data": {
+            "value": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips"
+        },
+        {
+          "value": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[@class='item']",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ""
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "value": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips $12AB"
+        },
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[2]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second\"}",
+          "data": {
+            "value": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "value": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[2]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "."
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[2]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "./"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[2]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "//span"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"$7\"}",
+          "data": {
+            "value": "$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "value": "$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[2]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a[@class='name']"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second\"}",
+          "data": {
+            "value": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "value": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[2]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ""
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "./div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips\"}",
+          "data": {
+            "value": "Fish & Chips"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second\"}",
+          "data": {
+            "value": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips"
+        },
+        {
+          "value": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "./div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "."
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "value": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips $12AB"
+        },
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "./div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "./"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "value": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips $12AB"
+        },
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "./div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "//span"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"$12\"}",
+          "data": {
+            "value": "$12"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"$7\"}",
+          "data": {
+            "value": "$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "$12"
+        },
+        {
+          "value": "$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "./div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a[@class='name']"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips\"}",
+          "data": {
+            "value": "Fish & Chips"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second\"}",
+          "data": {
+            "value": "Second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips"
+        },
+        {
+          "value": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "./div",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ""
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "value": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonXPathExtractionStrategy",
+          "content": "{\"value\":\"Second$7\"}",
+          "data": {
+            "value": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "value": "Fish & Chips $12AB"
+        },
+        {
+          "value": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": ".",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": ".",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "."
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": ".",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "./"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": ".",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "//span"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": ".",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a[@class='name']"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": ".",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ""
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[contains(@class, 'item')]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "itemCount": 0
+      },
+      "raw": []
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[contains(@class, 'item')]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "."
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "itemCount": 0
+      },
+      "raw": []
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[contains(@class, 'item')]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "./"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "itemCount": 0
+      },
+      "raw": []
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[contains(@class, 'item')]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "//span"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "itemCount": 0
+      },
+      "raw": []
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[contains(@class, 'item')]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a[@class='name']"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "itemCount": 0
+      },
+      "raw": []
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[contains(@class, 'item')]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ""
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "expected": {
+      "blocks": [],
+      "summary": {
+        "itemCount": 0
+      },
+      "raw": []
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[position()=1]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "error": true
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[position()=1]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "."
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "error": true
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[position()=1]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "./"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "error": true
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[position()=1]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": "//span"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "error": true
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[position()=1]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ".//a[@class='name']"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "error": true
+  },
+  {
+    "strategy": {
+      "preset": "json-xpath",
+      "schema": {
+        "baseSelector": "//div[position()=1]",
+        "fields": [
+          {
+            "name": "value",
+            "type": "text",
+            "selector": ""
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "rawHtml",
+    "error": true
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "text",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "field": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Second$7\"}",
+          "data": {
+            "field": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "Fish & Chips $12AB"
+        },
+        {
+          "field": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "text",
+            "selector": ".item",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "field": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Second$7\"}",
+          "data": {
+            "field": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "Fish & Chips $12AB"
+        },
+        {
+          "field": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "text",
+            "selector": ".absent",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "field": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Second$7\"}",
+          "data": {
+            "field": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "Fish & Chips $12AB"
+        },
+        {
+          "field": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "text",
+            "selector": "   ",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Fish & Chips $12AB\"}",
+          "data": {
+            "field": "Fish & Chips $12AB"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Second$7\"}",
+          "data": {
+            "field": "Second$7"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "Fish & Chips $12AB"
+        },
+        {
+          "field": "Second$7"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "attribute",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "attribute",
+            "selector": ".item",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "attribute",
+            "selector": ".absent",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "attribute",
+            "selector": "   ",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "html",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"<div class=\\\"item\\\" data-id=\\\"a\\\"><a class=\\\"name\\\" href=\\\"/a\\\"> Fish &amp; Chips </a><span class=\\\"price\\\">$12</span><ul><li>A</li><li>B</li></ul></div>\"}",
+          "data": {
+            "field": "<div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div>"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"<div class=\\\"item\\\" data-id=\\\"b\\\"><a class=\\\"name\\\">Second</a><span class=\\\"price\\\">$7</span></div>\"}",
+          "data": {
+            "field": "<div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div>"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "<div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div>"
+        },
+        {
+          "field": "<div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div>"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "html",
+            "selector": ".item",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"<div class=\\\"item\\\" data-id=\\\"a\\\"><a class=\\\"name\\\" href=\\\"/a\\\"> Fish &amp; Chips </a><span class=\\\"price\\\">$12</span><ul><li>A</li><li>B</li></ul></div>\"}",
+          "data": {
+            "field": "<div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div>"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"<div class=\\\"item\\\" data-id=\\\"b\\\"><a class=\\\"name\\\">Second</a><span class=\\\"price\\\">$7</span></div>\"}",
+          "data": {
+            "field": "<div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div>"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "<div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div>"
+        },
+        {
+          "field": "<div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div>"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "html",
+            "selector": ".absent",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"<div class=\\\"item\\\" data-id=\\\"a\\\"><a class=\\\"name\\\" href=\\\"/a\\\"> Fish &amp; Chips </a><span class=\\\"price\\\">$12</span><ul><li>A</li><li>B</li></ul></div>\"}",
+          "data": {
+            "field": "<div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div>"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"<div class=\\\"item\\\" data-id=\\\"b\\\"><a class=\\\"name\\\">Second</a><span class=\\\"price\\\">$7</span></div>\"}",
+          "data": {
+            "field": "<div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div>"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "<div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div>"
+        },
+        {
+          "field": "<div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div>"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "html",
+            "selector": "   ",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"<div class=\\\"item\\\" data-id=\\\"a\\\"><a class=\\\"name\\\" href=\\\"/a\\\"> Fish &amp; Chips </a><span class=\\\"price\\\">$12</span><ul><li>A</li><li>B</li></ul></div>\"}",
+          "data": {
+            "field": "<div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div>"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"<div class=\\\"item\\\" data-id=\\\"b\\\"><a class=\\\"name\\\">Second</a><span class=\\\"price\\\">$7</span></div>\"}",
+          "data": {
+            "field": "<div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div>"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "<div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div>"
+        },
+        {
+          "field": "<div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div>"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "regex",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Fish\"}",
+          "data": {
+            "field": "Fish"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "Fish"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "regex",
+            "selector": ".item",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Fish\"}",
+          "data": {
+            "field": "Fish"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "Fish"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "regex",
+            "selector": ".absent",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Fish\"}",
+          "data": {
+            "field": "Fish"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "Fish"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "regex",
+            "selector": "   ",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"Fish\"}",
+          "data": {
+            "field": "Fish"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "Fish"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "nested",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":{\"value\":\"Fish & Chips $12AB\"}}",
+          "data": {
+            "field": {
+              "value": "Fish & Chips $12AB"
+            }
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":{\"value\":\"Second$7\"}}",
+          "data": {
+            "field": {
+              "value": "Second$7"
+            }
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": {
+            "value": "Fish & Chips $12AB"
+          }
+        },
+        {
+          "field": {
+            "value": "Second$7"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "nested",
+            "selector": ".item",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":{\"value\":\"Fish & Chips $12AB\"}}",
+          "data": {
+            "field": {
+              "value": "Fish & Chips $12AB"
+            }
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":{\"value\":\"Second$7\"}}",
+          "data": {
+            "field": {
+              "value": "Second$7"
+            }
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": {
+            "value": "Fish & Chips $12AB"
+          }
+        },
+        {
+          "field": {
+            "value": "Second$7"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "nested",
+            "selector": ".absent",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "nested",
+            "selector": "   ",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "nested_list",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[{\"value\":\"Fish & Chips $12AB\"}]}",
+          "data": {
+            "field": [
+              {
+                "value": "Fish & Chips $12AB"
+              }
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[{\"value\":\"Second$7\"}]}",
+          "data": {
+            "field": [
+              {
+                "value": "Second$7"
+              }
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": [
+            {
+              "value": "Fish & Chips $12AB"
+            }
+          ]
+        },
+        {
+          "field": [
+            {
+              "value": "Second$7"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "nested_list",
+            "selector": ".item",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[{\"value\":\"Fish & Chips $12AB\"}]}",
+          "data": {
+            "field": [
+              {
+                "value": "Fish & Chips $12AB"
+              }
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[{\"value\":\"Second$7\"}]}",
+          "data": {
+            "field": [
+              {
+                "value": "Second$7"
+              }
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": [
+            {
+              "value": "Fish & Chips $12AB"
+            }
+          ]
+        },
+        {
+          "field": [
+            {
+              "value": "Second$7"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "nested_list",
+            "selector": ".absent",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "nested_list",
+            "selector": "   ",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "list",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[{\"value\":\"Fish & Chips $12AB\"}]}",
+          "data": {
+            "field": [
+              {
+                "value": "Fish & Chips $12AB"
+              }
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[{\"value\":\"Second$7\"}]}",
+          "data": {
+            "field": [
+              {
+                "value": "Second$7"
+              }
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": [
+            {
+              "value": "Fish & Chips $12AB"
+            }
+          ]
+        },
+        {
+          "field": [
+            {
+              "value": "Second$7"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "list",
+            "selector": ".item",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[{\"value\":\"Fish & Chips $12AB\"}]}",
+          "data": {
+            "field": [
+              {
+                "value": "Fish & Chips $12AB"
+              }
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[{\"value\":\"Second$7\"}]}",
+          "data": {
+            "field": [
+              {
+                "value": "Second$7"
+              }
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": [
+            {
+              "value": "Fish & Chips $12AB"
+            }
+          ]
+        },
+        {
+          "field": [
+            {
+              "value": "Second$7"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "list",
+            "selector": ".absent",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[]}",
+          "data": {
+            "field": []
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[]}",
+          "data": {
+            "field": []
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": []
+        },
+        {
+          "field": []
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "list",
+            "selector": "   ",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[]}",
+          "data": {
+            "field": []
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":[]}",
+          "data": {
+            "field": []
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": []
+        },
+        {
+          "field": []
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "computed",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "computed",
+            "selector": ".item",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "computed",
+            "selector": ".absent",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "field",
+            "type": "computed",
+            "selector": "   ",
+            "attribute": "missing",
+            "pattern": "(missing)?Fish",
+            "fields": [
+              {
+                "name": "value",
+                "type": "text"
+              }
+            ],
+            "expression": "null",
+            "default": "DEFAULT"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"field\":\"DEFAULT\"}",
+          "data": {
+            "field": "DEFAULT"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "field": "DEFAULT"
+        },
+        {
+          "field": "DEFAULT"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "name.toLowerCase()",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":\"fish & chips\"}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": "fish & chips"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":\"second\"}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": "second"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": "fish & chips"
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": "second"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "parseInt(price)+1",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":13}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": 13
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":8}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": 8
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": 13
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": 8
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "[name,price]",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":[\"FISH & CHIPS\",\"12\"]}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": [
+              "FISH & CHIPS",
+              "12"
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":[\"SECOND\",\"7\"]}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": [
+              "SECOND",
+              "7"
+            ]
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": [
+            "FISH & CHIPS",
+            "12"
+          ]
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": [
+            "SECOND",
+            "7"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "({x:Number(price)})",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":{\"x\":12}}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": {
+              "x": 12
+            }
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":{\"x\":7}}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": {
+              "x": 7
+            }
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": {
+            "x": 12
+          }
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": {
+            "x": 7
+          }
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "undefined",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":\"fallback\"}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": "fallback"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":\"fallback\"}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": "fallback"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": "fallback"
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": "fallback"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "null",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":\"fallback\"}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": "fallback"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":\"fallback\"}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": "fallback"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": "fallback"
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": "fallback"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "NaN",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":null}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": null
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":null}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": null
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": null
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": null
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "throw new Error()",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":\"fallback\"}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": "fallback"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":\"fallback\"}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": "fallback"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": "fallback"
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": "fallback"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "(item.extra=1, 4)",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"extra\":1,\"computed\":4}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "extra": 1,
+            "computed": 4
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"extra\":1,\"computed\":4}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "extra": 1,
+            "computed": 4
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "extra": 1,
+          "computed": 4
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "extra": 1,
+          "computed": 4
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "JSON.stringify(item)",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":\"{\\\"name\\\":\\\"FISH & CHIPS\\\",\\\"price\\\":\\\"12\\\"}\"}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\"}"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":\"{\\\"name\\\":\\\"SECOND\\\",\\\"price\\\":\\\"7\\\"}\"}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": "{\"name\":\"SECOND\",\"price\":\"7\"}"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\"}"
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": "{\"name\":\"SECOND\",\"price\":\"7\"}"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "/Fish/.test(name)",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":false}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": false
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":false}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": false
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": false
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": false
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": ".item",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "selector": ".name",
+            "transform": "uppercase"
+          },
+          {
+            "name": "price",
+            "type": "regex",
+            "selector": ".price",
+            "pattern": "([0-9]+)"
+          },
+          {
+            "name": "computed",
+            "type": "computed",
+            "expression": "(() => { throw Error(\"x\") })()",
+            "default": "fallback"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<main><div class=\"item\" data-id=\"a\"><a class=\"name\" href=\"/a\"> Fish &amp; Chips </a><span class=\"price\">$12</span><ul><li>A</li><li>B</li></ul></div><div class=\"item\" data-id=\"b\"><a class=\"name\">Second</a><span class=\"price\">$7</span></div></main>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"FISH & CHIPS\",\"price\":\"12\",\"computed\":\"fallback\"}",
+          "data": {
+            "name": "FISH & CHIPS",
+            "price": "12",
+            "computed": "fallback"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"name\":\"SECOND\",\"price\":\"7\",\"computed\":\"fallback\"}",
+          "data": {
+            "name": "SECOND",
+            "price": "7",
+            "computed": "fallback"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "name": "FISH & CHIPS",
+          "price": "12",
+          "computed": "fallback"
+        },
+        {
+          "name": "SECOND",
+          "price": "7",
+          "computed": "fallback"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "p",
+        "fields": [
+          {
+            "name": "html",
+            "type": "html"
+          },
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": []
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "p",
+        "fields": [
+          {
+            "name": "html",
+            "type": "html"
+          },
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        ""
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "p",
+        "fields": [
+          {
+            "name": "html",
+            "type": "html"
+          },
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "   "
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [],
+      "summary": null,
+      "raw": null
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "p",
+        "fields": [
+          {
+            "name": "html",
+            "type": "html"
+          },
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<p>A &amp; B<br> C</p>",
+        "<p>D</p>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"html\":\"<p>A &amp; B<br> C</p>\",\"text\":\"A & B C\"}",
+          "data": {
+            "html": "<p>A &amp; B<br> C</p>",
+            "text": "A & B C"
+          },
+          "sourceUrl": "https://example.com"
+        },
+        {
+          "index": 1,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"html\":\"<p>D</p>\",\"text\":\"D\"}",
+          "data": {
+            "html": "<p>D</p>",
+            "text": "D"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 2
+      },
+      "raw": [
+        {
+          "html": "<p>A &amp; B<br> C</p>",
+          "text": "A & B C"
+        },
+        {
+          "html": "<p>D</p>",
+          "text": "D"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "article",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text",
+            "selector": "> h1"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<article data-id=\"a\"><h1>Fish</h1><p>Details</p></article>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Fish\"}",
+          "data": {
+            "text": "Fish"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Fish"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "article",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text",
+            "selector": ":scope"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<article data-id=\"a\"><h1>Fish</h1><p>Details</p></article>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"FishDetails\"}",
+          "data": {
+            "text": "FishDetails"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "FishDetails"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "article",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text",
+            "selector": "h1 + p"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<article data-id=\"a\"><h1>Fish</h1><p>Details</p></article>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"Details\"}",
+          "data": {
+            "text": "Details"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "Details"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "article",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text",
+            "selector": ":first-child"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<article data-id=\"a\"><h1>Fish</h1><p>Details</p></article>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"FishDetails\"}",
+          "data": {
+            "text": "FishDetails"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "FishDetails"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "article",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text",
+            "selector": ":last-child"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<article data-id=\"a\"><h1>Fish</h1><p>Details</p></article>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"FishDetails\"}",
+          "data": {
+            "text": "FishDetails"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "FishDetails"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "article",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text",
+            "selector": ":contains(Fish)"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<article data-id=\"a\"><h1>Fish</h1><p>Details</p></article>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"FishDetails\"}",
+          "data": {
+            "text": "FishDetails"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "FishDetails"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "article",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text",
+            "selector": ":eq(0)"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<article data-id=\"a\"><h1>Fish</h1><p>Details</p></article>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"FishDetails\"}",
+          "data": {
+            "text": "FishDetails"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "FishDetails"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "article",
+        "fields": [
+          {
+            "name": "text",
+            "type": "text",
+            "selector": "[data-id!=b]"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<article data-id=\"a\"><h1>Fish</h1><p>Details</p></article>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"text\":\"FishDetails\"}",
+          "data": {
+            "text": "FishDetails"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "text": "FishDetails"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "p",
+        "fields": [
+          {
+            "name": "html",
+            "type": "html"
+          },
+          {
+            "name": "text",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<p title=\"&quot;&amp;\">A&nbsp;B 😀 &copy;</p>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"html\":\"<p title=\\\"&quot;&amp;\\\">A&nbsp;B 😀 ©</p>\",\"text\":\"A B 😀 ©\"}",
+          "data": {
+            "html": "<p title=\"&quot;&amp;\">A&nbsp;B 😀 ©</p>",
+            "text": "A B 😀 ©"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "html": "<p title=\"&quot;&amp;\">A&nbsp;B 😀 ©</p>",
+          "text": "A B 😀 ©"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "p",
+        "fields": [
+          {
+            "name": "10",
+            "type": "computed",
+            "expression": "1.0"
+          },
+          {
+            "name": "2",
+            "type": "computed",
+            "expression": "2"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<p>X</p>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"2\":2,\"10\":1}",
+          "data": {
+            "2": 2,
+            "10": 1
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "2": 2,
+          "10": 1
+        }
+      ]
+    }
+  },
+  {
+    "strategy": {
+      "preset": "json-css",
+      "schema": {
+        "baseSelector": "p",
+        "fields": [
+          {
+            "name": "html",
+            "type": "html"
+          }
+        ]
+      }
+    },
+    "args": {
+      "url": "https://example.com",
+      "sections": [
+        "<p z=\"one\" a=\"two\" data-info=\"three\">Hi</p>"
+      ]
+    },
+    "inputFormat": "cleanHtml",
+    "expected": {
+      "blocks": [
+        {
+          "index": 0,
+          "type": "JsonCssExtractionStrategy",
+          "content": "{\"html\":\"<p z=\\\"one\\\" a=\\\"two\\\" data-info=\\\"three\\\">Hi</p>\"}",
+          "data": {
+            "html": "<p z=\"one\" a=\"two\" data-info=\"three\">Hi</p>"
+          },
+          "sourceUrl": "https://example.com"
+        }
+      ],
+      "summary": {
+        "itemCount": 1
+      },
+      "raw": [
+        {
+          "html": "<p z=\"one\" a=\"two\" data-info=\"three\">Hi</p>"
+        }
+      ]
+    }
+  }
+]

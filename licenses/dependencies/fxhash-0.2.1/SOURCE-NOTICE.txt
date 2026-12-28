@@ -1,0 +1,18 @@
+fxhash 0.2.1
+https://github.com/cbreeden/fxhash/tree/537570af68de22d2f4bbdd5bee5d6e07268e6f42
+Authors listed by Cargo: cbreeden <github@u.breeden.cc>
+Declared license: Apache-2.0/MIT
+Bundled terms: ../../sources/Apache-2.0.txt
+Unmodified source: ../../sources/fxhash-0.2.1.crate
+SHA-256: c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c
+
+From lib.rs:
+// Copyright 2015 The Rust Project Developers. See the COPYRIGHT
+// file at the top-level directory of this distribution and at
+// http://rust-lang.org/COPYRIGHT.
+//
+// Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
+// http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
+// <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.

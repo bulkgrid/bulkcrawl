@@ -1,0 +1,300 @@
+--- a/src/browser/config.rs
++++ b/src/browser/config.rs
+@@ -97,6 +97,7 @@
+ 
+     /// Avoid easy bot detection by setting `navigator.webdriver` to false
+     pub(crate) hidden: bool,
++    pub(crate) stealth: bool,
+ }
+ 
+ #[derive(Debug, Clone)]
+@@ -122,6 +123,7 @@
+     request_intercept: bool,
+     cache_enabled: bool,
+     hidden: bool,
++    stealth: bool,
+ }
+ 
+ impl BrowserConfig {
+@@ -158,6 +160,7 @@
+             request_intercept: false,
+             cache_enabled: true,
+             hidden: false,
++            stealth: false,
+         }
+     }
+ }
+@@ -323,6 +326,13 @@
+ 
+     pub fn disable_cache(mut self) -> Self {
+         self.cache_enabled = false;
++        self
++    }
++
++    /// Use isolated evaluation without Runtime/Log domain subscriptions.
++    /// Launch flags are supplied separately by the embedding crawler.
++    pub fn stealth(mut self, enabled: bool) -> Self {
++        self.stealth = enabled;
+         self
+     }
+ 
+@@ -362,6 +372,7 @@
+             request_intercept: self.request_intercept,
+             cache_enabled: self.cache_enabled,
+             hidden: self.hidden,
++            stealth: self.stealth,
+         })
+     }
+ }
+@@ -380,7 +391,7 @@
+             builder.arg(Arg::value("remote-debugging-port", self.port));
+         }
+ 
+-        if self.extensions.is_empty() {
++        if self.extensions.is_empty() && !self.stealth {
+             builder.arg(Arg::key("disable-extensions"));
+         } else {
+             builder.args(
+--- a/src/browser/mod.rs
++++ b/src/browser/mod.rs
+@@ -203,6 +203,7 @@
+             request_timeout: config.request_timeout,
+             request_intercept: config.request_intercept,
+             cache_enabled: config.cache_enabled,
++            stealth: config.stealth,
+         };
+ 
+         let fut = Handler::new(conn, rx, handler_config);
+--- a/src/handler/frame.rs
++++ b/src/handler/frame.rs
+@@ -212,7 +212,23 @@
+     }
+ 
+     /// The commands to execute in order to initialize this frame manager
+-    pub fn init_commands(timeout: Duration) -> CommandChain {
++    pub fn init_commands(timeout: Duration, stealth: bool) -> CommandChain {
++        if stealth {
++            let enable = page::EnableParams::default();
++            let tree = page::GetFrameTreeParams::default();
++            let lifecycle = page::SetLifecycleEventsEnabledParams::new(true);
++            return CommandChain::new(
++                vec![
++                    (enable.identifier(), serde_json::to_value(enable).unwrap()),
++                    (tree.identifier(), serde_json::to_value(tree).unwrap()),
++                    (
++                        lifecycle.identifier(),
++                        serde_json::to_value(lifecycle).unwrap(),
++                    ),
++                ],
++                timeout,
++            );
++        }
+         let enable = page::EnableParams::default();
+         let get_tree = page::GetFrameTreeParams::default();
+         let set_lifecycle = page::SetLifecycleEventsEnabledParams::new(true);
+--- a/src/handler/mod.rs
++++ b/src/handler/mod.rs
+@@ -437,6 +437,7 @@
+                 viewport: self.config.viewport.clone(),
+                 request_intercept: self.config.request_intercept,
+                 cache_enabled: self.config.cache_enabled,
++                stealth: self.config.stealth,
+             },
+             browser_ctx,
+         );
+@@ -669,6 +670,8 @@
+     pub request_intercept: bool,
+     /// Whether to enable cache
+     pub cache_enabled: bool,
++    /// Disable runtime event subscriptions and evaluate in isolated worlds.
++    pub stealth: bool,
+ }
+ 
+ impl Default for HandlerConfig {
+@@ -681,6 +684,7 @@
+             request_timeout: Duration::from_millis(REQUEST_TIMEOUT),
+             request_intercept: false,
+             cache_enabled: true,
++            stealth: false,
+         }
+     }
+ }
+--- a/src/handler/page.rs
++++ b/src/handler/page.rs
+@@ -46,13 +46,24 @@
+ }
+ 
+ impl PageHandle {
++    #[allow(dead_code)]
+     pub fn new(target_id: TargetId, session_id: SessionId, opener_id: Option<TargetId>) -> Self {
++        Self::new_with_stealth(target_id, session_id, opener_id, false)
++    }
++
++    pub(crate) fn new_with_stealth(
++        target_id: TargetId,
++        session_id: SessionId,
++        opener_id: Option<TargetId>,
++        stealth: bool,
++    ) -> Self {
+         let (commands, rx) = channel(1);
+         let page = PageInner {
+             target_id,
+             session_id,
+             opener_id,
+             sender: commands,
++            stealth,
+         };
+         Self {
+             rx: rx.fuse(),
+@@ -71,6 +82,7 @@
+     session_id: SessionId,
+     opener_id: Option<TargetId>,
+     sender: Sender<TargetMessage>,
++    pub(crate) stealth: bool,
+ }
+ 
+ impl PageInner {
+@@ -325,7 +337,9 @@
+         evaluate: impl Into<CallFunctionOnParams>,
+     ) -> Result<EvaluationResult> {
+         let mut evaluate = evaluate.into();
+-        if evaluate.execution_context_id.is_none() {
++        if evaluate.execution_context_id.is_none()
++            && (!self.stealth || evaluate.object_id.is_none())
++        {
+             evaluate.execution_context_id = self.execution_context().await?;
+         }
+         if evaluate.await_promise.is_none() {
+@@ -373,6 +387,32 @@
+         frame_id: Option<FrameId>,
+         dom_world: DOMWorldKind,
+     ) -> Result<Option<ExecutionContextId>> {
++        if self.stealth {
++            use chromiumoxide_cdp::cdp::browser_protocol::page::{
++                CreateIsolatedWorldParams, GetFrameTreeParams,
++            };
++            let frame = match frame_id {
++                Some(frame) => frame,
++                None => {
++                    self.execute(GetFrameTreeParams::default())
++                        .await?
++                        .result
++                        .frame_tree
++                        .frame
++                        .id
++                }
++            };
++            // Resolve the current world after each navigation without Runtime.enable.
++            let params = CreateIsolatedWorldParams::builder()
++                .frame_id(frame)
++                .world_name("utility")
++                .grant_univeral_access(true)
++                .build()
++                .unwrap();
++            return Ok(Some(
++                self.execute(params).await?.result.execution_context_id,
++            ));
++        }
+         let (tx, rx) = oneshot_channel();
+         self.sender
+             .clone()
+--- a/src/handler/target.rs
++++ b/src/handler/target.rs
+@@ -162,8 +162,12 @@
+     fn create_page(&mut self) {
+         if self.page.is_none() {
+             if let Some(session) = self.session_id.clone() {
+-                let handle =
+-                    PageHandle::new(self.target_id().clone(), session, self.opener_id().cloned());
++                let handle = PageHandle::new_with_stealth(
++                    self.target_id().clone(),
++                    session,
++                    self.opener_id().cloned(),
++                    self.config.stealth,
++                );
+                 self.page = Some(handle);
+             }
+         }
+@@ -328,6 +332,7 @@
+             TargetInit::AttachToTarget => {
+                 self.init_state = TargetInit::InitializingFrame(FrameManager::init_commands(
+                     self.config.request_timeout,
++                    self.config.stealth,
+                 ));
+                 let params = AttachToTargetParams::builder()
+                     .target_id(self.target_id().clone())
+@@ -345,8 +350,11 @@
+                 if let Poll::Ready(poll) = cmds.poll(now) {
+                     return match poll {
+                         None => {
+-                            if let Some(isolated_world_cmds) =
+-                                self.frame_manager.ensure_isolated_world(UTILITY_WORLD_NAME)
++                            if let Some(isolated_world_cmds) = (!self.config.stealth)
++                                .then(|| {
++                                    self.frame_manager.ensure_isolated_world(UTILITY_WORLD_NAME)
++                                })
++                                .flatten()
+                             {
+                                 *cmds = isolated_world_cmds;
+                             } else {
+@@ -374,7 +382,8 @@
+                     now,
+                     cmds,
+                     TargetInit::InitializingPage(Self::page_init_commands(
+-                        self.config.request_timeout
++                        self.config.request_timeout,
++                        self.config.stealth
+                     ))
+                 );
+             }
+@@ -568,13 +577,19 @@
+         self.initiator = Some(tx);
+     }
+ 
+-    pub(crate) fn page_init_commands(timeout: Duration) -> CommandChain {
++    pub(crate) fn page_init_commands(timeout: Duration, stealth: bool) -> CommandChain {
+         let attach = SetAutoAttachParams::builder()
+             .flatten(true)
+             .auto_attach(true)
+             .wait_for_debugger_on_start(true)
+             .build()
+             .unwrap();
++        if stealth {
++            return CommandChain::new(
++                vec![(attach.identifier(), serde_json::to_value(attach).unwrap())],
++                timeout,
++            );
++        }
+         let enable_performance = performance::EnableParams::default();
+         let enable_log = cdplog::EnableParams::default();
+         CommandChain::new(
+@@ -602,6 +617,7 @@
+     pub viewport: Option<Viewport>,
+     pub request_intercept: bool,
+     pub cache_enabled: bool,
++    pub stealth: bool,
+ }
+ 
+ impl Default for TargetConfig {
+@@ -612,6 +628,7 @@
+             viewport: Default::default(),
+             request_intercept: false,
+             cache_enabled: true,
++            stealth: false,
+         }
+     }
+ }
+--- a/src/page.rs
++++ b/src/page.rs
+@@ -1221,6 +1221,11 @@
+         self.inner.evaluate_function(evaluate).await
+     }
+ 
++    /// Whether this page uses isolated evaluation without Runtime subscriptions.
++    pub fn is_stealth(&self) -> bool {
++        self.inner.stealth
++    }
++
+     /// Returns the default execution context identifier of this page that
+     /// represents the context for JavaScript execution.
+     pub async fn execution_context(&self) -> Result<Option<ExecutionContextId>> {

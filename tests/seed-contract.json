@@ -1,0 +1,499 @@
+[
+  {
+    "kind": "head",
+    "html": "",
+    "expected": {
+      "meta": {},
+      "link": {},
+      "jsonld": []
+    },
+    "text": ""
+  },
+  {
+    "kind": "head",
+    "html": "<html lang=\"sv\"><head><title> Fish &amp; Chips </title><meta charset=\"UTF-8\"><meta name=\"description\" content=\"Dinner\"><link rel=\"alternate canonical\" href=\"/fish\" hreflang=\"en\"><script type=\"application/ld+json\">{\"name\":\"Food\",\"keywords\":[\"fish\",2],\"@graph\":[{\"headline\":\"Dinner\"}]}</script></head>",
+    "expected": {
+      "title": "Fish & Chips",
+      "charset": "utf-8",
+      "meta": {
+        "description": "Dinner"
+      },
+      "link": {
+        "alternate": [
+          {
+            "href": "/fish",
+            "hreflang": "en"
+          }
+        ],
+        "canonical": [
+          {
+            "href": "/fish",
+            "hreflang": "en"
+          }
+        ]
+      },
+      "jsonld": [
+        {
+          "name": "Food",
+          "keywords": [
+            "fish",
+            2
+          ],
+          "@graph": [
+            {
+              "headline": "Dinner"
+            }
+          ]
+        }
+      ],
+      "lang": "sv"
+    },
+    "text": "Fish & Chips Dinner Food fish Dinner"
+  },
+  {
+    "kind": "head",
+    "html": "<meta http-equiv=\"content-type\" content=\"text/html;charset=ISO-8859-1\"><meta property=\"og:title\" content=\"First\"><meta name=\"OG:TITLE\" content=\"Last\"><link rel=\" canonical \" href=\"\"><script type=\"application/ld+json\">null</script><script type=\"application/ld+json\">broken</script>",
+    "expected": {
+      "charset": "iso-8859-1",
+      "meta": {
+        "content-type": "text/html;charset=ISO-8859-1",
+        "og:title": "Last"
+      },
+      "link": {
+        "": [
+          {
+            "href": ""
+          },
+          {
+            "href": ""
+          }
+        ],
+        "canonical": [
+          {
+            "href": ""
+          }
+        ]
+      },
+      "jsonld": [
+        null
+      ]
+    },
+    "text": "Last"
+  },
+  {
+    "kind": "bm25",
+    "query": "",
+    "documents": [],
+    "expected": []
+  },
+  {
+    "kind": "bm25",
+    "query": "",
+    "documents": [
+      ""
+    ],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "",
+    "documents": [
+      "fish",
+      "chips",
+      "fish chips fish"
+    ],
+    "expected": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "",
+    "documents": [
+      "same",
+      "same"
+    ],
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "",
+    "documents": [
+      "!!!",
+      "..."
+    ],
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "fish",
+    "documents": [],
+    "expected": []
+  },
+  {
+    "kind": "bm25",
+    "query": "fish",
+    "documents": [
+      ""
+    ],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "fish",
+    "documents": [
+      "fish",
+      "chips",
+      "fish chips fish"
+    ],
+    "expected": [
+      1,
+      0,
+      0.9318181818181817
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "fish",
+    "documents": [
+      "same",
+      "same"
+    ],
+    "expected": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "fish",
+    "documents": [
+      "!!!",
+      "..."
+    ],
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "fish fish chips",
+    "documents": [],
+    "expected": []
+  },
+  {
+    "kind": "bm25",
+    "query": "fish fish chips",
+    "documents": [
+      ""
+    ],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "fish fish chips",
+    "documents": [
+      "fish",
+      "chips",
+      "fish chips fish"
+    ],
+    "expected": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "fish fish chips",
+    "documents": [
+      "same",
+      "same"
+    ],
+    "expected": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "fish fish chips",
+    "documents": [
+      "!!!",
+      "..."
+    ],
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "MÖRE words",
+    "documents": [],
+    "expected": []
+  },
+  {
+    "kind": "bm25",
+    "query": "MÖRE words",
+    "documents": [
+      ""
+    ],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "MÖRE words",
+    "documents": [
+      "fish",
+      "chips",
+      "fish chips fish"
+    ],
+    "expected": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "MÖRE words",
+    "documents": [
+      "same",
+      "same"
+    ],
+    "expected": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "MÖRE words",
+    "documents": [
+      "!!!",
+      "..."
+    ],
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "missing",
+    "documents": [],
+    "expected": []
+  },
+  {
+    "kind": "bm25",
+    "query": "missing",
+    "documents": [
+      ""
+    ],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "missing",
+    "documents": [
+      "fish",
+      "chips",
+      "fish chips fish"
+    ],
+    "expected": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "missing",
+    "documents": [
+      "same",
+      "same"
+    ],
+    "expected": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "kind": "bm25",
+    "query": "missing",
+    "documents": [
+      "!!!",
+      "..."
+    ],
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "kind": "url",
+    "query": "fish",
+    "url": "https://www.example.com/fish/chips?query=fish%20chips",
+    "expected": 0.8122857142857144
+  },
+  {
+    "kind": "url",
+    "query": "fish",
+    "url": "https://example.com/products",
+    "expected": 0
+  },
+  {
+    "kind": "url",
+    "query": "fish",
+    "url": "https://example.com/?q=%ZZ",
+    "expected": 0
+  },
+  {
+    "kind": "url",
+    "query": "fish",
+    "url": "not a url",
+    "expected": 0
+  },
+  {
+    "kind": "url",
+    "query": "fish chips",
+    "url": "https://www.example.com/fish/chips?query=fish%20chips",
+    "expected": 0.886588921282799
+  },
+  {
+    "kind": "url",
+    "query": "fish chips",
+    "url": "https://example.com/products",
+    "expected": 0
+  },
+  {
+    "kind": "url",
+    "query": "fish chips",
+    "url": "https://example.com/?q=%ZZ",
+    "expected": 0
+  },
+  {
+    "kind": "url",
+    "query": "fish chips",
+    "url": "not a url",
+    "expected": 0
+  },
+  {
+    "kind": "url",
+    "query": "",
+    "url": "https://www.example.com/fish/chips?query=fish%20chips",
+    "expected": 0.9000000000000001
+  },
+  {
+    "kind": "url",
+    "query": "",
+    "url": "https://example.com/products",
+    "expected": 0.9000000000000001
+  },
+  {
+    "kind": "url",
+    "query": "",
+    "url": "https://example.com/?q=%ZZ",
+    "expected": 0
+  },
+  {
+    "kind": "url",
+    "query": "",
+    "url": "not a url",
+    "expected": 0
+  },
+  {
+    "kind": "url",
+    "query": "example products",
+    "url": "https://www.example.com/fish/chips?query=fish%20chips",
+    "expected": 0.7515151515151516
+  },
+  {
+    "kind": "url",
+    "query": "example products",
+    "url": "https://example.com/products",
+    "expected": 0.8657318478678449
+  },
+  {
+    "kind": "url",
+    "query": "example products",
+    "url": "https://example.com/?q=%ZZ",
+    "expected": 0
+  },
+  {
+    "kind": "url",
+    "query": "example products",
+    "url": "not a url",
+    "expected": 0
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/",
+    "expected": false
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/en",
+    "expected": false
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/a",
+    "expected": true
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/news",
+    "expected": false
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/wp-adminish",
+    "expected": true
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/hidden/.file",
+    "expected": true
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/account/article",
+    "expected": true
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/sitemap-news.xml.gz",
+    "expected": true
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/robots.txt",
+    "expected": true
+  },
+  {
+    "kind": "nonsense",
+    "url": "https://example.com/fish?print=1",
+    "expected": true
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "concurrency": 1,
+    "submitted": 1002,
+    "accepted": 1001,
+    "error": "Queue full (1000 items). Consider reducing concurrency or implementing upstream throttling."
+  },
+  {
+    "concurrency": 2,
+    "submitted": 1003,
+    "accepted": 1002,
+    "error": "Queue full (1000 items). Consider reducing concurrency or implementing upstream throttling."
+  },
+  {
+    "concurrency": 12,
+    "submitted": 1213,
+    "accepted": 1212,
+    "error": "Queue full (1200 items). Consider reducing concurrency or implementing upstream throttling."
+  }
+]

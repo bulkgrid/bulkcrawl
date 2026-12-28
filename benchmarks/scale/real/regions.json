@@ -1,0 +1,14 @@
+{
+  "www.postgresql.org": "//*[@id='docContent']",
+  "www.sqlite.org": "//div[@class='fancy']",
+  "www.rfc-editor.org": "//body",
+  "plato.stanford.edu": "//*[@id='article-content']",
+  "www.gutenberg.org": "//div[@class='page-body']",
+  "www.openstreetmap.org": "//*[@id='content']",
+  "go.dev": "//article",
+  "docs.djangoproject.com": "//article",
+  "numpy.org": "//article",
+  "www.epa.gov": "//article",
+  "en.wikipedia.org": "//*[@id='mw-content-text']",
+  "de.wikipedia.org": "//*[@id='mw-content-text']"
+}

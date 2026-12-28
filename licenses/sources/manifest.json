@@ -1,0 +1,51 @@
+[
+  {
+    "archive": "cssparser-0.35.0.crate",
+    "sha256": "4e901edd733a1472f944a45116df3f846f54d37e67e68640ac8bb69689aca2aa",
+    "declaredLicense": "MPL-2.0",
+    "licenseText": "MPL-2.0",
+    "repository": "https://github.com/servo/rust-cssparser"
+  },
+  {
+    "archive": "cssparser-macros-0.6.1.crate",
+    "sha256": "13b588ba4ac1a99f7f2964d24b3d896ddc6bf847ee3855dbd4366f058cfcd331",
+    "declaredLicense": "MPL-2.0",
+    "licenseText": "MPL-2.0",
+    "repository": "https://github.com/servo/rust-cssparser"
+  },
+  {
+    "archive": "dtoa-short-0.3.5.crate",
+    "sha256": "cd1511a7b6a56299bd043a9c167a6d2bfb37bf84a6dfceaba651168adfb43c87",
+    "declaredLicense": "MPL-2.0",
+    "licenseText": "MPL-2.0",
+    "repository": "https://github.com/upsuper/dtoa-short"
+  },
+  {
+    "archive": "fxhash-0.2.1.crate",
+    "sha256": "c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c",
+    "declaredLicense": "Apache-2.0/MIT",
+    "licenseText": "Apache-2.0",
+    "repository": "https://github.com/cbreeden/fxhash"
+  },
+  {
+    "archive": "mac-0.1.1.crate",
+    "sha256": "c41e0c4fef86961ac6d6f8a82609f55f31b05e4fce149ac5710e439df7619ba4",
+    "declaredLicense": "MIT/Apache-2.0",
+    "licenseText": "Apache-2.0",
+    "repository": "https://github.com/reem/rust-mac.git"
+  },
+  {
+    "archive": "selectors-0.31.0.crate",
+    "sha256": "5685b6ae43bfcf7d2e7dfcfb5d8e8f61b46442c902531e41a32a9a8bf0ee0fb6",
+    "declaredLicense": "MPL-2.0",
+    "licenseText": "MPL-2.0",
+    "repository": "https://github.com/servo/stylo"
+  },
+  {
+    "archive": "sptr-0.3.2.crate",
+    "sha256": "3b9b39299b249ad65f3b7e96443bad61c02ca5cd3589f46cb6d610a0fd6c0d6a",
+    "declaredLicense": "MIT OR Apache-2.0",
+    "licenseText": "Apache-2.0",
+    "repository": "https://github.com/Gankra/sptr"
+  }
+]

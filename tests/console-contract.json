@@ -1,0 +1,153 @@
+[
+  {
+    "input": {
+      "type": "undefined"
+    },
+    "expected": "undefined"
+  },
+  {
+    "input": {
+      "type": "string",
+      "value": "hello"
+    },
+    "expected": "hello"
+  },
+  {
+    "input": {
+      "type": "number",
+      "value": 42
+    },
+    "expected": "42"
+  },
+  {
+    "input": {
+      "type": "boolean",
+      "value": false
+    },
+    "expected": "false"
+  },
+  {
+    "input": {
+      "type": "object",
+      "subtype": "null",
+      "value": null
+    },
+    "expected": "null"
+  },
+  {
+    "input": {
+      "unserializableValue": "NaN"
+    },
+    "expected": "NaN"
+  },
+  {
+    "input": {
+      "unserializableValue": "Infinity"
+    },
+    "expected": "Infinity"
+  },
+  {
+    "input": {
+      "unserializableValue": "-Infinity"
+    },
+    "expected": "-Infinity"
+  },
+  {
+    "input": {
+      "unserializableValue": "-0"
+    },
+    "expected": "-0"
+  },
+  {
+    "input": {
+      "unserializableValue": "123n"
+    },
+    "expected": "123n"
+  },
+  {
+    "input": {
+      "type": "object",
+      "description": "Object",
+      "preview": {
+        "properties": [
+          {
+            "name": "answer",
+            "value": "42"
+          },
+          {
+            "name": "nested",
+            "value": "Object"
+          },
+          {
+            "name": "absent"
+          }
+        ]
+      }
+    },
+    "expected": "{answer: 42, nested: Object, absent: undefined}"
+  },
+  {
+    "input": {
+      "subtype": "array",
+      "description": "Array(8)",
+      "preview": {
+        "properties": [
+          {
+            "name": "3",
+            "value": "three"
+          },
+          {
+            "name": "0",
+            "value": "zero"
+          },
+          {
+            "name": "5",
+            "value": "five"
+          },
+          {
+            "name": "label",
+            "value": "skip"
+          }
+        ]
+      }
+    },
+    "expected": "[zero, empty x 2, three, empty, five]"
+  },
+  {
+    "input": {
+      "subtype": "array",
+      "preview": {
+        "properties": []
+      }
+    },
+    "expected": "[]"
+  },
+  {
+    "input": {
+      "type": "function",
+      "description": "function hello() {}"
+    },
+    "expected": "function hello() {}"
+  },
+  {
+    "input": {
+      "subtype": "node",
+      "description": "div#main"
+    },
+    "expected": "div#main"
+  },
+  {
+    "input": {
+      "type": "symbol",
+      "description": "Symbol(test)"
+    },
+    "expected": "Symbol(test)"
+  },
+  {
+    "input": {
+      "type": "object",
+      "description": "Map(1)"
+    },
+    "expected": "Map(1)"
+  }
+]

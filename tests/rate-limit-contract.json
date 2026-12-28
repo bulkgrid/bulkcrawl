@@ -1,0 +1,398 @@
+[
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 200,
+    "random": 0,
+    "expected": {
+      "delay": 1.5,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 200,
+    "random": 0.5,
+    "expected": {
+      "delay": 2,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 200,
+    "random": 1,
+    "expected": {
+      "delay": 3,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 429,
+    "random": 0,
+    "expected": {
+      "delay": 3,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 429,
+    "random": 0.5,
+    "expected": {
+      "delay": 4,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 429,
+    "random": 1,
+    "expected": {
+      "delay": 5,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 503,
+    "random": 0,
+    "expected": {
+      "delay": 3,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 503,
+    "random": 0.5,
+    "expected": {
+      "delay": 4,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 503,
+    "random": 1,
+    "expected": {
+      "delay": 5,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 404,
+    "random": 0,
+    "expected": {
+      "delay": 1.5,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 404,
+    "random": 0.5,
+    "expected": {
+      "delay": 2,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 2,
+    "failures": 0,
+    "status": 404,
+    "random": 1,
+    "expected": {
+      "delay": 3,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 200,
+    "random": 0,
+    "expected": {
+      "delay": 45,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 200,
+    "random": 0.5,
+    "expected": {
+      "delay": 45,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 200,
+    "random": 1,
+    "expected": {
+      "delay": 45,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 429,
+    "random": 0,
+    "expected": {
+      "delay": 60,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 429,
+    "random": 0.5,
+    "expected": {
+      "delay": 60,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 429,
+    "random": 1,
+    "expected": {
+      "delay": 60,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 503,
+    "random": 0,
+    "expected": {
+      "delay": 60,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 503,
+    "random": 0.5,
+    "expected": {
+      "delay": 60,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 503,
+    "random": 1,
+    "expected": {
+      "delay": 60,
+      "failures": 1,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 404,
+    "random": 0,
+    "expected": {
+      "delay": 45,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 404,
+    "random": 0.5,
+    "expected": {
+      "delay": 45,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 60,
+    "failures": 0,
+    "status": 404,
+    "random": 1,
+    "expected": {
+      "delay": 45,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 200,
+    "random": 0,
+    "expected": {
+      "delay": 1,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 200,
+    "random": 0.5,
+    "expected": {
+      "delay": 2,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 200,
+    "random": 1,
+    "expected": {
+      "delay": 3,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 429,
+    "random": 0,
+    "expected": {
+      "delay": 1,
+      "failures": 4,
+      "allowed": false
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 429,
+    "random": 0.5,
+    "expected": {
+      "delay": 1,
+      "failures": 4,
+      "allowed": false
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 429,
+    "random": 1,
+    "expected": {
+      "delay": 1,
+      "failures": 4,
+      "allowed": false
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 503,
+    "random": 0,
+    "expected": {
+      "delay": 1,
+      "failures": 4,
+      "allowed": false
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 503,
+    "random": 0.5,
+    "expected": {
+      "delay": 1,
+      "failures": 4,
+      "allowed": false
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 503,
+    "random": 1,
+    "expected": {
+      "delay": 1,
+      "failures": 4,
+      "allowed": false
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 404,
+    "random": 0,
+    "expected": {
+      "delay": 1,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 404,
+    "random": 0.5,
+    "expected": {
+      "delay": 2,
+      "failures": 0,
+      "allowed": true
+    }
+  },
+  {
+    "delay": 1,
+    "failures": 3,
+    "status": 404,
+    "random": 1,
+    "expected": {
+      "delay": 3,
+      "failures": 0,
+      "allowed": true
+    }
+  }
+]

@@ -1,0 +1,4487 @@
+[
+  {
+    "name": "tripadvisor-text-200",
+    "response": {
+      "status": 200,
+      "content": "<html><body><p id=\"cmsg\">Please enable JS and disable any ad blocker</p></body></html>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "tripadvisor-datadome-iframe-200",
+    "response": {
+      "status": 200,
+      "content": "<html><body><iframe src=\"https://geo.captcha-delivery.com/interstitial/?secret=example\"></iframe></body></html>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "datadome_captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "tripadvisor-text-403",
+    "response": {
+      "status": 403,
+      "content": "<html><body><p id=\"cmsg\">Please enable JS and disable any ad blocker</p></body></html>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "tripadvisor-datadome-iframe-403",
+    "response": {
+      "status": 403,
+      "content": "<html><body><iframe src=\"https://geo.captcha-delivery.com/interstitial/?secret=example\"></iframe></body></html>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "datadome_captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-0-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>We're verifying your browser</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-0-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"We're verifying your browser\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-0-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>We're verifying your browser</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-0-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"We're verifying your browser\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-0-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>We're verifying your browser</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-0-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"We're verifying your browser\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-0-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>We're verifying your browser</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-0-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"We're verifying your browser\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-0-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>We're verifying your browser</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-0-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"We're verifying your browser\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-0-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>We're verifying your browser</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-0-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"We're verifying your browser\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-1-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>vercel.link/security-checkpoint</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-1-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"vercel.link/security-checkpoint\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-1-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>vercel.link/security-checkpoint</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-1-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"vercel.link/security-checkpoint\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-1-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>vercel.link/security-checkpoint</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-1-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"vercel.link/security-checkpoint\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-1-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>vercel.link/security-checkpoint</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-1-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"vercel.link/security-checkpoint\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-1-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>vercel.link/security-checkpoint</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-1-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"vercel.link/security-checkpoint\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-1-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>vercel.link/security-checkpoint</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-1-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"vercel.link/security-checkpoint\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-2-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html><iframe src=\"https://geo.captcha-delivery.com/a\"></iframe></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "datadome_captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-2-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"<iframe src=\\\"https://geo.captcha-delivery.com/a\\\"></iframe>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-2-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html><iframe src=\"https://geo.captcha-delivery.com/a\"></iframe></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "datadome_captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-2-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"<iframe src=\\\"https://geo.captcha-delivery.com/a\\\"></iframe>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-2-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html><iframe src=\"https://geo.captcha-delivery.com/a\"></iframe></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "datadome_captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-2-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"<iframe src=\\\"https://geo.captcha-delivery.com/a\\\"></iframe>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-2-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html><iframe src=\"https://geo.captcha-delivery.com/a\"></iframe></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "datadome_captcha"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-2-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"<iframe src=\\\"https://geo.captcha-delivery.com/a\\\"></iframe>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-2-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html><iframe src=\"https://geo.captcha-delivery.com/a\"></iframe></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "datadome_captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-2-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"<iframe src=\\\"https://geo.captcha-delivery.com/a\\\"></iframe>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-2-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html><iframe src=\"https://geo.captcha-delivery.com/a\"></iframe></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "datadome_captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-2-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"<iframe src=\\\"https://geo.captcha-delivery.com/a\\\"></iframe>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-3-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>challenge-form\n__cf_chl_f_tk=</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-3-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"challenge-form\\n__cf_chl_f_tk=\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-3-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>challenge-form\n__cf_chl_f_tk=</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-3-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"challenge-form\\n__cf_chl_f_tk=\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-3-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>challenge-form\n__cf_chl_f_tk=</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-3-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"challenge-form\\n__cf_chl_f_tk=\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-3-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>challenge-form\n__cf_chl_f_tk=</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-3-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"challenge-form\\n__cf_chl_f_tk=\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-3-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>challenge-form\n__cf_chl_f_tk=</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-3-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"challenge-form\\n__cf_chl_f_tk=\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-3-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>challenge-form\n__cf_chl_f_tk=</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-3-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"challenge-form\\n__cf_chl_f_tk=\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-4-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>/cdn-cgi/challenge-platform/x/orchestrate</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-4-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"/cdn-cgi/challenge-platform/x/orchestrate\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-4-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>/cdn-cgi/challenge-platform/x/orchestrate</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-4-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"/cdn-cgi/challenge-platform/x/orchestrate\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-4-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>/cdn-cgi/challenge-platform/x/orchestrate</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-4-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"/cdn-cgi/challenge-platform/x/orchestrate\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-4-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>/cdn-cgi/challenge-platform/x/orchestrate</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-4-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"/cdn-cgi/challenge-platform/x/orchestrate\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-4-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>/cdn-cgi/challenge-platform/x/orchestrate</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-4-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"/cdn-cgi/challenge-platform/x/orchestrate\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-4-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>/cdn-cgi/challenge-platform/x/orchestrate</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "cloudflare_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-4-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"/cdn-cgi/challenge-platform/x/orchestrate\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-5-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-5-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-5-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-5-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-5-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-5-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-5-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-5-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-5-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-5-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-5-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-5-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-6-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html><div class=\"g-recaptcha\"></div></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-6-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"<div class=\\\"g-recaptcha\\\"></div>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-6-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html><div class=\"g-recaptcha\"></div></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-6-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"<div class=\\\"g-recaptcha\\\"></div>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-6-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html><div class=\"g-recaptcha\"></div></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-6-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"<div class=\\\"g-recaptcha\\\"></div>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-6-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html><div class=\"g-recaptcha\"></div></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "captcha"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-6-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"<div class=\\\"g-recaptcha\\\"></div>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-6-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html><div class=\"g-recaptcha\"></div></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-6-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"<div class=\\\"g-recaptcha\\\"></div>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-6-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html><div class=\"g-recaptcha\"></div></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "captcha"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-6-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"<div class=\\\"g-recaptcha\\\"></div>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-7-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>window._pxAppId = 1</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "perimeterx_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-7-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"window._pxAppId = 1\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-7-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>window._pxAppId = 1</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "perimeterx_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-7-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"window._pxAppId = 1\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-7-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>window._pxAppId = 1</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "perimeterx_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-7-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"window._pxAppId = 1\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-7-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>window._pxAppId = 1</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "perimeterx_challenge"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-7-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"window._pxAppId = 1\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-7-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>window._pxAppId = 1</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "perimeterx_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-7-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"window._pxAppId = 1\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-7-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>window._pxAppId = 1</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "perimeterx_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-7-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"window._pxAppId = 1\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-8-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>_Incapsula_Resource</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "imperva_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-8-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"_Incapsula_Resource\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-8-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>_Incapsula_Resource</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "imperva_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-8-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"_Incapsula_Resource\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-8-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>_Incapsula_Resource</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "imperva_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-8-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"_Incapsula_Resource\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-8-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>_Incapsula_Resource</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "imperva_challenge"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-8-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"_Incapsula_Resource\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-8-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>_Incapsula_Resource</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "imperva_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-8-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"_Incapsula_Resource\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-8-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>_Incapsula_Resource</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "imperva_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-8-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"_Incapsula_Resource\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-9-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>Reference # 123.abc.456.def</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "akamai_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-9-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"Reference # 123.abc.456.def\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-9-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>Reference # 123.abc.456.def</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "akamai_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-9-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"Reference # 123.abc.456.def\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-9-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>Reference # 123.abc.456.def</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "akamai_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-9-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"Reference # 123.abc.456.def\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-9-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>Reference # 123.abc.456.def</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "akamai_challenge"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-9-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"Reference # 123.abc.456.def\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-9-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>Reference # 123.abc.456.def</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "akamai_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-9-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"Reference # 123.abc.456.def\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-9-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>Reference # 123.abc.456.def</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "akamai_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-9-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"Reference # 123.abc.456.def\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-10-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>KPSDK.scriptStart = KPSDK.now()</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "kasada_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-10-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"KPSDK.scriptStart = KPSDK.now()\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-10-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>KPSDK.scriptStart = KPSDK.now()</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "kasada_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-10-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"KPSDK.scriptStart = KPSDK.now()\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-10-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>KPSDK.scriptStart = KPSDK.now()</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "kasada_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-10-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"KPSDK.scriptStart = KPSDK.now()\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-10-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>KPSDK.scriptStart = KPSDK.now()</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "kasada_challenge"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-10-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"KPSDK.scriptStart = KPSDK.now()\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-10-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>KPSDK.scriptStart = KPSDK.now()</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "kasada_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-10-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"KPSDK.scriptStart = KPSDK.now()\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-10-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>KPSDK.scriptStart = KPSDK.now()</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "kasada_challenge"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-10-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"KPSDK.scriptStart = KPSDK.now()\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-11-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-11-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"Please enable JS and disable any ad blocker\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-11-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-11-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"Please enable JS and disable any ad blocker\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-11-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-11-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"Please enable JS and disable any ad blocker\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-11-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "datadome_js_check"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-11-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"Please enable JS and disable any ad blocker\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-11-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-11-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"Please enable JS and disable any ad blocker\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-11-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-11-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"Please enable JS and disable any ad blocker\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-12-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html><title>Just a moment</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "browser_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-12-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"<title>Just a moment\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-12-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html><title>Just a moment</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "browser_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-12-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"<title>Just a moment\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-12-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html><title>Just a moment</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "browser_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-12-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"<title>Just a moment\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-12-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html><title>Just a moment</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "browser_check"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-12-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"<title>Just a moment\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-12-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html><title>Just a moment</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "browser_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-12-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"<title>Just a moment\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-12-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html><title>Just a moment</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "browser_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-12-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"<title>Just a moment\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-13-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>Access denied</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "access_denied"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-13-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"Access denied\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-13-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>Access denied</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "access_denied"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-13-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"Access denied\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-13-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>Access denied</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "access_denied"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-13-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"Access denied\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-13-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>Access denied</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "access_denied"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-13-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"Access denied\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-13-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>Access denied</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "access_denied"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-13-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"Access denied\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-13-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>Access denied</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "access_denied"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-13-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"Access denied\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-14-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>Sucuri WebSite Firewall</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "security_checkpoint"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-14-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"Sucuri WebSite Firewall\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-14-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>Sucuri WebSite Firewall</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401",
+        "security_checkpoint"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-14-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"Sucuri WebSite Firewall\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-14-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>Sucuri WebSite Firewall</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "security_checkpoint"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-14-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"Sucuri WebSite Firewall\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-14-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>Sucuri WebSite Firewall</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429",
+        "security_checkpoint"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-14-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"Sucuri WebSite Firewall\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-14-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>Sucuri WebSite Firewall</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 500,
+      "matchedSignals": [
+        "security_checkpoint"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-14-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"Sucuri WebSite Firewall\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-14-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>Sucuri WebSite Firewall</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "security_checkpoint"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "marker-14-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"Sucuri WebSite Firewall\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-15-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>ordinary article</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-15-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"ordinary article\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-15-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>ordinary article</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-15-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"ordinary article\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-15-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>ordinary article</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-15-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"ordinary article\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-15-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>ordinary article</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-15-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"ordinary article\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-15-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>ordinary article</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-15-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"ordinary article\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-15-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>ordinary article</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-15-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"ordinary article\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-16-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html>Documentation about captcha-delivery.com</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-16-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"Documentation about captcha-delivery.com\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-16-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html>Documentation about captcha-delivery.com</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-16-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"Documentation about captcha-delivery.com\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-16-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html>Documentation about captcha-delivery.com</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-16-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"Documentation about captcha-delivery.com\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-16-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html>Documentation about captcha-delivery.com</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-16-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"Documentation about captcha-delivery.com\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-16-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html>Documentation about captcha-delivery.com</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-16-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"Documentation about captcha-delivery.com\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-16-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html>Documentation about captcha-delivery.com</html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-16-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"Documentation about captcha-delivery.com\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-17-200-true",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-17-200-false",
+    "response": {
+      "status": 200,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-17-401-true",
+    "response": {
+      "status": 401,
+      "content": "<html><script src=\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-17-401-false",
+    "response": {
+      "status": 401,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 401,
+      "matchedSignals": [
+        "status:401"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-17-403-true",
+    "response": {
+      "status": 403,
+      "content": "<html><script src=\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-17-403-false",
+    "response": {
+      "status": 403,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-17-429-true",
+    "response": {
+      "status": 429,
+      "content": "<html><script src=\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-17-429-false",
+    "response": {
+      "status": 429,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 429,
+      "matchedSignals": [
+        "status:429"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-17-500-true",
+    "response": {
+      "status": 500,
+      "content": "<html><script src=\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-17-500-false",
+    "response": {
+      "status": 500,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "marker-17-503-true",
+    "response": {
+      "status": 503,
+      "content": "<html><script src=\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "marker-17-503-false",
+    "response": {
+      "status": 503,
+      "content": "{\"text\":\"<script src=\\\"https://challenges.cloudflare.com.example.org/turnstile/v0/api.js\\\"></script>\"}",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/challenge?return_url=https%3A%2F%2Fexample.com%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/challenge?return_url=https%3A%2F%2Fexample.com%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "redirect-/captcha?next=%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/captcha?next=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "redirect-/verification?redirectUrl=%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/verification?redirectUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "redirect-/Verify/?ReturnUrl=%2Flisting#widget",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/Verify/?ReturnUrl=%2Flisting#widget"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "redirect-/contact?returnUrl=%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/contact?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/account/verify?next=%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/account/verify?next=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/clearance-sale?next=%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance-sale?next=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/clearance",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/clearance?returnUrl=",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl="
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/clearance?returnUrl=%2Fother",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Fother"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/clearance?returnUrl=https%3A%2F%2Fother.example%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=https%3A%2F%2Fother.example%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/clearance?next=http%3A%2F%2F%5B&returnUrl=%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?next=http%3A%2F%2F%5B&returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/clearance?next=%2Flisting&returnUrl=http%3A%2F%2F%5B",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?next=%2Flisting&returnUrl=http%3A%2F%2F%5B"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "captcha_verification_redirect"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "redirect-/listing?returnUrl=%2Fclearance",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/listing?returnUrl=%2Fclearance"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "redirect-/verify//?next=%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/verify//?next=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "requested-null",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": null,
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "requested-not a URL",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "not a URL",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "requested-https://example.com/clearance?returnUrl=%2Flisting",
+    "response": {
+      "status": 200,
+      "content": "<html><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script></html>",
+      "redirectedUrl": "https://example.com/clearance?returnUrl=%2Flisting"
+    },
+    "requestedUrl": "https://example.com/clearance?returnUrl=%2Flisting",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "headers-200-{\"X-Vercel-Id\":\"id\",\"X-Vercel-Cache\":\"miss\",\"Server\":\"VERCEL\"}",
+    "response": {
+      "status": 200,
+      "headers": {
+        "X-Vercel-Id": "id",
+        "X-Vercel-Cache": "miss",
+        "Server": "VERCEL"
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "headers-200-{\"x-vercel-id\":\"\"}",
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-vercel-id": ""
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "headers-200-{\"Content-Type\":\"text/html\"}",
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/html"
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "headers-200-{\"content-type\":\"application/json\"}",
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "headers-403-{\"X-Vercel-Id\":\"id\",\"X-Vercel-Cache\":\"miss\",\"Server\":\"VERCEL\"}",
+    "response": {
+      "status": 403,
+      "headers": {
+        "X-Vercel-Id": "id",
+        "X-Vercel-Cache": "miss",
+        "Server": "VERCEL"
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403",
+        "x-vercel-id",
+        "x-vercel-cache",
+        "server:vercel"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "headers-403-{\"x-vercel-id\":\"\"}",
+    "response": {
+      "status": 403,
+      "headers": {
+        "x-vercel-id": ""
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "headers-403-{\"Content-Type\":\"text/html\"}",
+    "response": {
+      "status": 403,
+      "headers": {
+        "Content-Type": "text/html"
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "headers-403-{\"content-type\":\"application/json\"}",
+    "response": {
+      "status": 403,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "headers-503-{\"X-Vercel-Id\":\"id\",\"X-Vercel-Cache\":\"miss\",\"Server\":\"VERCEL\"}",
+    "response": {
+      "status": 503,
+      "headers": {
+        "X-Vercel-Id": "id",
+        "X-Vercel-Cache": "miss",
+        "Server": "VERCEL"
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "headers-503-{\"x-vercel-id\":\"\"}",
+    "response": {
+      "status": 503,
+      "headers": {
+        "x-vercel-id": ""
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "headers-503-{\"Content-Type\":\"text/html\"}",
+    "response": {
+      "status": 503,
+      "headers": {
+        "Content-Type": "text/html"
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "headers-503-{\"content-type\":\"application/json\"}",
+    "response": {
+      "status": 503,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "content": "ordinary"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "type-",
+    "response": {
+      "status": 503,
+      "contentType": "",
+      "content": "Checking your browser",
+      "headers": {
+        "content-type": "text/html"
+      }
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "type-text/plain",
+    "response": {
+      "status": 503,
+      "contentType": "text/plain",
+      "content": "Checking your browser",
+      "headers": {
+        "content-type": "text/html"
+      }
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "type-TEXT/HTML",
+    "response": {
+      "status": 503,
+      "contentType": "TEXT/HTML",
+      "content": "Checking your browser",
+      "headers": {
+        "content-type": "text/html"
+      }
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "browser_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "type-application/xhtml+xml",
+    "response": {
+      "status": 503,
+      "contentType": "application/xhtml+xml",
+      "content": "Checking your browser",
+      "headers": {
+        "content-type": "text/html"
+      }
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_and_challenge",
+      "statusCode": 503,
+      "matchedSignals": [
+        "status:503",
+        "browser_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "length-9999",
+    "response": {
+      "content": "<html>Checking your browser</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ",
+      "status": 200
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "browser_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "utf16-length-9999",
+    "response": {
+      "content": "<html>Checking your browser</html>😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 ",
+      "status": 200
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "browser_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "length-10000",
+    "response": {
+      "content": "<html>Checking your browser</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ",
+      "status": 200
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "utf16-length-10000",
+    "response": {
+      "content": "<html>Checking your browser</html>😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+      "status": 200
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "length-10001",
+    "response": {
+      "content": "<html>Checking your browser</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ",
+      "status": 200
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "utf16-length-10001",
+    "response": {
+      "content": "<html>Checking your browser</html>😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 ",
+      "status": 200
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "whitespace-65279",
+    "response": {
+      "content": "﻿<html>Please﻿enable JS and disable any ad blocker</html>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": null,
+      "matchedSignals": [
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "whitespace-133",
+    "response": {
+      "content": "<html>Pleaseenable JS and disable any ad blocker</html>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "whitespace-160",
+    "response": {
+      "content": " <html>Please enable JS and disable any ad blocker</html>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": null,
+      "matchedSignals": [
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "whitespace-8232",
+    "response": {
+      "content": " <html>Please enable JS and disable any ad blocker</html>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": null,
+      "matchedSignals": [
+        "datadome_js_check"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "binary",
+    "response": {
+      "status": 403,
+      "content": "<html>We're verifying your browser</html>",
+      "fileBase64": "YQ=="
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  },
+  {
+    "name": "empty-binary",
+    "response": {
+      "status": 403,
+      "content": "",
+      "fileBase64": ""
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "status_code",
+      "statusCode": 403,
+      "matchedSignals": [
+        "status:403"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "long-vercel",
+    "response": {
+      "status": 200,
+      "content": "<html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                We're verifying your browser</html>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "vercel",
+      "reason": "challenge_page",
+      "statusCode": 200,
+      "matchedSignals": [
+        "vercel_challenge_page"
+      ]
+    },
+    "challenge": true
+  },
+  {
+    "name": "no-status",
+    "response": {
+      "content": "<body>Access denied</body>"
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": {
+      "isBlocked": true,
+      "provider": "unknown",
+      "reason": "challenge_page",
+      "statusCode": null,
+      "matchedSignals": [
+        "access_denied"
+      ]
+    },
+    "challenge": false
+  },
+  {
+    "name": "no-block",
+    "response": {
+      "content": ""
+    },
+    "requestedUrl": "https://example.com/listing",
+    "expected": null,
+    "challenge": false
+  }
+]

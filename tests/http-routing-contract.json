@@ -1,0 +1,1862 @@
+[
+  {
+    "name": "200-static-{}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "200-static-{\"httpOnly\":true}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "200-static-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "200-static-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "200-static-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "200-empty-{}",
+    "response": {
+      "status": 200,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "200-empty-{\"httpOnly\":true}",
+    "response": {
+      "status": 200,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "200-empty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 200,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": true
+  },
+  {
+    "name": "200-empty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 200,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "200-empty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 200,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "200-script-{}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "200-script-{\"httpOnly\":true}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "200-script-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": true
+  },
+  {
+    "name": "200-script-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "200-script-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 200,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "200-challenge-{}",
+    "response": {
+      "status": 200,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "200-challenge-{\"httpOnly\":true}",
+    "response": {
+      "status": 200,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "200-challenge-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 200,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "200-challenge-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 200,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "200-challenge-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 200,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "200-cleanedEmpty-{}",
+    "response": {
+      "status": 200,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "200-cleanedEmpty-{\"httpOnly\":true}",
+    "response": {
+      "status": 200,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "200-cleanedEmpty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 200,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": true
+  },
+  {
+    "name": "200-cleanedEmpty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 200,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "200-cleanedEmpty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 200,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "200-text-{}",
+    "response": {
+      "status": 200,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "200-text-{\"httpOnly\":true}",
+    "response": {
+      "status": 200,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "200-text-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 200,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "200-text-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 200,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "200-text-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 200,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-static-{}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "403-static-{\"httpOnly\":true}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-static-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-static-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-static-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-empty-{}",
+    "response": {
+      "status": 403,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "403-empty-{\"httpOnly\":true}",
+    "response": {
+      "status": 403,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-empty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 403,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-empty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 403,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-empty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 403,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-script-{}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "403-script-{\"httpOnly\":true}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-script-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-script-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-script-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 403,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-challenge-{}",
+    "response": {
+      "status": 403,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "403-challenge-{\"httpOnly\":true}",
+    "response": {
+      "status": 403,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-challenge-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 403,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-challenge-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 403,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "403-challenge-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 403,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "403-cleanedEmpty-{}",
+    "response": {
+      "status": 403,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "403-cleanedEmpty-{\"httpOnly\":true}",
+    "response": {
+      "status": 403,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-cleanedEmpty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 403,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-cleanedEmpty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 403,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-cleanedEmpty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 403,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-text-{}",
+    "response": {
+      "status": 403,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "403-text-{\"httpOnly\":true}",
+    "response": {
+      "status": 403,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-text-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 403,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "403-text-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 403,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "403-text-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 403,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-static-{}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "429-static-{\"httpOnly\":true}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-static-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-static-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-static-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-empty-{}",
+    "response": {
+      "status": 429,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "429-empty-{\"httpOnly\":true}",
+    "response": {
+      "status": 429,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-empty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 429,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-empty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 429,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-empty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 429,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-script-{}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "429-script-{\"httpOnly\":true}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-script-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-script-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-script-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 429,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-challenge-{}",
+    "response": {
+      "status": 429,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "429-challenge-{\"httpOnly\":true}",
+    "response": {
+      "status": 429,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-challenge-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 429,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-challenge-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 429,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-challenge-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 429,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-cleanedEmpty-{}",
+    "response": {
+      "status": 429,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "429-cleanedEmpty-{\"httpOnly\":true}",
+    "response": {
+      "status": 429,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-cleanedEmpty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 429,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-cleanedEmpty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 429,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-cleanedEmpty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 429,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-text-{}",
+    "response": {
+      "status": 429,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "429-text-{\"httpOnly\":true}",
+    "response": {
+      "status": 429,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-text-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 429,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "429-text-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 429,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "429-text-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 429,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "500-static-{}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "500-static-{\"httpOnly\":true}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "500-static-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": true
+  },
+  {
+    "name": "500-static-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-static-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-empty-{}",
+    "response": {
+      "status": 500,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "500-empty-{\"httpOnly\":true}",
+    "response": {
+      "status": 500,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "500-empty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 500,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": true
+  },
+  {
+    "name": "500-empty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 500,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-empty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 500,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-script-{}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "500-script-{\"httpOnly\":true}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "500-script-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": true
+  },
+  {
+    "name": "500-script-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-script-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 500,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-challenge-{}",
+    "response": {
+      "status": 500,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "500-challenge-{\"httpOnly\":true}",
+    "response": {
+      "status": 500,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "500-challenge-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 500,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "500-challenge-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 500,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-challenge-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 500,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-cleanedEmpty-{}",
+    "response": {
+      "status": 500,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "500-cleanedEmpty-{\"httpOnly\":true}",
+    "response": {
+      "status": 500,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "500-cleanedEmpty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 500,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": true
+  },
+  {
+    "name": "500-cleanedEmpty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 500,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-cleanedEmpty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 500,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-text-{}",
+    "response": {
+      "status": 500,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "500-text-{\"httpOnly\":true}",
+    "response": {
+      "status": 500,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "500-text-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 500,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": true
+  },
+  {
+    "name": "500-text-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 500,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "500-text-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 500,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "503-static-{}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "503-static-{\"httpOnly\":true}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-static-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-static-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "503-static-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Article</p></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "503-empty-{}",
+    "response": {
+      "status": 503,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "503-empty-{\"httpOnly\":true}",
+    "response": {
+      "status": 503,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-empty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 503,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-empty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 503,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "503-empty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 503,
+      "content": "",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "503-script-{}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "503-script-{\"httpOnly\":true}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-script-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-script-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "503-script-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 503,
+      "content": "<html><p>Wait</p><script>document.createElement(\"p\")</script></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "503-challenge-{}",
+    "response": {
+      "status": 503,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "503-challenge-{\"httpOnly\":true}",
+    "response": {
+      "status": 503,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-challenge-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 503,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-challenge-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 503,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "503-challenge-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 503,
+      "content": "<html>Please enable JS and disable any ad blocker</html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "503-cleanedEmpty-{}",
+    "response": {
+      "status": 503,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {},
+    "expected": false
+  },
+  {
+    "name": "503-cleanedEmpty-{\"httpOnly\":true}",
+    "response": {
+      "status": 503,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-cleanedEmpty-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 503,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-cleanedEmpty-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 503,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "503-cleanedEmpty-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 503,
+      "content": "<html><nav>Menu</nav></html>",
+      "contentType": "text/html"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": false
+  },
+  {
+    "name": "503-text-{}",
+    "response": {
+      "status": 503,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {},
+    "expected": true
+  },
+  {
+    "name": "503-text-{\"httpOnly\":true}",
+    "response": {
+      "status": 503,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "httpOnly": true
+    },
+    "expected": false
+  },
+  {
+    "name": "503-text-{\"deferChallengeToProxy\":true}",
+    "response": {
+      "status": 503,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "deferChallengeToProxy": true
+    },
+    "expected": true
+  },
+  {
+    "name": "503-text-{\"formats\":[\"rawHtml\"]}",
+    "response": {
+      "status": 503,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "rawHtml"
+      ]
+    },
+    "expected": true
+  },
+  {
+    "name": "503-text-{\"formats\":[\"text\"]}",
+    "response": {
+      "status": 503,
+      "content": "Plain text",
+      "contentType": "text/plain"
+    },
+    "options": {
+      "formats": [
+        "text"
+      ]
+    },
+    "expected": true
+  }
+]

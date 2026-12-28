@@ -1,0 +1,160 @@
+{
+  "upstreamNotices": [
+    {
+      "package": "alloc-stdlib",
+      "version": "0.2.4",
+      "urls": [
+        "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/ae42d22078b98549e987d2f03d12df7b984fde47/LICENSE"
+      ]
+    },
+    {
+      "package": "asn1-rs-impl",
+      "version": "0.2.0",
+      "urls": [
+        "https://raw.githubusercontent.com/rusticata/asn1-rs/a20e5f7319c896737ad0f2557037817b91ad854f/LICENSE-MIT",
+        "https://raw.githubusercontent.com/rusticata/asn1-rs/a20e5f7319c896737ad0f2557037817b91ad854f/LICENSE-APACHE"
+      ]
+    },
+    {
+      "package": "boa_ast",
+      "version": "0.20.0",
+      "urls": [
+        "https://raw.githubusercontent.com/boa-dev/boa/20fe60fcc6b2c738a13d9f42a125b1ec58b06ae2/LICENSE-MIT"
+      ]
+    },
+    {
+      "package": "boa_engine",
+      "version": "0.20.0",
+      "urls": [
+        "https://raw.githubusercontent.com/boa-dev/boa/b345775138f56401bd627b1f36daadfc5bf75772/LICENSE-MIT"
+      ]
+    },
+    {
+      "package": "boa_gc",
+      "version": "0.20.0",
+      "urls": [
+        "https://raw.githubusercontent.com/boa-dev/boa/20fe60fcc6b2c738a13d9f42a125b1ec58b06ae2/LICENSE-MIT"
+      ]
+    },
+    {
+      "package": "boa_interner",
+      "version": "0.20.0",
+      "urls": [
+        "https://raw.githubusercontent.com/boa-dev/boa/20fe60fcc6b2c738a13d9f42a125b1ec58b06ae2/LICENSE-MIT"
+      ]
+    },
+    {
+      "package": "boa_macros",
+      "version": "0.20.0",
+      "urls": [
+        "https://raw.githubusercontent.com/boa-dev/boa/20fe60fcc6b2c738a13d9f42a125b1ec58b06ae2/LICENSE-MIT"
+      ]
+    },
+    {
+      "package": "boa_parser",
+      "version": "0.20.0",
+      "urls": [
+        "https://raw.githubusercontent.com/boa-dev/boa/20fe60fcc6b2c738a13d9f42a125b1ec58b06ae2/LICENSE-MIT"
+      ]
+    },
+    {
+      "package": "boa_profiler",
+      "version": "0.20.0",
+      "urls": [
+        "https://raw.githubusercontent.com/boa-dev/boa/20fe60fcc6b2c738a13d9f42a125b1ec58b06ae2/LICENSE-MIT"
+      ]
+    },
+    {
+      "package": "boa_string",
+      "version": "0.20.0",
+      "urls": [
+        "https://raw.githubusercontent.com/boa-dev/boa/20fe60fcc6b2c738a13d9f42a125b1ec58b06ae2/LICENSE-MIT"
+      ]
+    },
+    {
+      "package": "jsonschema-regex",
+      "version": "0.63.2",
+      "urls": [
+        "https://raw.githubusercontent.com/Stranger6667/jsonschema/4e9ce220e6f0213bd05489663bbdc355037be6e6/LICENSE"
+      ]
+    },
+    {
+      "package": "jsonschema-value",
+      "version": "0.63.2",
+      "urls": [
+        "https://raw.githubusercontent.com/Stranger6667/jsonschema/4e9ce220e6f0213bd05489663bbdc355037be6e6/LICENSE"
+      ]
+    },
+    {
+      "package": "match_token",
+      "version": "0.35.0",
+      "urls": [
+        "https://raw.githubusercontent.com/servo/html5ever/6db7bbf1c4dfaecd28731950d427e40c8b911bef/LICENSE-MIT",
+        "https://raw.githubusercontent.com/servo/html5ever/6db7bbf1c4dfaecd28731950d427e40c8b911bef/LICENSE-APACHE"
+      ]
+    },
+    {
+      "package": "napi-build",
+      "version": "2.6.0",
+      "urls": [
+        "https://raw.githubusercontent.com/napi-rs/napi-rs/a94cef33f62e74682963dd085e283f52dcec2600/LICENSE"
+      ]
+    },
+    {
+      "package": "napi-derive-backend",
+      "version": "7.0.1",
+      "urls": [
+        "https://raw.githubusercontent.com/napi-rs/napi-rs/cda88ea649a2e182e0b6f7ec9cb8a6db7758b47d/LICENSE"
+      ]
+    },
+    {
+      "package": "napi-derive",
+      "version": "3.7.1",
+      "urls": [
+        "https://raw.githubusercontent.com/napi-rs/napi-rs/cda88ea649a2e182e0b6f7ec9cb8a6db7758b47d/LICENSE"
+      ]
+    },
+    {
+      "package": "napi-sys",
+      "version": "3.4.1",
+      "urls": [
+        "https://raw.githubusercontent.com/napi-rs/napi-rs/d9cb526c15e63ba30e06b4d169068c9854180595/LICENSE"
+      ]
+    },
+    {
+      "package": "napi",
+      "version": "3.16.2",
+      "urls": [
+        "https://raw.githubusercontent.com/napi-rs/napi-rs/cda88ea649a2e182e0b6f7ec9cb8a6db7758b47d/LICENSE"
+      ]
+    },
+    {
+      "package": "objc2-core-foundation",
+      "version": "0.3.2",
+      "urls": [
+        "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md"
+      ]
+    },
+    {
+      "package": "objc2-io-kit",
+      "version": "0.3.2",
+      "urls": [
+        "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md"
+      ]
+    },
+    {
+      "package": "uuid-simd",
+      "version": "0.8.0",
+      "urls": [
+        "https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE"
+      ]
+    },
+    {
+      "package": "vsimd",
+      "version": "0.8.0",
+      "urls": [
+        "https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE"
+      ]
+    }
+  ]
+}

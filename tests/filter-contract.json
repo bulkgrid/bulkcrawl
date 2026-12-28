@@ -1,0 +1,542 @@
+[
+  {
+    "html": "",
+    "strategy": "none",
+    "query": "",
+    "expected": ""
+  },
+  {
+    "html": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>",
+    "strategy": "none",
+    "query": "",
+    "expected": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>"
+  },
+  {
+    "html": "<p>x</p>",
+    "strategy": "none",
+    "query": "",
+    "expected": "<p>x</p>"
+  },
+  {
+    "html": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>",
+    "strategy": "none",
+    "query": "",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>",
+    "strategy": "none",
+    "query": "",
+    "expected": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>"
+  },
+  {
+    "html": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>",
+    "strategy": "none",
+    "query": "",
+    "expected": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>"
+  },
+  {
+    "html": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>",
+    "strategy": "none",
+    "query": "",
+    "expected": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>"
+  },
+  {
+    "html": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>",
+    "strategy": "none",
+    "query": "",
+    "expected": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>"
+  },
+  {
+    "html": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>",
+    "strategy": "none",
+    "query": "",
+    "expected": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>"
+  },
+  {
+    "html": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>",
+    "strategy": "none",
+    "query": "",
+    "expected": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>"
+  },
+  {
+    "html": "",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": ""
+  },
+  {
+    "html": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>"
+  },
+  {
+    "html": "<p>x</p>",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": "<p>x</p>"
+  },
+  {
+    "html": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>"
+  },
+  {
+    "html": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>"
+  },
+  {
+    "html": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>"
+  },
+  {
+    "html": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>"
+  },
+  {
+    "html": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>"
+  },
+  {
+    "html": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>",
+    "strategy": "none",
+    "query": "rust crawler",
+    "expected": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>"
+  },
+  {
+    "html": "",
+    "strategy": "none",
+    "query": "the and",
+    "expected": ""
+  },
+  {
+    "html": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>",
+    "strategy": "none",
+    "query": "the and",
+    "expected": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>"
+  },
+  {
+    "html": "<p>x</p>",
+    "strategy": "none",
+    "query": "the and",
+    "expected": "<p>x</p>"
+  },
+  {
+    "html": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>",
+    "strategy": "none",
+    "query": "the and",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>",
+    "strategy": "none",
+    "query": "the and",
+    "expected": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>"
+  },
+  {
+    "html": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>",
+    "strategy": "none",
+    "query": "the and",
+    "expected": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>"
+  },
+  {
+    "html": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>",
+    "strategy": "none",
+    "query": "the and",
+    "expected": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>"
+  },
+  {
+    "html": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>",
+    "strategy": "none",
+    "query": "the and",
+    "expected": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>"
+  },
+  {
+    "html": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>",
+    "strategy": "none",
+    "query": "the and",
+    "expected": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>"
+  },
+  {
+    "html": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>",
+    "strategy": "none",
+    "query": "the and",
+    "expected": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>"
+  },
+  {
+    "html": "",
+    "strategy": "prune",
+    "query": "",
+    "expected": ""
+  },
+  {
+    "html": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>",
+    "strategy": "prune",
+    "query": "",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<p>x</p>",
+    "strategy": "prune",
+    "query": "",
+    "expected": "<html><head></head></html>"
+  },
+  {
+    "html": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>",
+    "strategy": "prune",
+    "query": "",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>",
+    "strategy": "prune",
+    "query": "",
+    "expected": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article></main>"
+  },
+  {
+    "html": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>",
+    "strategy": "prune",
+    "query": "",
+    "expected": "<p>Useful content</p>"
+  },
+  {
+    "html": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>",
+    "strategy": "prune",
+    "query": "",
+    "expected": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>"
+  },
+  {
+    "html": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>",
+    "strategy": "prune",
+    "query": "",
+    "expected": "<div><p>Rust crawler content</p></div>"
+  },
+  {
+    "html": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>",
+    "strategy": "prune",
+    "query": "",
+    "expected": "<div>😀 Swedish äöå text <b>bold</b>more</div>"
+  },
+  {
+    "html": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>",
+    "strategy": "prune",
+    "query": "",
+    "expected": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>"
+  },
+  {
+    "html": "",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": ""
+  },
+  {
+    "html": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<p>x</p>",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": "<html><head></head></html>"
+  },
+  {
+    "html": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article></main>"
+  },
+  {
+    "html": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": "<p>Useful content</p>"
+  },
+  {
+    "html": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>"
+  },
+  {
+    "html": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": "<div><p>Rust crawler content</p></div>"
+  },
+  {
+    "html": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": "<div>😀 Swedish äöå text <b>bold</b>more</div>"
+  },
+  {
+    "html": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>",
+    "strategy": "prune",
+    "query": "rust crawler",
+    "expected": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>"
+  },
+  {
+    "html": "",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": ""
+  },
+  {
+    "html": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<p>x</p>",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": "<html><head></head></html>"
+  },
+  {
+    "html": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article></main>"
+  },
+  {
+    "html": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": "<p>Useful content</p>"
+  },
+  {
+    "html": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>"
+  },
+  {
+    "html": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": "<div><p>Rust crawler content</p></div>"
+  },
+  {
+    "html": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": "<div>😀 Swedish äöå text <b>bold</b>more</div>"
+  },
+  {
+    "html": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>",
+    "strategy": "prune",
+    "query": "the and",
+    "expected": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>"
+  },
+  {
+    "html": "",
+    "strategy": "bm25",
+    "query": "",
+    "expected": ""
+  },
+  {
+    "html": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>",
+    "strategy": "bm25",
+    "query": "",
+    "expected": "<h1>Rust crawler</h1>"
+  },
+  {
+    "html": "<p>x</p>",
+    "strategy": "bm25",
+    "query": "",
+    "expected": "<p>x</p>"
+  },
+  {
+    "html": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>",
+    "strategy": "bm25",
+    "query": "",
+    "expected": "<h1>Rust crawler</h1>"
+  },
+  {
+    "html": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>",
+    "strategy": "bm25",
+    "query": "",
+    "expected": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>"
+  },
+  {
+    "html": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>",
+    "strategy": "bm25",
+    "query": "",
+    "expected": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>"
+  },
+  {
+    "html": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>",
+    "strategy": "bm25",
+    "query": "",
+    "expected": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>"
+  },
+  {
+    "html": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>",
+    "strategy": "bm25",
+    "query": "",
+    "expected": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>"
+  },
+  {
+    "html": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>",
+    "strategy": "bm25",
+    "query": "",
+    "expected": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>"
+  },
+  {
+    "html": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>",
+    "strategy": "bm25",
+    "query": "",
+    "expected": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p>"
+  },
+  {
+    "html": "",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": ""
+  },
+  {
+    "html": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": "<h1>Rust crawler</h1>"
+  },
+  {
+    "html": "<p>x</p>",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": "<p>x</p>"
+  },
+  {
+    "html": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": "<h1>Rust crawler</h1>"
+  },
+  {
+    "html": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": "<h2>Rust crawler</h2>"
+  },
+  {
+    "html": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>"
+  },
+  {
+    "html": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>"
+  },
+  {
+    "html": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>"
+  },
+  {
+    "html": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>"
+  },
+  {
+    "html": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>",
+    "strategy": "bm25",
+    "query": "rust crawler",
+    "expected": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p>"
+  },
+  {
+    "html": "",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": ""
+  },
+  {
+    "html": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": "<html><body><h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p></body></html>"
+  },
+  {
+    "html": "<p>x</p>",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": "<p>x</p>"
+  },
+  {
+    "html": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": "<h1>Rust crawler</h1><p>Rust crawlers are fast.</p><p>Unrelated shopping information</p>"
+  },
+  {
+    "html": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": "<main><article><h2>Rust crawler</h2><p>Rust crawler details and implementation.</p></article><aside>Noise</aside></main>"
+  },
+  {
+    "html": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": "<div class=\"sidebar\"><p>Child content words</p></div><p>Useful content</p>"
+  },
+  {
+    "html": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": "<p><a href=\"/\">One two three</a><a href=\"/other\">other text</a></p>"
+  },
+  {
+    "html": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": "<html><head><title>Rust crawler</title></head><body><div><p>Rust crawler content</p></div><nav>links</nav><script>some code</script></body></html>"
+  },
+  {
+    "html": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": "<div>😀 Swedish äöå text <b>bold</b><br>more</div>"
+  },
+  {
+    "html": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>",
+    "strategy": "bm25",
+    "query": "the and",
+    "expected": "<p>Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler Rust crawler </p><p>Other content with many words</p>"
+  }
+]

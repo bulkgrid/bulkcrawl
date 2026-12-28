@@ -1,0 +1,91 @@
+[workspace]
+members = ["bindings/node", "bindings/python", "local"]
+exclude = ["core", "vendor/chromiumoxide"]
+default-members = ["."]
+resolver = "2"
+
+[package]
+name = "bulkcrawl"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Native Rust web crawler and clients for self-hosted Bulkcrawl and Bulkgrid Cloud"
+homepage = "https://bulkgrid.com"
+publish = false
+include = [
+    "src/**",
+    "tests/*-contract.json",
+    "tests/transport.rs",
+    "tests/certificates/expected.json",
+    "Cargo.lock",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**",
+    "vendor/chromiumoxide/**",
+]
+
+[features]
+default = ["native", "api"]
+api = ["dep:reqwest", "dep:rustls", "dep:thiserror"]
+local-browser = ["native"]
+native = [
+    "dep:bulkcrawl-core",
+    "dep:anyhow",
+    "dep:chromiumoxide",
+    "dep:futures",
+    "dep:tempfile",
+    "dep:url",
+    "dep:percent-encoding",
+    "dep:icu_collator",
+    "dep:base64",
+    "dep:rand",
+    "dep:serde_yaml",
+    "dep:sysinfo",
+    "dep:chrono",
+    "dep:x509-parser",
+    "dep:sha2",
+    "dep:regress",
+]
+
+[[test]]
+name = "transport"
+path = "tests/transport.rs"
+required-features = ["api"]
+
+[[example]]
+name = "loopback"
+path = "examples/loopback.rs"
+required-features = ["native"]
+
+[[example]]
+name = "real_http"
+path = "examples/real_http.rs"
+required-features = ["native"]
+
+[dependencies]
+bulkcrawl-core = { path = "core", version = "0.1.0", optional = true }
+anyhow = { version = "1", optional = true }
+chromiumoxide = { version = "=0.9.1", path = "vendor/chromiumoxide", optional = true }
+futures = { version = "0.3", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tempfile = { version = "3", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "net", "io-util"] }
+url = { version = "2", optional = true }
+percent-encoding = { version = "2", optional = true }
+icu_collator = { version = "2", optional = true }
+base64 = { version = "0.22", optional = true }
+rand = { version = "=0.9.5", optional = true }
+serde_yaml = { version = "=0.9.34", optional = true }
+sysinfo = { version = "=0.38.4", default-features = false, features = ["system"], optional = true }
+chrono = { version = "0.4", default-features = false, features = ["std"], optional = true }
+x509-parser = { version = "0.18", optional = true }
+sha2 = { version = "0.10", optional = true }
+regress = { version = "=0.12.0", optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "json"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+thiserror = { version = "2", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }

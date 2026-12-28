@@ -1,0 +1,629 @@
+[
+  {
+    "domain": "https://example.com/docs",
+    "options": {},
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/chips",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/missing",
+          "status": "unknown"
+        },
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://external.example/docs/fish",
+          "status": "unknown"
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 6,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 6
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "maxUrls": 0
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 6,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 6
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "maxUrls": 2
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/chips",
+          "status": "unknown"
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 6,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 6
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "filterNonsenseUrls": false
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/chips",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/missing",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/login",
+          "status": "unknown"
+        },
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://external.example/docs/fish",
+          "status": "unknown"
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 6,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 6
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "pattern": "*/fish*"
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://external.example/docs/fish",
+          "status": "unknown"
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 3,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 3
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "restrictToStartPath": true
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/chips",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/missing",
+          "status": "unknown"
+        },
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "unknown"
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 4,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 4
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "pathScope": "/docs"
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/chips",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/missing",
+          "status": "unknown"
+        },
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "unknown"
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 4,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 4
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "respectRobots": false
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/chips",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/missing",
+          "status": "unknown"
+        },
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://external.example/docs/fish",
+          "status": "unknown"
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 6,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 6
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "liveCheck": true
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "valid"
+        },
+        {
+          "url": "https://example.com/docs/chips",
+          "status": "valid"
+        },
+        {
+          "url": "https://example.com/docs/missing",
+          "status": "not_valid"
+        },
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "valid"
+        },
+        {
+          "url": "https://external.example/docs/fish",
+          "status": "valid"
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 6,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 6
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "extractHead": true
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/chips",
+          "status": "unknown"
+        },
+        {
+          "url": "https://example.com/docs/missing",
+          "status": "unknown"
+        },
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "unknown"
+        },
+        {
+          "url": "https://external.example/docs/fish",
+          "status": "unknown"
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 6,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 6
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "extractHead": true,
+      "query": "fish"
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "unknown",
+          "headData": {
+            "title": "More fish",
+            "meta": {},
+            "link": {},
+            "jsonld": []
+          },
+          "relevanceScore": 1
+        },
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown",
+          "headData": {
+            "title": "Fish food",
+            "meta": {
+              "description": "Fresh fish food"
+            },
+            "link": {},
+            "jsonld": []
+          },
+          "relevanceScore": 0.9922879177377895
+        },
+        {
+          "url": "https://example.com/docs/chips",
+          "status": "unknown",
+          "headData": {
+            "title": "Chips food",
+            "meta": {},
+            "link": {},
+            "jsonld": []
+          },
+          "relevanceScore": 0
+        },
+        {
+          "url": "https://external.example/docs/fish",
+          "status": "unknown",
+          "headData": {
+            "title": "External food",
+            "meta": {},
+            "link": {},
+            "jsonld": []
+          },
+          "relevanceScore": 0
+        },
+        {
+          "url": "https://example.com/docs/missing",
+          "status": "unknown",
+          "relevanceScore": 0
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 6,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 6
+      }
+    }
+  },
+  {
+    "domain": "https://example.com/docs",
+    "options": {
+      "extractHead": true,
+      "query": "fish",
+      "scoreThreshold": 0.5
+    },
+    "urls": [
+      "https://example.com/docs/fish/?utm_source=test",
+      "https://example.com/docs/chips",
+      "https://example.com/docs/missing",
+      "https://example.com/login",
+      "https://sub.example.com/docs/fish",
+      "https://external.example/docs/fish"
+    ],
+    "heads": {
+      "https://example.com/docs/fish": "<head><title>Fish food</title><meta name=\"description\" content=\"Fresh fish food\"></head>",
+      "https://example.com/docs/chips": "<head><title>Chips food</title></head>",
+      "https://sub.example.com/docs/fish": "<head><title>More fish</title></head>",
+      "https://external.example/docs/fish": "<head><title>External food</title></head>"
+    },
+    "expected": {
+      "seeds": [
+        {
+          "url": "https://sub.example.com/docs/fish",
+          "status": "unknown",
+          "headData": {
+            "title": "More fish",
+            "meta": {},
+            "link": {},
+            "jsonld": []
+          },
+          "relevanceScore": 1
+        },
+        {
+          "url": "https://example.com/docs/fish",
+          "status": "unknown",
+          "headData": {
+            "title": "Fish food",
+            "meta": {
+              "description": "Fresh fish food"
+            },
+            "link": {},
+            "jsonld": []
+          },
+          "relevanceScore": 0.9922879177377895
+        }
+      ],
+      "stats": {
+        "sitemapCandidates": 1,
+        "sitemapCandidatesMissing": 0,
+        "sitemapExpanded": 6,
+        "sitemapFetchFailures": 0,
+        "ccAttempted": false,
+        "ccAdded": 0,
+        "totalDiscovered": 6
+      }
+    }
+  }
+]

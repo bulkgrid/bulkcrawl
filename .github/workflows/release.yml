@@ -1,0 +1,109 @@
+name: Prepare alpha release
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+jobs:
+  packages:
+    uses: ./.github/workflows/packages.yml
+  regression:
+    uses: ./.github/workflows/regression.yml
+  rest:
+    uses: ./.github/workflows/rest.yml
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-15, macos-15-intel, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: checkout
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Export standalone source
+        run: python checkout/scripts/public-source.py --output release-source
+      - name: Verify tag and package version
+        shell: python
+        run: |
+          import os, pathlib, tomllib
+          version = tomllib.loads(pathlib.Path('release-source/local/Cargo.toml').read_text())['package']['version']
+          if os.environ.get('GITHUB_REF_TYPE') == 'tag':
+              assert os.environ['GITHUB_REF_NAME'] == 'v' + version, 'Tag must match the package version'
+      - name: Test engine and local interface
+        working-directory: release-source
+        run: cargo test --locked --workspace --exclude bulkcrawl-node --exclude bulkcrawl-python
+      - name: Exercise browser reuse, isolation and rendering
+        working-directory: release-source
+        env:
+          BULKCRAWL_CHROME_EXECUTABLE: ${{ steps.chrome.outputs.chrome-path }}
+        run: cargo test --locked --lib -- --ignored --test-threads=1
+      - name: Test standalone core
+        working-directory: release-source
+        run: cargo test --locked --manifest-path core/Cargo.toml --lib
+      - name: Verify bundled dependency notices
+        working-directory: release-source
+        run: python scripts/license-audit.py --matrix --strict
+      - name: Verify exact release files
+        working-directory: release-source
+        run: python scripts/public-source.py --verify
+      - name: Install and test the native archive with Chrome
+        working-directory: release-source
+        env:
+          BULKCRAWL_CHROME_EXECUTABLE: ${{ steps.chrome.outputs.chrome-path }}
+        run: python scripts/local-package-check.py --browser
+      - name: Create public source archive
+        if: matrix.os == 'ubuntu-22.04'
+        working-directory: release-source
+        run: python scripts/public-source.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.os }}
+          path: |
+            release-source/dist/*
+            release-source/reports/local-package-check.json
+            release-source/reports/license-files-check.json
+          if-no-files-found: error
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [native, rest, regression, packages]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: artifacts
+      - name: Create a draft prerelease with verified archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_REPOSITORY: ${{ github.repository }}
+        shell: python
+        run: |
+          import os, pathlib, subprocess, sys
+          sys.path.insert(0, "scripts")
+          from release_assets import verify_assets
+          tag, repo = os.environ['RELEASE_TAG'], os.environ['RELEASE_REPOSITORY']
+          version = tag.removeprefix('v')
+          assets = verify_assets(pathlib.Path("artifacts"), version)
+          files = list(map(str, assets))
+          notes = pathlib.Path('docs/alpha-notes.md')
+          subprocess.run(['gh', 'release', 'create', tag, '--repo', repo, '--verify-tag', '--draft', '--prerelease', '--title', 'Bulkcrawl ' + tag + ' alpha', '--notes-file', str(notes), *files], check=True)
