@@ -28,7 +28,7 @@ PATTERNS = [
     "bindings/python/Cargo.toml", "bindings/python/build.rs", "bindings/python/pyproject.toml",
     "bindings/python/src/**", "bindings/python/python/**/*.py", "bindings/python/python/bulkcrawl/py.typed",
     "examples/stream.cjs", "examples/stream.py", "examples/loopback.rs", "examples/real_http.rs",
-    "docs/local.md", "docs/quickstart.md", "docs/releases.md", "docs/alpha-notes.md", "docs/bindings.md",
+    "docs/local.md", "docs/quickstart.md", "docs/releases.md", "docs/release-notes.md", "docs/bindings.md",
     "docs/extraction.md", "docs/assets/bulkgrid-icon.png", "docs/assets/bulkcrawl-hero.png",
     "docs/assets/hero-prompt.txt", "docs/assets/README.md",
     # Only the Bulkcrawl workloads and measurement data are public.

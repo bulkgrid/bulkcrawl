@@ -1,6 +1,9 @@
-"""Verify the complete alpha asset set before a draft can be created."""
+"""Validate release assets and isolate tested Python distributions."""
+from email.parser import BytesParser
 import hashlib
 import re
+import shutil
+import zipfile
 
 # The Rust SDK is source. Wheels and npm archives include a platform binary.
 PLATFORMS = (
@@ -13,7 +16,7 @@ PLATFORMS = (
 
 
 def verify_assets(directory, version):
-    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Invalid version")
     files = sorted(p for p in directory.glob("*/dist/*") if p.is_file())
     names = [p.name for p in files]
@@ -35,3 +38,21 @@ def verify_assets(directory, version):
             if p.with_name(p.name + ".sha256").read_bytes() != f"{digest}  {p.name}\n".encode():
                 raise ValueError(f"Checksum mismatch for {p.name}")
     return files
+
+
+def stage_python_wheels(directory, version, destination):
+    """Prepare only the verified wheels, without loading any package code."""
+    wheels = [p for p in verify_assets(directory, version) if p.suffix == ".whl"]
+    for path in wheels:
+        if "-linux_" in path.name:
+            raise ValueError(f"PyPI needs a manylinux wheel: {path.name}")
+        with zipfile.ZipFile(path) as wheel:
+            metadata = f"bulkcrawl-{version}.dist-info/METADATA"
+            if [n for n in wheel.namelist() if n.endswith(".dist-info/METADATA")] != [metadata]:
+                raise ValueError(f"Unexpected wheel metadata: {path.name}")
+            headers = BytesParser().parsebytes(wheel.read(metadata), headersonly=True)
+            if headers.get_all("Name") != ["bulkcrawl"] or headers.get_all("Version") != [version]:
+                raise ValueError(f"Incorrect package name or version: {path.name}")
+    destination.mkdir()
+    for path in wheels:
+        shutil.copyfile(path, destination / path.name)

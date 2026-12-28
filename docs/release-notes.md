@@ -1,4 +1,4 @@
-# Bulkcrawl 0.1.0 alpha
+# Bulkcrawl 0.1.0
 
 Run a crawler locally from the command line or REST API, connect an MCP client
 over stdio, or use one SDK for your language. Bulkcrawl fetches static
@@ -26,7 +26,7 @@ hosted client requires a Bulkgrid account and can consume credits. Use the
 Rust source bundle as a Cargo path dependency or install the wheel or npm
 archive for your platform. See `docs/quickstart.md` for commands.
 
-## Alpha limits
+## Limits
 
 - Interfaces may change. Sites can still block requests.
 - Local crawls return up to 100 pages and use up to four workers. Ordinary
@@ -35,4 +35,3 @@ archive for your platform. See `docs/quickstart.md` for commands.
   minimum interval between requests to the same origin.
 - Local upstream proxies use HTTP transport. Target DNS resolves locally.
 - macOS builds lack Developer ID signing and notarization.
-- Registry installation is unavailable. Use the local archives or source tree.

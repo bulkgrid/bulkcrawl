@@ -1,4 +1,4 @@
-# Preparing an alpha release
+# Preparing a release
 
 ## Public and private source
 
@@ -111,17 +111,28 @@ browser tests on these native runners:
 
 These are configured targets; a target is verified only when its job passes.
 Chrome is installed separately for CI and its path is passed to the tests.
-Linux ARM64 and musl are not advertised in this alpha. macOS signing and
+Linux ARM64 and musl are not advertised for this release. macOS signing and
 notarization are not configured.
 
-Manual workflow dispatch produces review artifacts. Pushing a version tag that
-matches `local/Cargo.toml` runs the same checks and, only after every target
-passes, creates a **draft prerelease** with archives and checksums. Inspect the
-draft assets, [release notes](alpha-notes.md) and job results before publishing it.
-Manual runs never create a draft, even when dispatched on a tag.
-No npm, PyPI or crates.io
-publication is configured; `publish = false` and npm `private` intentionally
-remain in the development manifests.
+Run `release.yml` with both inputs empty to validate without publishing.
+To prepare a regular GitHub release, run it on `main` with `draft_version`
+set to the exact package version, e.g. `0.1.0`. After the checks pass,
+the workflow creates a draft targeting the tested commit. Pushing a version
+tag directly also prepares a draft. Use one method per release. Review
+the assets and [release notes](release-notes.md) before publishing the draft.
+
+## PyPI trusted publishing
+
+Configure the [pending PyPI publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+with project `bulkcrawl`, owner `bulkgrid`, repository `bulkcrawl`, workflow
+`release.yml` and environment `pypi`. Restrict this environment to release tags.
+
+After publishing the GitHub release, select its tag in the Release workflow.
+Enter `0.1.0` in `pypi_version` for tag `v0.1.0` and leave `draft_version`
+empty. This verifies the checksums of the published files and validates the
+four tested wheels without rebuilding them. Only the isolated publishing job
+receives identity token permission. It downloads the validated wheels without
+checking out or executing the repository code.
 
 Keep release claims tied to evidence. Deterministic fixtures verify behavior;
 small live samples are diagnostics. Neither establishes universal anti-bot

@@ -21,7 +21,8 @@ permissions:
 
 jobs:
   contracts:
-    runs-on: ubuntu-latest
+    # Match the sandboxed Chrome environment in the SDK and regression jobs.
+    runs-on: ubuntu-22.04
     timeout-minutes: 45
     defaults:
       run:

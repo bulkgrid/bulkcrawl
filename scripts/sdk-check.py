@@ -40,7 +40,7 @@ def lock_offline(folder):
 
 def rust_package(work):
     # A registry .crate drops path dependencies. Keep the patched browser and
-    # internal core in the archive so an alpha installation is self-contained.
+    # internal core in the archive so a local installation is self-contained.
     source = work / f"bulkcrawl-{VERSION}-rust"
     source.mkdir()
     files = runpy.run_path(str(ROOT / "scripts/public-source.py"))["files"]()

@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/bulkgrid/bulkcrawl"><img src="https://img.shields.io/github/stars/bulkgrid/bulkcrawl?style=social&amp;label=Star%20Bulkcrawl" alt="Star Bulkcrawl on GitHub"></a>
-  <a href="docs/alpha-notes.md"><img src="https://img.shields.io/badge/alpha-0.1.0-4f8968" alt="0.1.0 alpha"></a>
+  <a href="docs/release-notes.md"><img src="https://img.shields.io/badge/version-0.1.0-4f8968" alt="Version 0.1.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4f8968" alt="MIT license"></a>
   <a href="#use-your-language"><img src="https://img.shields.io/badge/SDKs-Rust%20%C2%B7%20Python%20%C2%B7%20Node.js-111111" alt="Rust, Python and Node.js SDKs"></a>
   <a href="https://github.com/bulkgrid/bulkgrid"><img src="https://img.shields.io/github/stars/bulkgrid/bulkgrid?style=social&amp;label=Star%20Bulkgrid" alt="Star Bulkgrid on GitHub"></a>
@@ -53,7 +53,7 @@ and page metadata.
 
 - **Read a page.** Get Markdown, text, links, cleaned HTML or the original HTML.
 - **Map and crawl sites.** Find URLs in sitemaps or follow links from a starting page. Set page, depth and path limits.
-- **Stream large crawls.** Process each page as it arrives in [Rust](examples/loopback.rs), [Python](examples/stream.py) or [Node.js](examples/stream.cjs). The [local CLI, REST and MCP](docs/alpha-notes.md#alpha-limits) return up to 100 pages per crawl.
+- **Stream large crawls.** Process each page as it arrives in [Rust](examples/loopback.rs), [Python](examples/stream.py) or [Node.js](examples/stream.cjs). The [local CLI, REST and MCP](docs/release-notes.md#limits) return up to 100 pages per crawl.
 - **Render JavaScript.** Let Bulkcrawl [detect when content is ready](docs/extraction.md#waiting-for-dynamic-pages) or wait for a selector.
 - **Extract records.** Turn product listings, articles and tables into JSON with rules or an optional model.
 - **Control a browser.** Let an agent inspect pages, click, fill forms and take screenshots through [MCP](#mcp).
@@ -106,7 +106,7 @@ and model providers require their own credentials.
 
 ## Installation
 
-**0.1.0 is an unreleased alpha.** From a source checkout with stable Rust, run
+Download the [CLI for your platform](https://github.com/bulkgrid/bulkcrawl/releases/latest) or build it from source with stable Rust.
 
 ```sh
 cargo install --locked --path local
@@ -157,8 +157,7 @@ These are median times on a 14-core Apple M3 Max running macOS. Both used
 16 fetch workers on the same generated site. Spider's visited-URL memory
 limit was raised to 150,000 so both crawlers could keep all URLs in memory.
 The test includes output checks and excludes Chrome, internet latency and
-request delays. The CLI, REST API and MCP cap individual crawls at 100 pages
-in this alpha.
+request delays. The CLI, REST API and MCP cap individual crawls at 100 pages.
 
 [Setup, CPU and peak memory](benchmarks/scale/README.md#large-http-crawls) ·
 [Rust example](examples/loopback.rs) ·
@@ -245,13 +244,19 @@ runs explicitly. Native calls never switch to a paid service.
 | [Python](docs/bindings.md#python) | `bulkcrawl` | `bulkcrawl()` | `SelfHosted` | `BulkcrawlCloud` |
 | [Node.js / TypeScript](docs/bindings.md#nodejs) | `@bulkgrid/bulkcrawl` | `new bulkcrawl()` | `SelfHosted` | `BulkcrawlCloud` |
 
-For this unpublished alpha, use the [local installation instructions](docs/quickstart.md#install-the-sdks).
+| Language | Registry command |
+| --- | --- |
+| Rust | `cargo add bulkcrawl` |
+| Python | `python -m pip install bulkcrawl` |
+| Node.js | `npm install @bulkgrid/bulkcrawl` |
+
+If a package is still rolling out, [install the matching release archive](docs/quickstart.md#install-the-sdks).
 Only local JavaScript rendering requires Chrome on your machine.
 Python also includes `AsyncSelfHosted` and `AsyncBulkcrawlCloud`.
 
 ### Rust
 
-Add the checkout or extracted Rust SDK as a `bulkcrawl` path dependency, plus `serde_json`
+Add `bulkcrawl`, `serde_json`
 and `tokio` with the `macros` and `rt-multi-thread` features.
 
 ```rust
@@ -386,7 +391,7 @@ large results in chunks. Interactive sessions support `browser_open`,
 
 ## Documentation
 
-- [Installation and native packages](docs/quickstart.md) · [Alpha limits](docs/alpha-notes.md)
+- [Installation and native packages](docs/quickstart.md) · [Release notes and limits](docs/release-notes.md)
 - [CLI and MCP reference](docs/local.md) · [Content extraction and browser reuse](docs/extraction.md)
 - [Native bindings](docs/bindings.md) · [REST API](docs/rest.md) · [REST and cloud clients](docs/cloud.md)
 - [Benchmark methodology](benchmarks/comparison/README.md) · [Large crawls and streaming](benchmarks/scale/README.md)

@@ -1,7 +1,7 @@
 # Rust, Python and Node.js SDKs
 
 Install one package for your language. The [quick start](quickstart.md#install-the-sdks)
-covers the local alpha packages. Each SDK includes the native crawler,
+covers registry and archive installs. Each SDK includes the native crawler,
 `SelfHosted` for direct requests to a [Bulkcrawl server](rest.md), and
 `BulkcrawlCloud` for asynchronous hosted jobs. The clients never switch services.
 Remote clients need no browser on the caller's machine.

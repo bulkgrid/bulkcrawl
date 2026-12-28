@@ -1,7 +1,6 @@
 # Installation
 
-Bulkcrawl is currently an unreleased alpha. Build from a standalone source
-checkout with stable Rust:
+Build the CLI from a source checkout with stable Rust.
 
 ```sh
 cargo build --locked --release -p bulkcrawl-local
@@ -17,7 +16,7 @@ the default features.
 
 ## Native release archives
 
-When a release is published, choose an archive matching your OS and CPU. Verify
+Choose a [release archive](https://github.com/bulkgrid/bulkcrawl/releases/latest) matching your OS and CPU. Verify
 its SHA-256 against the accompanying checksum file before extracting it:
 
 ```sh
@@ -45,9 +44,12 @@ server or submit hosted jobs with a Bulkgrid account.
 
 ## Install the SDKs
 
-Use the local archives during the alpha. Each language needs just one
+Each language needs just one
 package for native calls, a self-hosted server and Bulkgrid Cloud.
-Verify its checksum first. Choose the Node or Python build for your OS and
+Use `cargo add bulkcrawl`, `python -m pip install bulkcrawl` or
+`npm install @bulkgrid/bulkcrawl` for registry installs.
+
+To install a release archive directly, verify its checksum first. Choose the Node or Python build for your OS and
 CPU. Replace the sample filenames below with the files you downloaded.
 
 | Language | Installation from a local archive |

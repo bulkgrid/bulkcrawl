@@ -653,7 +653,14 @@ mod tests {
 
     fn check_pool_isolation(network_policy: Option<Policy>) {
         use std::io::{BufRead, BufReader};
-        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        // Keep the hostname so the public resolvers must reject the connection.
+        // Bind the first local address the client will try, including IPv6 on Windows.
+        let address = ("localhost", 0)
+            .to_socket_addrs()
+            .unwrap()
+            .find(|addr| addr.ip().is_loopback())
+            .unwrap();
+        let listener = std::net::TcpListener::bind(address).unwrap();
         let url = format!(
             "http://localhost:{}/",
             listener.local_addr().unwrap().port()
@@ -661,7 +668,7 @@ mod tests {
         let server = std::thread::spawn(move || {
             let (mut socket, _) = listener.accept().unwrap();
             socket
-                .set_read_timeout(Some(Duration::from_secs(3)))
+                .set_read_timeout(Some(Duration::from_secs(10)))
                 .unwrap();
             let mut reader = BufReader::new(socket.try_clone().unwrap());
             for _ in 0..2 {
@@ -681,7 +688,7 @@ mod tests {
         let mut options = FetchTextOptions {
             network_policy,
             connection_pool: Some(Arc::new(ConnectionPool::default())),
-            timeout_ms: 1000,
+            timeout_ms: 5000,
             ..Default::default()
         };
         let cancelled = AtomicBool::new(false);

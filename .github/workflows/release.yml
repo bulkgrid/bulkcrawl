@@ -1,20 +1,37 @@
 name: Release
 on:
   workflow_dispatch:
+    inputs:
+      draft_version:
+        description: 'On main, enter the version without v to prepare a draft. Leave both inputs empty to verify only.'
+        type: string
+        required: false
+        default: ''
+      pypi_version:
+        description: 'Publish the verified wheels from an existing public release. Run on its tag and enter the version without v.'
+        type: string
+        required: false
+        default: ''
   push:
     tags: ['v*']
 permissions:
   contents: read
 env:
   PYTHONUTF8: '1'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_INCREMENTAL: '0'
 jobs:
   packages:
+    if: inputs.pypi_version == ''
     uses: ./.github/workflows/packages.yml
   regression:
+    if: inputs.pypi_version == ''
     uses: ./.github/workflows/regression.yml
   rest:
+    if: inputs.pypi_version == ''
     uses: ./.github/workflows/rest.yml
   native:
+    if: inputs.pypi_version == ''
     strategy:
       fail-fast: false
       matrix:
@@ -34,15 +51,28 @@ jobs:
         with:
           chrome-version: stable
           install-dependencies: true
+      - name: Verify the first Chrome launch on macOS before timed tests
+        if: runner.os == 'macOS'
+        timeout-minutes: 3
+        working-directory: .
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          "$CHROME" --headless --no-first-run --user-data-dir="$(mktemp -d)" --dump-dom about:blank
       - name: Export standalone source
         run: python checkout/scripts/public-source.py --output release-source
       - name: Verify tag and package version
+        env:
+          DRAFT_VERSION: ${{ inputs.draft_version }}
         shell: python
         run: |
           import os, pathlib, tomllib
           version = tomllib.loads(pathlib.Path('release-source/local/Cargo.toml').read_text())['package']['version']
           if os.environ.get('GITHUB_REF_TYPE') == 'tag':
               assert os.environ['GITHUB_REF_NAME'] == 'v' + version, 'Tag must match the package version'
+          if os.environ.get('DRAFT_VERSION'):
+              if os.environ['GITHUB_REF'] != 'refs/heads/main' or os.environ['DRAFT_VERSION'] != version:
+                  raise SystemExit('A manual draft requires main and the exact package version')
       - name: Test engine and local interface
         working-directory: release-source
         run: cargo test --locked --workspace --exclude bulkcrawl-node --exclude bulkcrawl-python
@@ -77,9 +107,80 @@ jobs:
             release-source/reports/local-package-check.json
             release-source/reports/license-files-check.json
           if-no-files-found: error
-  draft:
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+  python-wheels:
     needs: [native, rest, regression, packages]
+    if: >-
+      always() && !cancelled() && (
+        (inputs.pypi_version == '' && needs.native.result == 'success' && needs.rest.result == 'success' &&
+         needs.regression.result == 'success' && needs.packages.result == 'success') ||
+        (github.event_name == 'workflow_dispatch' && inputs.draft_version == '' &&
+         inputs.pypi_version != '' && github.ref_type == 'tag' &&
+         github.ref_name == format('v{0}', inputs.pypi_version)))
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          path: artifacts
+        if: inputs.pypi_version == ''
+      - name: Retrieve the published release for the selected tag
+        if: inputs.pypi_version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease')" = false
+          gh release download "$GITHUB_REF_NAME" --dir artifacts/github/dist
+      - name: Verify the release and isolate the four tested wheels
+        shell: python
+        run: |
+          import os, pathlib, sys, tomllib
+          sys.path.insert(0, "scripts")
+          from release_assets import stage_python_wheels
+          version = tomllib.loads(pathlib.Path("Cargo.toml").read_text())["package"]["version"]
+          if os.environ["GITHUB_REF_TYPE"] == "tag" and os.environ["GITHUB_REF_NAME"] != "v" + version:
+              raise SystemExit("Tag must match the package version")
+          stage_python_wheels(pathlib.Path("artifacts"), version, pathlib.Path("python-dist"))
+      - name: Validate distribution metadata
+        run: |
+          python -m pip install "twine>=6,<7"
+          python -m twine check --strict python-dist/*.whl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-python-wheels
+          path: python-dist/*.whl
+          if-no-files-found: error
+  pypi:
+    needs: python-wheels
+    if: >-
+      always() && !cancelled() && needs.python-wheels.result == 'success' &&
+      github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' &&
+      inputs.pypi_version != '' && github.ref_name == format('v{0}', inputs.pypi_version)
+    runs-on: ubuntu-22.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/bulkcrawl/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-python-wheels
+          path: dist
+      - name: Publish Python wheels via the PyPI trusted publisher
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+  draft:
+    if: >-
+      (github.event_name == 'push' && github.ref_type == 'tag') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.draft_version != '')
+    needs: python-wheels
     runs-on: ubuntu-22.04
     permissions:
       contents: write
@@ -91,10 +192,10 @@ jobs:
         with:
           pattern: release-*
           path: artifacts
-      - name: Create a draft prerelease with verified archives
+      - name: Create a draft release with verified archives
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ inputs.draft_version && format('v{0}', inputs.draft_version) || github.ref_name }}
           RELEASE_REPOSITORY: ${{ github.repository }}
         shell: python
         run: |
@@ -105,5 +206,6 @@ jobs:
           version = tag.removeprefix('v')
           assets = verify_assets(pathlib.Path("artifacts"), version)
           files = list(map(str, assets))
-          notes = pathlib.Path('docs/alpha-notes.md')
-          subprocess.run(['gh', 'release', 'create', tag, '--repo', repo, '--verify-tag', '--draft', '--prerelease', '--title', 'Bulkcrawl ' + tag + ' alpha', '--notes-file', str(notes), *files], check=True)
+          target = ['--verify-tag'] if os.environ['GITHUB_REF_TYPE'] == 'tag' else ['--target', os.environ['GITHUB_SHA']]
+          subprocess.run(['gh', 'release', 'create', tag, '--repo', repo, *target, '--draft',
+                          '--title', 'Bulkcrawl ' + tag, '--notes-file', 'docs/release-notes.md', *files], check=True)

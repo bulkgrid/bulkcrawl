@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — alpha (unreleased)
+## 0.1.0
 
 - Install one SDK per language for native crawling, self-hosted REST and
   Bulkgrid Cloud. The clients now share the native package's entry point.
@@ -131,5 +131,5 @@
 - Standalone source export, native release archives, SHA-256 checksums, and
   install/browser validation in the release workflow.
 
-This is an alpha. See `docs/local.md` for limits and `docs/releases.md` for the
+See `docs/local.md` for limits and `docs/releases.md` for the
 release process and the distinction between local checks and CI target results.

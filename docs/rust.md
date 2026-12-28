@@ -1,6 +1,6 @@
 # Bulkcrawl for Rust
 
-Install the extracted alpha as a path dependency in your application. Keep
+Use `cargo add bulkcrawl` for a registry install. To use the release archive, keep
 the bundled core and Chromium driver alongside the library.
 
 ```sh

@@ -40,7 +40,7 @@ def pack_cli(root, executable, target, version, temp):
     shutil.copyfile(executable, stage / binary)
     if not windows:
         (stage / binary).chmod(0o755)
-    shutil.copyfile(root / "docs/alpha-notes.md", stage / "README.md")
+    shutil.copyfile(root / "docs/release-notes.md", stage / "README.md")
     for path in ["LICENSE", "THIRD_PARTY_NOTICES.md", "SECURITY.md",
                  "CHANGELOG.md", "docs/local.md", "docs/quickstart.md", "docs/rest.md", "docs/cloud.md"]:
         dest = stage / path
