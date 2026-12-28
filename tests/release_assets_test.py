@@ -1,11 +1,15 @@
 """Exercise the tag job locally without creating a GitHub release."""
+import io
+import json
 import sys
+import tarfile
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from registry import node_archive, rust_manifest
 from release_assets import stage_python_wheels, verify_assets
 from release_files import checksum
 
@@ -41,6 +45,42 @@ class ReleaseAssetsTest(unittest.TestCase):
         path.write_bytes(b"fixture")
         checksum(path)
         return path
+
+    def test_rust_registry_uses_single_crate(self):
+        manifest = rust_manifest(Path(__file__).resolve().parents[1])
+        self.assertEqual(manifest["package"]["publish"], ["crates-io"])
+        deps = manifest["dependencies"]
+        self.assertFalse(any("path" in dep for dep in deps.values()))
+        self.assertNotIn("bulkcrawl-core", deps)
+        self.assertNotIn("chromiumoxide", deps)
+        for key in ("chromiumoxide_cdp", "html5ever"):
+            self.assertTrue(deps[key]["optional"])
+            self.assertIn("dep:" + key, manifest["features"]["native"])
+            self.assertNotIn("dep:" + key, manifest["features"]["api"])
+
+    def test_node_archive_platform_and_paths(self):
+        path = self.root / "node.tgz"
+        package = {"name": "@bulkgrid/bulkcrawl", "version": "1.2.3", "scripts": {},
+                   "os": ["linux"], "cpu": ["x64"], "private": True}
+
+        def write(name):
+            with tarfile.open(path, "w:gz") as bundle:
+                for file, data in [("package.json", json.dumps(package).encode()),
+                                   ("bulkcrawl.node", b"native"), (name, b"source")]:
+                    info = tarfile.TarInfo("package/" + file)
+                    info.size = len(data)
+                    bundle.addfile(info, io.BytesIO(data))
+            checksum(path)
+
+        write("index.cjs")
+        _, files, binary = node_archive(path, "1.2.3", "linux-x64")
+        self.assertEqual(files, {"index.cjs": b"source"})
+        self.assertEqual(binary, b"native")
+        with self.assertRaisesRegex(ValueError, "metadata"):
+            node_archive(path, "1.2.3", "darwin-arm64")
+        write("../outside")
+        with self.assertRaisesRegex(ValueError, "member"):
+            node_archive(path, "1.2.3", "linux-x64")
 
     def test_complete(self):
         self.assertEqual(len(verify_assets(self.root, "1.2.3")), 28)

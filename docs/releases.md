@@ -110,7 +110,8 @@ browser tests on these native runners:
 | Windows x86-64 | Windows 2022 |
 
 These are configured targets; a target is verified only when its job passes.
-Chrome is installed separately for CI and its path is passed to the tests.
+CI uses the installed Chrome for Testing application on macOS and installs Chrome
+on Linux and Windows. The tests receive the executable path explicitly.
 Linux ARM64 and musl are not advertised for this release. macOS signing and
 notarization are not configured.
 
@@ -133,6 +134,40 @@ empty. This verifies the checksums of the published files and validates the
 four tested wheels without rebuilding them. Only the isolated publishing job
 receives identity token permission. It downloads the validated wheels without
 checking out or executing the repository code.
+
+## Rust and Node.js registries
+
+Use the GitHub release assets, including their checksum files. Only publish
+from a reviewed release. The working manifests are private to prevent an
+accidental upload of a single-platform build or a crate with path dependencies.
+
+The Rust archive includes the local core and the patched browser driver.
+The registry builder turns both into modules, checks the dependency versions
+against the lockfile and retains the license files. The Linux SDK job runs
+the generated crate's tests and verifies the Cargo package.
+
+```sh
+python -m pip install "tomli-w>=1.2,<2"
+cargo fetch --locked
+python scripts/registry.py rust /path/to/assets 0.1.0 dist/registry-rust
+cargo publish --locked --dry-run --manifest-path dist/registry-rust/Cargo.toml
+```
+
+For the first upload use `cargo login` with permission to publish a new
+`bulkcrawl` crate, then run the last command without `--dry-run`.
+
+The Release workflow assembles the four Node.js addons into one scoped npm
+package. It checks that all shared files match and installs the result without
+install scripts. Download the `verified-npm-package` artifact or rebuild it
+from the four platform archives with the following commands.
+
+```sh
+python scripts/registry.py node /path/to/assets 0.1.0 dist/registry-node
+npm publish ./dist/registry-node/bulkgrid-bulkcrawl-0.1.0.tgz --access public --dry-run
+```
+
+Sign in with an account that can publish under `@bulkgrid`. Verify the
+checksum and rerun the publish command without `--dry-run` when ready.
 
 Keep release claims tied to evidence. Deterministic fixtures verify behavior;
 small live samples are diagnostics. Neither establishes universal anti-bot

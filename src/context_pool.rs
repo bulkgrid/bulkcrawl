@@ -476,13 +476,13 @@ mod tests {
         }
     }
 
-    #[tokio::test]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     #[ignore = "requires a working Chrome executable"]
     async fn chrome_context_reset_and_discard() -> Result<()> {
         check_context_reset(None).await
     }
 
-    #[tokio::test]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     #[ignore = "requires a working Chrome executable"]
     async fn guarded_chrome_context_reset_and_discard() -> Result<()> {
         check_context_reset(Some(bulkcrawl_core::network::Policy::Local)).await
@@ -581,7 +581,8 @@ mod tests {
                 tokio::spawn(async move {
                     let mut request = [0; 4096];
                     let _ = socket.read(&mut request).await;
-                    let body = "<html><body><p>Context fixture</p></body></html>";
+                    // Avoid a background favicon request racing the storage reset.
+                    let body = r#"<html><head><link rel="icon" href="data:,"></head><body><p>Context fixture</p></body></html>"#;
                     let response = format!(
                         "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
                         body.len()

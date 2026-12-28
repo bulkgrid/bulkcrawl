@@ -57,7 +57,7 @@ class PublicSourceTests(unittest.TestCase):
                      "bindings/python/python/bulkcrawl/py.typed", "src/api.rs", "src/native.rs",
                      "tests/transport.rs", "tests/sdk-types.ts", "tests/node-client.cjs",
                      "tests/python_client.py", "scripts/sdk-check.py",
-                     "scripts/release_assets.py", "tests/release_assets_test.py"]:
+                     "scripts/release_assets.py", "scripts/registry.py", "tests/release_assets_test.py"]:
             self.assertIn(path, files)
         self.assertFalse(any(path.startswith("sdks/") for path in files))
         for doc in tree.rglob("*.md"):

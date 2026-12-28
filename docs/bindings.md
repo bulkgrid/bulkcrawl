@@ -7,8 +7,9 @@ The CLI and MCP server ship separately.
 
 ## Node.js
 
-Use Node.js 22.18 or later. Run `npm install ./<archive>.tgz` with the actual
-filename, then save this example as `scrape.mjs` and run `node scrape.mjs`.
+Use Node.js 22.18 or later. Run `npm install @bulkgrid/bulkcrawl` for the
+registry package or `npm install ./<archive>.tgz` for the platform archive.
+Save this example as `scrape.mjs` and run `node scrape.mjs`.
 
 ```js
 import { bulkcrawl } from '@bulkgrid/bulkcrawl';
@@ -24,8 +25,8 @@ try {
 
 ## Python
 
-Use CPython 3.10 or later. Install the wheel with
-`python -m pip install ./<archive>.whl` using the actual filename.
+Use CPython 3.10 or later. Run `python -m pip install bulkcrawl` or install
+a downloaded wheel with `python -m pip install ./<archive>.whl`.
 
 ```python
 import asyncio
