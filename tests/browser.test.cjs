@@ -79,7 +79,7 @@ test('captures the rendered DOM, final URL and main document status', async t =>
   const missing = await crawler.crawlUrl(base + '/missing', options);
   assert.equal(missing.success, false);
   assert.deepEqual(missing, { url: base + '/missing', success: false, data: null,
-    error: { code: 'CRAWL_ERROR', message: 'Failed to fetch page: HTTP 404' } });
+    error: { code: 'CRAWL_ERROR', message: 'Failed to fetch page: HTTP 404', statusCode: 404 } });
 
   const statusOnly = await crawler.crawlUrl(base + '/rendered', { ...options, formats: [] });
   assert.equal(statusOnly.success, true);

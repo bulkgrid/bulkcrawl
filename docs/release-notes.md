@@ -1,18 +1,15 @@
-# Bulkcrawl 0.2.1
+# Bulkcrawl 0.2.2
 
-## Short URLs in sitemap discovery
+## HTTP status codes on failed crawls
 
-Bulkcrawl now keeps short paths such as `/ai`, `/go`, `/uk`, `/v1` and `/x/y`
-when seeding from sitemaps, `llms.txt` and Common Crawl. The default filter
-still skips login pages, robots files and print URLs.
+When a page returns an ordinary HTTP error, Bulkcrawl now includes the
+numeric status in `error.statusCode` even when `data` is null. A missing
+page (404), a page marked gone (410) and a server error (500) can now be
+handled separately without parsing the error message.
 
-If you set `filterNonsenseUrls: false` to keep short paths, you can remove
-that setting after upgrading. The public network policy and explicit path
-filters still apply. No API changes are required.
-
-For the combined client and Linux deployment instructions, see the
-[0.2.0 release notes](https://github.com/bulkgrid/bulkcrawl/releases/tag/v0.2.0)
-and the [Next.js and Lambda setup](https://github.com/bulkgrid/bulkcrawl/blob/v0.2.1/docs/bindings.md#nextjs-on-vercel-and-aws-lambda).
+This applies to single, batch and streaming crawls. The existing
+`CRAWL_ERROR` code and message stay the same. Failures without an HTTP
+response omit the status. Access blocks keep their existing diagnostics.
 
 ## Overview
 

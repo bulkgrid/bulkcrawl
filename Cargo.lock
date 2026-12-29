@@ -390,7 +390,7 @@ dependencies = [
 
 [[package]]
 name = "bulkcrawl"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -418,7 +418,7 @@ dependencies = [
 
 [[package]]
 name = "bulkcrawl-core"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -453,7 +453,7 @@ dependencies = [
 
 [[package]]
 name = "bulkcrawl-local"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "bulkcrawl",
@@ -476,7 +476,7 @@ dependencies = [
 
 [[package]]
 name = "bulkcrawl-node"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "bulkcrawl",
  "napi",
@@ -487,7 +487,7 @@ dependencies = [
 
 [[package]]
 name = "bulkcrawl-python"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "bulkcrawl",
  "pyo3",

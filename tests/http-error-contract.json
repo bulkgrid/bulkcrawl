@@ -7,7 +7,8 @@
       "data": null,
       "error": {
         "message": "Failed to fetch page: HTTP 400",
-        "code": "CRAWL_ERROR"
+        "code": "CRAWL_ERROR",
+        "statusCode": 400
       }
     }
   },
@@ -19,7 +20,8 @@
       "data": null,
       "error": {
         "message": "Failed to fetch page: HTTP 404",
-        "code": "CRAWL_ERROR"
+        "code": "CRAWL_ERROR",
+        "statusCode": 404
       }
     }
   },
@@ -31,7 +33,8 @@
       "data": null,
       "error": {
         "message": "Failed to fetch page: HTTP 410",
-        "code": "CRAWL_ERROR"
+        "code": "CRAWL_ERROR",
+        "statusCode": 410
       }
     }
   },
@@ -43,7 +46,8 @@
       "data": null,
       "error": {
         "message": "Failed to fetch page: HTTP 500",
-        "code": "CRAWL_ERROR"
+        "code": "CRAWL_ERROR",
+        "statusCode": 500
       }
     }
   },
@@ -55,7 +59,8 @@
       "data": null,
       "error": {
         "message": "Failed to fetch page: HTTP 502",
-        "code": "CRAWL_ERROR"
+        "code": "CRAWL_ERROR",
+        "statusCode": 502
       }
     }
   },
@@ -67,7 +72,8 @@
       "data": null,
       "error": {
         "message": "Failed to fetch page: HTTP 504",
-        "code": "CRAWL_ERROR"
+        "code": "CRAWL_ERROR",
+        "statusCode": 504
       }
     }
   }

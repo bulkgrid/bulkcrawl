@@ -11,6 +11,8 @@ test('HTTP crawl outputs, redirects, failures, and batch streaming without Chrom
   if(req.url==='/slow')return setTimeout(()=>res.writeHead(200,{'content-type':'text/html'}).end('<p>Slow</p>'),300);
   if(req.url==='/redirect')return res.writeHead(302,{location:'/page'}).end();
   if(req.url==='/missing')return res.writeHead(404,{'content-type':'text/html'}).end('<html>Missing</html>');
+  if(req.url==='/gone')return res.writeHead(410,{'content-type':'text/html'}).end('Gone');
+  if(req.url==='/failure')return res.writeHead(500,{'content-type':'text/html'}).end('Temporary error');
   if(req.url==='/limited')return res.writeHead(429,{'content-type':'text/html','retry-after':'60'}).end('<html>Please enable JS and disable any ad blocker</html>');
   if(req.url==='/blocked')return res.writeHead(403,{'content-type':'text/html'}).end('<html>Access denied</html>');
   if(req.url==='/challenge')return res.writeHead(200,{'content-type':'text/html'}).end('<html>Please enable JS and disable any ad blocker</html>');
@@ -29,8 +31,13 @@ test('HTTP crawl outputs, redirects, failures, and batch streaming without Chrom
   assert.equal(r.data.redirectedUrl,base+'/page');
  }
  for(const path of ['/broken','/slow']){const r=await crawler.crawlUrl(base+path,{...options,timeout:80,httpOnly:false});assert.equal(r.success,false);assert.equal(r.error.code,'CRAWL_ERROR');// A GET on a reused socket can reconnect once if the peer closes it.
+  assert.equal(r.error.statusCode,undefined);
   assert.equal(counts.get(path),path==='/broken'?2:1);}
- const missing=await crawler.crawlUrl(base+'/missing',options);assert.equal(missing.success,false);assert.equal(missing.data,null);assert.equal(missing.error.code,'CRAWL_ERROR');
+ for(const [path,statusCode] of [['/missing',404],['/gone',410],['/failure',500]]) {
+  const result=await crawler.crawlUrl(base+path,options);
+  assert.deepEqual(result,{url:base+path,success:false,data:null,
+   error:{code:'CRAWL_ERROR',message:`Failed to fetch page: HTTP ${statusCode}`,statusCode}});
+ }
  for(const path of ['/limited','/blocked']){
   const r=await crawler.crawlUrl(base+path,{...options,httpOnly:false});assert.equal(r.success,false);assert.equal(r.error.code,'CRAWL_BLOCKED');assert.equal(r.data.fetchMode,'http');assert.equal(counts.get(path),1);
  }
@@ -40,6 +47,7 @@ test('HTTP crawl outputs, redirects, failures, and batch streaming without Chrom
  for(const stream of [false,true]) {
   const result=await crawler.crawlMany([base+'/page',base+'/missing'],{...options,stream,concurrency:2});const items=stream?await Array.fromAsync(result):result;
   assert.equal(items.length,2);assert.equal(items.filter(x=>x.success).length,1);assert.equal(items.find(x=>x.success).data.fetchMode,'http');
+  assert.equal(items.find(x=>!x.success).error.statusCode,404);
  }
  const defaults=await crawler.crawlUrl(base+'/page');assert.equal(defaults.data.fetchMode,'http');assert.ok(defaults.data.markdown);assert.equal(defaults.data.rawHtml,undefined);
 });

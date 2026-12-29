@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+- Preserve numeric `error.statusCode` for HTTP failures in single, batch
+  and streaming crawls. The page body stays omitted (`data: null`). Errors
+  without an HTTP response still omit the status.
+
 ## 0.2.1
 
 - Keep short paths such as `/ai`, `/go`, `/uk` and `/v1` during URL seeding

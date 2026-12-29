@@ -27,6 +27,12 @@ To follow links use `await client.crawl(url, { maxPages: 10, maxDepth: 2 })`.
 For URL discovery use `await client.map(url, { limit: 50 })`. The results
 contain `pages` and `links` respectively.
 
+For native HTTP errors, check `page.error?.statusCode` in Node.js or
+`(page.get("error") or {}).get("statusCode")` in Python. An ordinary HTTP
+failure returns `success: false` and `data: null`. A 404 or 410 can be
+handled separately from a 5xx response. A connection failure has no HTTP
+status. Check `error.code` for `CRAWL_BLOCKED` before handling a page as missing.
+
 ## Next.js on Vercel and AWS Lambda
 
 The same `@bulkgrid/bulkcrawl` package contains a Linux x64 addon targeting

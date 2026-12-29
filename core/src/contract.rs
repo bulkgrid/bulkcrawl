@@ -344,8 +344,8 @@ impl CrawlResult {
                         ),
                     };
                 }
-                // The public orchestrator discards ordinary HTTP failures, while
-                // access blocks retain diagnostics. Preserve that distinction.
+                // Ordinary HTTP failures expose the status without the page body.
+                // Access blocks also retain diagnostics for retry decisions.
                 let blocked = data.access_block.as_ref().filter(|block| block.is_blocked);
                 if status >= 400 || blocked.is_some() {
                     data.raw_html = None;
@@ -368,7 +368,7 @@ impl CrawlResult {
                     (status >= 400).then(|| CrawlError {
                         message: format!("Failed to fetch page: HTTP {status}"),
                         code: "CRAWL_ERROR",
-                        status_code: None,
+                        status_code: Some(status),
                     })
                 };
                 let discard = status >= 400 && blocked.is_none();
@@ -452,7 +452,7 @@ mod tests {
     }
 
     #[test]
-    fn public_http_errors_discard_worker_diagnostics() {
+    fn public_http_errors_keep_status_without_page_data() {
         let data = CrawlData {
             content: Default::default(),
             status: 404,
@@ -469,6 +469,15 @@ mod tests {
         assert!(value["data"].get("rawHtml").is_none());
         assert_eq!(value["data"], serde_json::Value::Null);
         assert_eq!(value["error"]["code"], "CRAWL_ERROR");
+        assert_eq!(value["error"]["statusCode"], 404);
+    }
+
+    #[test]
+    fn failures_without_an_http_response_omit_status() {
+        let result = CrawlResult::from_response("https://example.org/", Err("timeout".into()));
+        let value = serde_json::to_value(result).unwrap();
+        assert_eq!(value["success"], false);
+        assert!(value["data"].is_null());
         assert!(value["error"].get("statusCode").is_none());
     }
 
