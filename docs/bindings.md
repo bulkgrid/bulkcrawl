@@ -36,6 +36,9 @@ unsupported by this native build.
 
 For Next.js, let Node load the native module. Include the Linux binary in
 the traced files for the routes that use it. Adjust the route glob if needed.
+For a Linux x64 deployment, the exclusions keep the macOS and Windows
+binaries out of the server bundle. Omit the exclusions if you also deploy
+that build to macOS or Windows.
 
 ```js
 // next.config.mjs
@@ -43,6 +46,12 @@ export default {
   serverExternalPackages: ['@bulkgrid/bulkcrawl'],
   outputFileTracingIncludes: {
     '/api/*': ['./node_modules/@bulkgrid/bulkcrawl/native/linux-x64/bulkcrawl.node'],
+  },
+  outputFileTracingExcludes: {
+    '/*': [
+      './node_modules/@bulkgrid/bulkcrawl/native/darwin-*/**/*',
+      './node_modules/@bulkgrid/bulkcrawl/native/win32-*/**/*',
+    ],
   },
 };
 ```

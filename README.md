@@ -263,7 +263,8 @@ try {
 
 **Next.js on Vercel and AWS Lambda** — the Linux x64 addon targets glibc
 2.28 and later. Use the Node.js runtime. Sitemap seeding, mapping and
-HTTP-only crawling work without Chrome. See the [serverless setup](docs/bindings.md#nextjs-on-vercel-and-aws-lambda).
+HTTP-only crawling work without Chrome. The [serverless setup](docs/bindings.md#nextjs-on-vercel-and-aws-lambda)
+shows how to include only the Linux binary in your Next.js deployment.
 
 ### Python
 
