@@ -1,7 +1,7 @@
 {
   ".env.example": "d5736f1d4dc29295fb8c8ea7a8ad0768993aa080b02f25c9ae74d00e5e6186ab",
   ".gitattributes": "ae4ecb4775e21b71d2275f2c132d0d2aeeba5d42f859b7cb1fbfa561d120f82b",
-  ".github/workflows/release.yml": "df8ff31f7d132298b06716b2181fd8dedd8055d05ff30448e5b60ae7d0074fc5",
+  ".github/workflows/release.yml": "1224dd1ac1e4c87ad22e591ab0746f054dfb42a1bf774c4bce0ef082fa7874ac",
   ".github/workflows/unit-tests.yml": "cc18ee4ceff536aa7e8eeaca48caa3d2aa34f5abcd407a22147cf92987623f4a",
   ".gitignore": "7376489f914463e49835419715f2b964a3368da3ed4d72f543c2293b0338ea66",
   "CHANGELOG.md": "66109715a4af84ef4cfcc15e9e8aa5381366707b4cfd63639aa3db77b4148966",
@@ -854,7 +854,7 @@
   "local/src/requests.rs": "911af06f2fc90161c7dc8565b4e78a8031a02279ae7343be124c60b7aeb80f54",
   "local/src/rest.rs": "fe37310e0acd0d299bf409f6fc5c984b72e5424fa44767391be26f4cf120ec84",
   "local/tests/integration.py": "2de2baa3831017d2859901d1775624aec7a0f9dc748055a0794a51b76e50a2af",
-  "local/tests/rest.py": "c7915df30b426ec2664a4d1521483858a7f1b4e184fbf81739833876ef209170",
+  "local/tests/rest.py": "5537a8a034bae28cb968d96c40feb28341d062d9932160f4b9fcd5d0f481a40b",
   "scripts/license-audit.py": "188793f5b94c8f659a33293517ac59f7578df069fd3d732286fbe1f32e835403",
   "scripts/local-package-check.py": "b631a5f7ba7251623a7153907226b093435e19c93124dad1549c631c3a81ff61",
   "scripts/package-check.py": "10c721851bc212b057858765b53572b81b54098d22af5038bff59facee670c97",

@@ -125,6 +125,7 @@ jobs:
       - run: python scripts/package-check.py
       - run: python scripts/python-package-check.py
       - name: Install all three archives and exercise native, REST and simulated hosted jobs
+        timeout-minutes: 20
         env:
           BULKCRAWL_CHROME_EXECUTABLE: ${{ steps.mac-chrome.outputs.path || steps.chrome.outputs.chrome-path }}
         run: python scripts/sdk-check.py --browser

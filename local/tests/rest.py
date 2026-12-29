@@ -9,6 +9,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -117,27 +118,44 @@ class Fixture(http.server.BaseHTTPRequestHandler):
 
 @contextlib.contextmanager
 def serve(*args, key=KEY):
-    proc = subprocess.Popen(
-        [binary, "serve", "--bind", "127.0.0.1:0", *args],
-        env=env if key is None else dict(env, BULKCRAWL_API_KEY=key),
-        stderr=subprocess.PIPE,
-        text=True,
-    )
-    try:
-        banner = proc.stderr.readline()
-        assert "listening on http://127.0.0.1:" in banner, banner
-        yield banner.strip().split()[-1]
-    finally:
-        proc.terminate()
+    # A browser child can retain an inherited pipe after the server exits.
+    # Read a regular file so log inspection never has to wait for pipe EOF.
+    with tempfile.TemporaryDirectory(prefix="bulkcrawl-rest-") as work:
+        log = Path(work) / "server.log"
+        with log.open("wb") as stream:
+            proc = subprocess.Popen(
+                [binary, "serve", "--bind", "127.0.0.1:0", *args],
+                env=env if key is None else dict(env, BULKCRAWL_API_KEY=key),
+                stderr=stream,
+            )
         try:
-            status = proc.wait(timeout=15)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            proc.wait()
-            raise
-        assert KEY not in proc.stderr.read()
-        if os.name != "nt":
-            assert status == 0, status
+            deadline = time.monotonic() + 15
+            while True:
+                banner, newline, _ = log.read_bytes().partition(b"\n")
+                if newline or proc.poll() is not None:
+                    break
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("REST server did not announce its address")
+                time.sleep(0.02)
+            assert b"listening on http://127.0.0.1:" in banner, "Missing REST server address"
+            yield banner.decode().strip().split()[-1]
+        finally:
+            try:
+                if os.name == "nt" and proc.poll() is None:
+                    # TerminateProcess alone leaves the test server's Chrome
+                    # children running. Only stop this fixture's process tree.
+                    subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                                   check=True, timeout=15, stdout=subprocess.DEVNULL)
+                else:
+                    proc.terminate()
+                status = proc.wait(timeout=15)
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait(timeout=5)
+            assert KEY.encode() not in log.read_bytes()
+            if os.name != "nt":
+                assert status == 0, status
 
 
 def call(base, path, body=None, *, status=200, key=KEY, headers=None, method=None, chunked=False):
