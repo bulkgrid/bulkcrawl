@@ -64,7 +64,7 @@ or resolve ownership questions for contributors.
 New commits cancel older automatic runs on the same branch or pull request.
 These checks run on Linux without building distribution archives.
 
-`release.yml` runs on version tags and manual dispatch. The release build
+`release.yml` runs on version tags, published releases and manual dispatch. The release build
 uses one job per platform for the CLI and the three SDKs. Each job tests
 the extracted archives, including native crawling, REST and simulated hosted
 jobs. The Linux job also validates the API schema, optional CLI features
@@ -111,27 +111,47 @@ on Linux and Windows. The tests receive the executable path explicitly.
 Linux ARM64 and musl are not advertised for this release. macOS signing and
 notarization are not configured.
 
-Run `release.yml` with both inputs empty to validate without publishing.
+Run `release.yml` with both version fields empty to validate without publishing.
 To prepare a regular GitHub release, run it on `main` with `draft_version`
 set to the exact package version, e.g. `0.1.0`. After the checks pass,
 the workflow creates a draft targeting the tested commit. Pushing a version
 tag directly also prepares a draft. Use one method per release. Review
 the assets and [release notes](release-notes.md) before publishing the draft.
 
-## PyPI trusted publishing
+## Automatic SDK publishing
 
-Configure the [pending PyPI publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
-with project `bulkcrawl`, owner `bulkgrid`, repository `bulkcrawl`, workflow
-`release.yml` and environment `pypi`. Restrict this environment to release tags.
+Publish the reviewed draft as a regular GitHub release. The Release workflow
+then downloads the 14 archives and their checksums, validates them and publishes
+the three SDKs. Drafts, prereleases, tag pushes and branch pushes cannot trigger
+registry uploads on their own. When publishing the draft also creates its tag,
+the tag workflow skips the duplicate build.
 
-After publishing the GitHub release, select its tag in the Release workflow.
-Enter `0.1.0` in `pypi_version` for tag `v0.1.0` and leave `draft_version`
-empty. This verifies the checksums of the published files and validates the
-four tested wheels without rebuilding them. Only the isolated publishing job
-receives identity token permission. It downloads the validated wheels without
-checking out or executing the repository code.
+Each publisher gets a separate GitHub environment and uses the verified
+artifacts without checking out the repository. Only these jobs can request
+identity tokens. Restrict each environment to version tags and `main` for retries.
+Configure the following trusted publishers for repository `bulkgrid/bulkcrawl`
+and workflow file `release.yml`.
 
-## Rust and Node.js registries
+| Registry | Package | GitHub environment | First release |
+| --- | --- | --- | --- |
+| [PyPI](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) | `bulkcrawl` | `pypi` | Configure a pending publisher before uploading the four wheels. |
+| [npm](https://docs.npmjs.com/trusted-publishers/) | `@bulkgrid/bulkcrawl` | `npm` | Grant the workflow publish access in the package settings. Complete its first trusted upload within two days of setup. |
+| [crates.io](https://crates.io/docs/trusted-publishing) | `bulkcrawl` | `crates` | Use a short-lived token with permission to publish new crates for the first upload. |
+
+For a new crate, store the token as the `CARGO_REGISTRY_TOKEN` secret in
+the `crates` environment. After the first upload, add the trusted publisher
+in the crate's settings, remove the secret and revoke the token. All subsequent
+uploads use the [Rust authentication action](https://github.com/rust-lang/crates-io-auth-action)
+even if the original secret is still present.
+
+To retry a failed upload, run **Release** on the matching tag or on `main`
+while its package version still matches. Leave `draft_version` empty, enter
+the version without `v` in `publish_version` and select `crates`, `npm`, `pypi`
+or `all` in `registry`. The workflow requires a public regular release with
+that version. It skips matching uploads and stops on conflicting checksums.
+A partially uploaded set of matching Python wheels can be resumed.
+
+## Local Rust and Node.js package checks
 
 Use the GitHub release assets, including their checksum files. Only publish
 from a reviewed release. The working manifests are private to prevent an
@@ -149,9 +169,6 @@ python scripts/registry.py rust /path/to/assets 0.1.0 dist/registry-rust
 cargo publish --locked --dry-run --manifest-path dist/registry-rust/Cargo.toml
 ```
 
-For the first upload use `cargo login` with permission to publish a new
-`bulkcrawl` crate, then run the last command without `--dry-run`.
-
 The Release workflow assembles the four Node.js addons into one scoped npm
 package. It checks that all shared files match and installs the result without
 install scripts. Download the `verified-npm-package` artifact or rebuild it
@@ -161,9 +178,6 @@ from the four platform archives with the following commands.
 python scripts/registry.py node /path/to/assets 0.1.0 dist/registry-node
 npm publish ./dist/registry-node/bulkgrid-bulkcrawl-0.1.0.tgz --access public --dry-run
 ```
-
-Sign in with an account that can publish under `@bulkgrid`. Verify the
-checksum and rerun the publish command without `--dry-run` when ready.
 
 Keep release claims tied to evidence. Deterministic fixtures verify behavior;
 small live samples are diagnostics. Neither establishes universal anti-bot

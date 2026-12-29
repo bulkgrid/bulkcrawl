@@ -55,7 +55,7 @@ PATTERNS = [
     "tests/*-contract.json", "tests/certificates/expected.json", "tests/http-crawl.test.cjs",
     "tests/bindings.test.cjs", "tests/browser.test.cjs", "tests/http.test.cjs",
     "tests/public_source_test.py", "scripts/release_files.py",
-    "tests/release_assets_test.py", "scripts/release_assets.py", "scripts/registry.py",
+    "tests/release_assets_test.py", "scripts/release_assets.py", "scripts/registry.py", "scripts/publishing.py",
     "scripts/public-source.py", "scripts/local-package-check.py", "scripts/license-audit.py",
     "scripts/package-check.py", "scripts/python-package-check.py", "scripts/package_smoke.py",
     "scripts/sdk-check.py", "docs/rust.md",

@@ -3,15 +3,22 @@ on:
   workflow_dispatch:
     inputs:
       draft_version:
-        description: 'On main, enter the version without v to prepare a draft. Leave both inputs empty to verify only.'
+        description: 'On main, prepare a draft for this version without v. Leave both versions empty to verify only.'
         type: string
         required: false
         default: ''
-      pypi_version:
-        description: 'Publish the verified wheels from an existing public release. Run on its tag and enter the version without v.'
+      publish_version:
+        description: 'Retry a published regular release from main or its tag. Enter the exact version without v.'
         type: string
         required: false
         default: ''
+      registry:
+        description: 'Registry for a publish retry'
+        type: choice
+        options: [all, crates, npm, pypi]
+        default: all
+  release:
+    types: [published]
   push:
     tags: ['v*']
 permissions:
@@ -21,8 +28,24 @@ env:
   CARGO_PROFILE_DEV_DEBUG: '0'
   CARGO_INCREMENTAL: '0'
 jobs:
+  plan:
+    if: github.event_name != 'release' || (!github.event.release.prerelease && !github.event.release.draft)
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      version: ${{ steps.plan.outputs.version }}
+      registry: ${{ steps.plan.outputs.registry }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publishing.py
   packages:
-    if: inputs.pypi_version == ''
+    needs: plan
+    if: needs.plan.outputs.mode == 'verify' || needs.plan.outputs.mode == 'draft'
     strategy:
       fail-fast: false
       matrix:
@@ -74,19 +97,6 @@ jobs:
       - name: Export standalone source
         working-directory: .
         run: python checkout/scripts/public-source.py --output release-source
-      - name: Verify tag and package version
-        working-directory: .
-        env:
-          DRAFT_VERSION: ${{ inputs.draft_version }}
-        shell: python
-        run: |
-          import os, pathlib, tomllib
-          version = tomllib.loads(pathlib.Path('release-source/local/Cargo.toml').read_text())['package']['version']
-          if os.environ.get('GITHUB_REF_TYPE') == 'tag':
-              assert os.environ['GITHUB_REF_NAME'] == 'v' + version, 'Tag must match the package version'
-          if os.environ.get('DRAFT_VERSION'):
-              if os.environ['GITHUB_REF'] != 'refs/heads/main' or os.environ['DRAFT_VERSION'] != version:
-                  raise SystemExit('A manual draft requires main and the exact package version')
       - run: python tests/public_source_test.py
       - run: python tests/release_assets_test.py
       - run: cargo fmt --all -- --check
@@ -157,14 +167,19 @@ jobs:
             release-source/reports/sdk-check.json
             release-source/reports/*license*.json
   verify-assets:
-    needs: packages
+    needs: [plan, packages]
     if: >-
-      always() && !cancelled() && (
-        (inputs.pypi_version == '' && needs.packages.result == 'success') ||
-        (github.event_name == 'workflow_dispatch' && inputs.draft_version == '' &&
-         inputs.pypi_version != '' && github.ref_type == 'tag' &&
-         github.ref_name == format('v{0}', inputs.pypi_version)))
+      !cancelled() && needs.plan.result == 'success' &&
+      (needs.packages.result == 'success' || needs.plan.outputs.mode == 'publish')
     runs-on: ubuntu-22.04
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      REGISTRY: ${{ needs.plan.outputs.registry }}
+      MODE: ${{ needs.plan.outputs.mode }}
+    outputs:
+      npm: ${{ steps.status.outputs.npm }}
+      pypi: ${{ steps.status.outputs.pypi }}
+      crates: ${{ steps.status.outputs.crates }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -173,67 +188,90 @@ jobs:
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: env.MODE != 'publish'
         with:
           pattern: release-*
           path: artifacts
-        if: inputs.pypi_version == ''
-      - name: Retrieve the published release for the selected tag
-        if: inputs.pypi_version != ''
+      - name: Retrieve the public release without rebuilding its binaries
+        if: env.MODE == 'publish'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
-          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease')" = false
-          gh release download "$GITHUB_REF_NAME" --dir artifacts/github/dist
-      - name: Verify the release and isolate the four tested wheels
+        run: gh release download "v$VERSION" --dir artifacts/github/dist
+      - name: Verify all checksums and isolate the four tested wheels
         shell: python
         run: |
-          import os, pathlib, sys, tomllib
+          import os, pathlib, sys
           sys.path.insert(0, "scripts")
           from release_assets import stage_python_wheels
-          version = tomllib.loads(pathlib.Path("Cargo.toml").read_text())["package"]["version"]
-          if os.environ["GITHUB_REF_TYPE"] == "tag" and os.environ["GITHUB_REF_NAME"] != "v" + version:
-              raise SystemExit("Tag must match the package version")
-          stage_python_wheels(pathlib.Path("artifacts"), version, pathlib.Path("python-dist"))
+          stage_python_wheels(pathlib.Path("artifacts"), os.environ["VERSION"], pathlib.Path("python-dist"))
       - uses: actions/setup-node@v4
-        if: inputs.pypi_version == ''
+        if: env.MODE != 'publish' || env.REGISTRY == 'all' || env.REGISTRY == 'npm'
         with:
           node-version: 22
       - name: Assemble and install the single npm package
-        if: inputs.pypi_version == ''
+        if: env.MODE != 'publish' || env.REGISTRY == 'all' || env.REGISTRY == 'npm'
         shell: python
         run: |
-          import pathlib, shutil, sys, tomllib
+          import os, pathlib, shutil, sys
           sys.path.insert(0, "scripts")
           from registry import stage_node
-          version = tomllib.loads(pathlib.Path("Cargo.toml").read_text())["package"]["version"]
           archives = pathlib.Path("node-input")
           archives.mkdir()
           for path in pathlib.Path("artifacts").glob("*/dist/*.tgz*"):
               shutil.copyfile(path, archives / path.name)
-          stage_node(archives, version, pathlib.Path("node-dist"))
+          stage_node(archives, os.environ["VERSION"], pathlib.Path("node-dist"))
+      - name: Validate distribution metadata
+        if: env.MODE != 'publish' || env.REGISTRY == 'all' || env.REGISTRY == 'pypi'
+        run: |
+          python -m pip install "twine>=6,<7"
+          python -m twine check --strict python-dist/*.whl
+      - name: Verify the single Rust crate before obtaining credentials
+        if: env.MODE == 'publish' && (env.REGISTRY == 'all' || env.REGISTRY == 'crates')
+        run: |
+          python -m pip install "tomli-w>=1.2,<2"
+          cargo fetch --locked
+          python scripts/registry.py rust artifacts/github/dist "$VERSION" "$RUNNER_TEMP/rust-dist"
+          cargo package --locked --manifest-path "$RUNNER_TEMP/rust-dist/Cargo.toml" --target-dir "$RUNNER_TEMP/build"
+      - name: Check existing versions and reject mismatched files
+        if: env.MODE == 'publish'
+        id: status
+        shell: python
+        run: |
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from publishing import check_registry
+          folders = {"npm": Path("node-dist"), "pypi": Path("python-dist"),
+                     "crates": Path(os.environ["RUNNER_TEMP"]) / "build/package"}
+          for name, folder in folders.items():
+              if os.environ["REGISTRY"] in ("all", name):
+                  state = check_registry(name, os.environ["VERSION"], folder)
+                  print(f"{name}: {state}")
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                      print(f"{name}={state}", file=output)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: inputs.pypi_version == ''
+        if: env.MODE != 'publish' || steps.status.outputs.npm == 'publish'
         with:
           name: verified-npm-package
           path: node-dist/*
           if-no-files-found: error
-      - name: Validate distribution metadata
-        run: |
-          python -m pip install "twine>=6,<7"
-          python -m twine check --strict python-dist/*.whl
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.MODE != 'publish' || steps.status.outputs.pypi == 'publish'
         with:
           name: verified-python-wheels
           path: python-dist/*.whl
           if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.status.outputs.crates == 'first' || steps.status.outputs.crates == 'publish'
+        with:
+          name: verified-rust-package
+          path: ${{ runner.temp }}/rust-dist/
+          if-no-files-found: error
   pypi:
     needs: verify-assets
     if: >-
-      always() && !cancelled() && needs.verify-assets.result == 'success' &&
-      github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' &&
-      inputs.pypi_version != '' && github.ref_name == format('v{0}', inputs.pypi_version)
+      !cancelled() && needs.verify-assets.result == 'success' &&
+      needs.verify-assets.outputs.pypi == 'publish'
     runs-on: ubuntu-22.04
     environment:
       name: pypi
@@ -247,11 +285,65 @@ jobs:
           path: dist
       - name: Publish Python wheels via the PyPI trusted publisher
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-  draft:
-    if: >-
-      (github.event_name == 'push' && github.ref_type == 'tag') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.draft_version != '')
+        with:
+          skip-existing: true
+  npm:
     needs: verify-assets
+    if: >-
+      !cancelled() && needs.verify-assets.result == 'success' &&
+      needs.verify-assets.outputs.npm == 'publish'
+    runs-on: ubuntu-22.04
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@bulkgrid/bulkcrawl
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-npm-package
+          path: dist
+      - name: Publish the combined package with npm trusted publishing
+        run: |
+          cd dist
+          sha256sum --check ./*.tgz.sha256
+          npm publish ./*.tgz --ignore-scripts --access public --registry=https://registry.npmjs.org
+  crates:
+    needs: verify-assets
+    if: >-
+      !cancelled() && needs.verify-assets.result == 'success' &&
+      (needs.verify-assets.outputs.crates == 'first' || needs.verify-assets.outputs.crates == 'publish')
+    runs-on: ubuntu-22.04
+    environment:
+      name: crates
+      url: https://crates.io/crates/bulkcrawl
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-rust-package
+          path: crate
+      - name: Obtain a short-lived crates.io token for an existing crate
+        if: needs.verify-assets.outputs.crates == 'publish'
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
+        id: auth
+      - name: Publish the verified crate without executing build scripts again
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ needs.verify-assets.outputs.crates == 'first' && secrets.CARGO_REGISTRY_TOKEN || steps.auth.outputs.token }}
+        run: |
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo "::error::Creating a new crate requires CARGO_REGISTRY_TOKEN in the crates environment."
+            exit 1
+          fi
+          cargo publish --locked --no-verify --registry crates-io --manifest-path crate/Cargo.toml
+  draft:
+    needs: [plan, verify-assets]
+    if: needs.plan.outputs.mode == 'draft'
     runs-on: ubuntu-22.04
     permissions:
       contents: write

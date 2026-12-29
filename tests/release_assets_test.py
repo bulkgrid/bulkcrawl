@@ -1,4 +1,6 @@
 """Exercise the tag job locally without creating a GitHub release."""
+import base64
+import hashlib
 import io
 import json
 import os
@@ -11,9 +13,82 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from registry import node_archive, rust_manifest
+from publishing import check_registry, plan
+from registry import REPO, node_archive, rust_manifest
 from release_assets import stage_python_wheels, verify_assets
 from release_files import checksum, pack_cli
+
+
+class PublishingTest(unittest.TestCase):
+    tag = "refs/tags/v1.2.3"
+    main = "refs/heads/main"
+    release = {"tag_name": "v1.2.3", "prerelease": False, "draft": False, "published_at": "2026-01-01"}
+
+    def operation(self, event, ref, release=None, **inputs):
+        return plan(event, ref, "1.2.3", inputs, lambda tag: release)
+
+    def test_builds_and_tags_cannot_authorize_uploads(self):
+        self.assertEqual(self.operation("workflow_dispatch", self.main), "verify")
+        self.assertEqual(self.operation("workflow_dispatch", self.main, draft_version="1.2.3"), "draft")
+        self.assertEqual(self.operation("push", self.tag), "draft")
+        self.assertEqual(self.operation("push", self.tag, self.release), "skip")
+        self.assertEqual(self.operation("release", self.tag, self.release), "publish")
+        for ref in (self.main, "refs/tags/v1.2.4", "refs/tags/v1.2.3-rc1"):
+            with self.assertRaises(ValueError):
+                self.operation("release", ref, self.release)
+
+    def test_publishing_requires_matching_public_stable_release(self):
+        for release in (None, dict(self.release, tag_name="v1.2.4"), dict(self.release, draft=True),
+                        dict(self.release, prerelease=True), dict(self.release, published_at=None)):
+            with self.assertRaises(ValueError):
+                self.operation("release", self.tag, release)
+            with self.assertRaises(ValueError):
+                self.operation("workflow_dispatch", self.main, release, publish_version="1.2.3")
+
+    def test_manual_retry_requires_exact_version_and_ref(self):
+        def retry(ref, version="1.2.3", **kwargs):
+            return self.operation("workflow_dispatch", ref, self.release, publish_version=version, **kwargs)
+        for ref in (self.main, self.tag):
+            self.assertEqual(retry(ref), "publish")
+        for ref in ("refs/heads/feature", "refs/tags/v1.2.4"):
+            with self.assertRaises(ValueError):
+                retry(ref)
+        with self.assertRaises(ValueError):
+            retry(self.main, draft_version="1.2.3")
+        with self.assertRaises(ValueError):
+            retry(self.main, "1.2.4")
+
+    def test_registry_retries_check_file_identity(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            digest = hashlib.sha256(b"package").hexdigest()
+            integrity = "sha512-" + base64.b64encode(hashlib.sha512(b"package").digest()).decode()
+            cases = {
+                "npm": ("bulkgrid-bulkcrawl-1.2.3.tgz",
+                        {"versions": {"1.2.3": {"dist": {"integrity": integrity}}}}),
+                "pypi": ("sdk.whl", {"urls": [{"filename": "sdk.whl", "digests": {"sha256": digest}}]}),
+                "crates": ("bulkcrawl-1.2.3.crate", {"crate": {"repository": REPO},
+                           "versions": [{"num": "1.2.3", "checksum": digest, "yanked": False}]}),
+            }
+            for name, (file, metadata) in cases.items():
+                with self.subTest(registry=name):
+                    self.assertEqual(check_registry(name, "1.2.3", root, lambda url: None),
+                                     "first" if name == "crates" else "publish")
+                    (root / file).write_bytes(b"package")
+                    self.assertEqual(check_registry(name, "1.2.3", root, lambda url: metadata), "skip")
+                    (root / file).write_bytes(b"different")
+                    with self.assertRaises(ValueError):
+                        check_registry(name, "1.2.3", root, lambda url: metadata)
+
+    def test_new_versions_use_trust_and_registry_errors_propagate(self):
+        existing = {"crate": {"repository": REPO}, "versions": [{"num": "1.2.2"}]}
+        self.assertEqual(check_registry("crates", "1.2.3", None, lambda url: existing), "publish")
+        placeholder = {"versions": {"0.0.0-stage": {}}}
+        self.assertEqual(check_registry("npm", "1.2.3", None, lambda url: placeholder), "publish")
+        def offline(url):
+            raise TimeoutError
+        with self.assertRaises(TimeoutError):
+            check_registry("crates", "1.2.3", None, offline)
 
 
 class ReleaseAssetsTest(unittest.TestCase):
