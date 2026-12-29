@@ -11,6 +11,8 @@ async function main() {
   const local = new BulkCrawl({ networkPolicy: 'local', webCrawler: { httpOnly: true } });
   const guarded = new BulkCrawl({ networkPolicy: 'public', webCrawler: { httpOnly: true } });
   const requests = [];
+  const pages = ['/article', '/ai', '/go', '/uk', '/v1', '/a', '/x/y'];
+  const entries = [...pages, '/login', '/robots.txt', '/ai?print=1'];
   let origin;
   const server = createServer((req, res) => {
     requests.push(req.url);
@@ -19,7 +21,8 @@ async function main() {
       return res.end('<sitemapindex><sitemap><loc>' + origin + '/part.xml</loc></sitemap></sitemapindex>');
     }
     if (req.url === '/part.xml') {
-      return res.end('<urlset><url><loc>' + origin + '/article</loc></url></urlset>');
+      const urls = entries.map(path => `<url><loc>${origin}${path}</loc></url>`).join('');
+      return res.end(`<urlset>${urls}</urlset>`);
     }
     if (req.url === '/article') {
       res.setHeader('content-type', 'text/html');
@@ -31,10 +34,12 @@ async function main() {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   origin = 'http://127.0.0.1:' + server.address().port;
-  const seed = { sources: ['sitemap'], filterNonsenseUrls: false, respectRobots: false };
+  const seed = { sources: ['sitemap'], respectRobots: false };
   try {
     const urls = await local.seedUrls(origin, seed);
-    assert.deepEqual(urls.map(item => item.url), [origin + '/article']);
+    assert.deepEqual(urls.map(item => item.url), pages.map(path => origin + path));
+    const unfiltered = await local.seedUrls(origin, { ...seed, filterNonsenseUrls: false });
+    assert.deepEqual(unfiltered.map(item => item.url), entries.map(path => origin + path));
     const page = await local.scrape(urls[0].url, { httpOnly: true });
     assert.equal(page.data?.fetchMode, 'http', JSON.stringify(page.error));
     assert.match(page.data.markdown.content, /Inventory/);

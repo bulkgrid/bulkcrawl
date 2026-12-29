@@ -458,11 +458,6 @@
   },
   {
     "kind": "nonsense",
-    "url": "https://example.com/a",
-    "expected": true
-  },
-  {
-    "kind": "nonsense",
     "url": "https://example.com/news",
     "expected": false
   },

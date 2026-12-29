@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Keep short paths such as `/ai`, `/go`, `/uk` and `/v1` during URL seeding
+  with the default filters enabled.
+
 ## 0.2.0
 
 - Target glibc 2.28 for the Linux x64 npm addon and expose its path to

@@ -158,7 +158,6 @@ fn nonsense(input: &str) -> bool {
         return false;
     };
     let path = url.path().to_lowercase();
-    let lower = input.to_lowercase();
     if [
         "robots.txt",
         "sitemap.xml",
@@ -209,14 +208,10 @@ fn nonsense(input: &str) -> bool {
     {
         return true;
     }
-    if ["?print=", "&print=", "/print/", "_print."]
+    let lower = input.to_lowercase();
+    ["?print=", "&print=", "/print/", "_print."]
         .iter()
         .any(|s| lower.contains(s))
-    {
-        return true;
-    }
-    path.replace('/', "").encode_utf16().count() < 3
-        && !["/", "/en", "/de", "/fr", "/es", "/it"].contains(&path.as_str())
 }
 pub fn llms_urls(content: &str, base: &str, limit: usize) -> Vec<String> {
     let mut found = vec![];
@@ -1080,6 +1075,13 @@ fn url_score(query: &str, input: &str) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn short_paths_are_valid_seeds() {
+        for path in ["/a", "/7", "/ai", "/go", "/uk", "/v1", "/x/y", "/q?id=2"] {
+            assert!(!nonsense(&format!("https://example.org{path}")), "{path}");
+        }
+    }
 
     #[test]
     fn public_policy_covers_probes_sitemaps_and_result_checks() {
