@@ -120,23 +120,27 @@ class Fixture(http.server.BaseHTTPRequestHandler):
 def serve(*args, key=KEY):
     # A browser child can retain an inherited pipe after the server exits.
     # Read a regular file so log inspection never has to wait for pipe EOF.
-    with tempfile.TemporaryDirectory(prefix="bulkcrawl-rest-") as work:
-        log = Path(work) / "server.log"
-        with log.open("wb") as stream:
-            proc = subprocess.Popen(
-                [binary, "serve", "--bind", "127.0.0.1:0", *args],
-                env=env if key is None else dict(env, BULKCRAWL_API_KEY=key),
-                stderr=stream,
-            )
+    # On Windows the OS removes this file when the last inherited handle
+    # closes, even if a browser helper is still exiting after the server.
+    with tempfile.TemporaryFile(prefix="bulkcrawl-rest-", buffering=0) as log:
+        proc = subprocess.Popen(
+            [binary, "serve", "--bind", "127.0.0.1:0", *args],
+            env=env if key is None else dict(env, BULKCRAWL_API_KEY=key),
+            stderr=log,
+        )
         try:
             deadline = time.monotonic() + 15
+            banner = b""
             while True:
-                banner, newline, _ = log.read_bytes().partition(b"\n")
-                if newline or proc.poll() is not None:
+                if os.fstat(log.fileno()).st_size > len(banner):
+                    log.seek(0)
+                    banner = log.read()
+                if b"\n" in banner or proc.poll() is not None:
                     break
                 if time.monotonic() >= deadline:
                     raise TimeoutError("REST server did not announce its address")
                 time.sleep(0.02)
+            banner = banner.partition(b"\n")[0]
             assert b"listening on http://127.0.0.1:" in banner, "Missing REST server address"
             yield banner.decode().strip().split()[-1]
         finally:
@@ -153,7 +157,8 @@ def serve(*args, key=KEY):
                 if proc.poll() is None:
                     proc.kill()
                     proc.wait(timeout=5)
-            assert KEY.encode() not in log.read_bytes()
+            log.seek(0)
+            assert KEY.encode() not in log.read()
             if os.name != "nt":
                 assert status == 0, status
 
