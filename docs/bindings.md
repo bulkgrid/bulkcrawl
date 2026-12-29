@@ -34,6 +34,11 @@ glibc 2.28 or newer, including Amazon Linux 2023. Choose x86-64 for Lambda.
 Use Node.js 22.18+ on the server. Edge runtimes, Linux arm64 and musl are
 unsupported by this native build.
 
+Minimal Linux images need a system CA certificate bundle for the native
+HTTP client, including during sitemap discovery. On Debian slim, install
+`ca-certificates` in the runtime image. The AWS Lambda Node.js 22 base
+image already includes the certificates.
+
 For Next.js, let Node load the native module. Include the Linux binary in
 the traced files for the routes that use it. Adjust the route glob if needed.
 For a Linux x64 deployment, the exclusions keep the macOS and Windows
