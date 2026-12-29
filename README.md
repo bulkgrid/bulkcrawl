@@ -148,7 +148,7 @@ Starting from **one URL**, Bulkcrawl discovered **100,000 unique pages** and
 streamed **340 MB of Markdown** at **78,346 pages per second**. Both Rust
 libraries fetched and returned every page exactly once in all ten rounds.
 
-| 100,000 local HTTP pages | Links only | Links + Markdown |
+| 100,000 HTTP pages | Links only | Links + Markdown |
 | --- | ---: | ---: |
 | **Bulkcrawl** | **1.044 s** | **1.276 s** |
 | Spider 2.54.10 | 1.261 s | 1.977 s |
