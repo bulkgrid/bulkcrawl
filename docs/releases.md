@@ -113,7 +113,7 @@ notarization are not configured.
 
 Run `release.yml` with both version fields empty to validate without publishing.
 To prepare a regular GitHub release, run it on `main` with `draft_version`
-set to the exact package version, e.g. `0.1.1`. After the checks pass,
+set to the exact package version, e.g. `0.2.0`. After the checks pass,
 the workflow creates a draft targeting the tested commit. Pushing a version
 tag directly also prepares a draft. Use one method per release. Review
 the assets and [release notes](release-notes.md) before publishing the draft.
@@ -165,9 +165,23 @@ the generated crate's tests and verifies the Cargo package.
 ```sh
 python -m pip install "tomli-w>=1.2,<2"
 cargo fetch --locked
-python scripts/registry.py rust /path/to/assets 0.1.1 dist/registry-rust
+python scripts/registry.py rust /path/to/assets 0.2.0 dist/registry-rust
 cargo publish --locked --dry-run --manifest-path dist/registry-rust/Cargo.toml
 ```
+
+For Linux x64 the npm addon targets glibc 2.28 with Zig and ThinLTO.
+To reproduce the release build on an x86-64 Linux host with Rust and
+binutils, run
+
+```sh
+python -m pip install cargo-zigbuild==0.20.1 ziglang==0.14.1
+npm --prefix bindings/node run build -- --linux-x64
+python scripts/check-linux-node.py bindings/node/bulkcrawl.node
+```
+
+The release workflow checks the highest glibc version imported by the
+binary, then exercises the installed npm package without Chrome in the
+AWS Lambda Node.js 22 image. These checks cover the Node.js addon only.
 
 The Release workflow assembles the four Node.js addons into one scoped npm
 package. It checks that all shared files match and installs the result without
@@ -175,8 +189,8 @@ install scripts. Download the `verified-npm-package` artifact or rebuild it
 from the four platform archives with the following commands.
 
 ```sh
-python scripts/registry.py node /path/to/assets 0.1.1 dist/registry-node
-npm publish ./dist/registry-node/bulkgrid-bulkcrawl-0.1.1.tgz --access public --dry-run
+python scripts/registry.py node /path/to/assets 0.2.0 dist/registry-node
+npm publish ./dist/registry-node/bulkgrid-bulkcrawl-0.2.0.tgz --access public --dry-run
 ```
 
 Keep release claims tied to evidence. Deterministic fixtures verify behavior;

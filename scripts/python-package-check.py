@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory(prefix='bulkcrawl-wheel-') as folder:
     subprocess.run([str(python),'-m','pip','install','--disable-pip-version-check',str(archives[0])],cwd=stage,check=True)
     subprocess.run([str(python),'-I','-c','''
 import asyncio, sys
-from bulkcrawl import SelfHosted, AsyncSelfHosted, BulkcrawlCloud, AsyncBulkcrawlCloud, types
+from bulkcrawl import BulkCrawl, AsyncBulkCrawl, SelfHosted, AsyncSelfHosted, BulkcrawlCloud, AsyncBulkcrawlCloud, types
 assert 'bulkcrawl._native' not in sys.modules
 from bulkcrawl import bulkcrawl
 asyncio.run(bulkcrawl().close())

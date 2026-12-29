@@ -11,12 +11,12 @@
   Start with one URL, follow links and stream clean Markdown for RAG or structured JSON.<br>
   Keep headings, tables, code blocks and links while filtering out repetitive menus.<br>
   Built in Rust, Bulkcrawl automatically renders JavaScript when needed.<br>
-  Use one SDK per language to crawl locally, call your own server or run jobs on Bulkgrid Cloud.
+  Use the same <code>BulkCrawl</code> client locally, on your own server or with Bulkgrid Cloud.
 </p>
 
 <p align="center">
   <a href="https://github.com/bulkgrid/bulkcrawl"><img src="https://img.shields.io/github/stars/bulkgrid/bulkcrawl?style=social&amp;label=Star%20Bulkcrawl" alt="Star Bulkcrawl on GitHub"></a>
-  <a href="docs/release-notes.md"><img src="https://img.shields.io/badge/version-0.1.1-4f8968" alt="Version 0.1.1"></a>
+  <a href="docs/release-notes.md"><img src="https://img.shields.io/badge/version-0.2.0-4f8968" alt="Version 0.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4f8968" alt="MIT license"></a>
   <a href="#use-your-language"><img src="https://img.shields.io/badge/SDKs-Rust%20%C2%B7%20Python%20%C2%B7%20Node.js-111111" alt="Rust, Python and Node.js SDKs"></a>
   <a href="https://github.com/bulkgrid/bulkgrid"><img src="https://img.shields.io/github/stars/bulkgrid/bulkgrid?style=social&amp;label=Star%20Bulkgrid" alt="Star Bulkgrid on GitHub"></a>
@@ -233,116 +233,97 @@ Crawl4AI's. Results depend on the sites, their current content and the wait sett
 
 ## Use your language
 
-**One package per language, three ways to crawl.** Run the crawler in your
-application without an API key, call a Bulkcrawl server with `SelfHosted`, or
-submit jobs to Bulkgrid Cloud with `BulkcrawlCloud`. Choose where the work
-runs explicitly. Native calls never switch to a paid service.
+Install one package and choose where `BulkCrawl` runs when you create the client.
+Start locally with no account or API key. Only local JavaScript rendering needs
+Chrome or Chromium on your machine.
 
-| Language | Package | Native | Self-hosted REST | Bulkgrid Cloud |
+| SDK | Install | Native | Self-hosted REST | Bulkgrid Cloud |
 | --- | --- | --- | --- | --- |
-| [Rust](docs/rust.md) | `bulkcrawl` | `crawl_url` | `SelfHosted` | `BulkcrawlCloud` |
-| [Python](docs/bindings.md#python) | `bulkcrawl` | `bulkcrawl()` | `SelfHosted` | `BulkcrawlCloud` |
-| [Node.js / TypeScript](docs/bindings.md#nodejs) | `@bulkgrid/bulkcrawl` | `new bulkcrawl()` | `SelfHosted` | `BulkcrawlCloud` |
+| [Node.js / TypeScript](docs/bindings.md#nodejs) | `npm install @bulkgrid/bulkcrawl` | `new BulkCrawl()` | `new BulkCrawl({ apiUrl })` | `new BulkCrawl({ apiKey })` |
+| [Python](docs/bindings.md#python) | `python -m pip install bulkcrawl` | `BulkCrawl()` | `BulkCrawl(api_url=url)` | `BulkCrawl(api_key=key)` |
+| [Rust](docs/rust.md) | `cargo add bulkcrawl` | `BulkCrawl::new()` | `BulkCrawl::self_hosted(url, None)?` | `BulkCrawl::cloud(key)?` |
 
-| Language | Registry command |
-| --- | --- |
-| Rust | `cargo add bulkcrawl` |
-| Python | `python -m pip install bulkcrawl` |
-| Node.js | `npm install @bulkgrid/bulkcrawl` |
+**Three calls work in every mode.** `scrape` reads one page and returns Markdown
+by default. `crawl` follows links and returns a bounded list of pages in `pages`.
+`map` discovers URLs and returns them in `links`.
 
-If a package is still rolling out, [install the matching release archive](docs/quickstart.md#install-the-sdks).
-Only local JavaScript rendering requires Chrome on your machine.
-Python also includes `AsyncSelfHosted` and `AsyncBulkcrawlCloud`.
+### Node.js
+
+```js
+import { BulkCrawl } from '@bulkgrid/bulkcrawl';
+
+const client = new BulkCrawl();
+try {
+  const page = await client.scrape('https://example.com');
+  if (page.success) console.log(page.data.markdown.content);
+} finally {
+  await client.close();
+}
+```
+
+**Next.js on Vercel and AWS Lambda** — the Linux x64 addon targets glibc
+2.28 and later. Use the Node.js runtime. Sitemap seeding, mapping and
+HTTP-only crawling work without Chrome. See the [serverless setup](docs/bindings.md#nextjs-on-vercel-and-aws-lambda).
+
+### Python
+
+```python
+from bulkcrawl import BulkCrawl
+
+with BulkCrawl() as client:
+    page = client.scrape("https://example.com")
+    if page["success"]:
+        print(page["data"]["markdown"]["content"])
+```
+
+For async applications, use `async with AsyncBulkCrawl() as client` and
+`await client.scrape(url)`.
 
 ### Rust
 
-Add `bulkcrawl`, `serde_json`
-and `tokio` with the `macros` and `rt-multi-thread` features.
+Add Tokio with `cargo add tokio --features macros,rt-multi-thread`.
 
 ```rust
-use bulkcrawl::{CrawlOptions, crawl_url};
+use bulkcrawl::BulkCrawl;
 
 #[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let options: CrawlOptions = serde_json::from_str(r#"{"formats":["markdown"]}"#)?;
-    let page = crawl_url("https://example.com", &options).await?;
-    if let Some(error) = page.error {
-        return Err(error.message.into());
-    }
-    if let Some(md) = page.data.and_then(|data| data.content.markdown) {
-        println!("{}", md.content);
+async fn main() -> bulkcrawl::api::Result<()> {
+    let client = BulkCrawl::new();
+    let page = client.scrape("https://example.com").await?;
+    if let Some(markdown) = page.markdown() {
+        println!("{markdown}");
     }
     Ok(())
 }
 ```
 
-### Python
-
-Install the [Python wheel](docs/quickstart.md#install-the-sdks) with CPython 3.10+.
-
-```python
-import asyncio
-from bulkcrawl import bulkcrawl
-
-async def main():
-    client = bulkcrawl()
-    try:
-        page = await client.crawlUrl("https://example.com", {"formats": ["markdown"]})
-        if not page["success"]:
-            raise RuntimeError(page["error"]["message"])
-        print(page["data"]["markdown"]["content"])
-    finally:
-        await client.close()
-
-asyncio.run(main())
-```
-
-### Node.js
-
-Install the [Node package](docs/quickstart.md#install-the-sdks) with Node.js 22.18+
-or later and save this example as `scrape.cjs`.
-
-```js
-const { bulkcrawl } = require('@bulkgrid/bulkcrawl');
-
-async function main() {
-  const client = new bulkcrawl();
-  try {
-    const page = await client.crawlUrl('https://example.com', { formats: ['markdown'] });
-    if (!page.success) throw new Error(page.error.message);
-    console.log(page.data.markdown.content);
-  } finally {
-    await client.close();
-  }
-}
-
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
-```
-
-For larger jobs, stream pages as they arrive with the [Python](examples/stream.py)
-or [Node.js](examples/stream.cjs) examples.
-
 ### Use a server from the same package
 
-Start `bulkcrawl serve` to try the self-hosted call. The hosted example requires `BULKGRID_API_KEY` and may consume credits.
+Start `bulkcrawl serve` and use `http://127.0.0.1:8080` as the API URL.
+If the server requires authentication, pass its own key alongside the URL.
+For Bulkgrid Cloud, pass your Bulkgrid API key alone. **Cloud requests can
+consume credits.** The client waits for the job and retrieves the results.
 
 ```js
-import { SelfHosted, BulkcrawlCloud } from '@bulkgrid/bulkcrawl';
+import { BulkCrawl } from '@bulkgrid/bulkcrawl';
 
-const server = new SelfHosted();
-const page = await server.scrape({ url: 'https://example.com' });
-if (page.success) console.log(page.data.markdown.content);
+const client = new BulkCrawl({ apiUrl: 'http://127.0.0.1:8080' });
+// For Cloud, replace the line above with the following
+// const client = new BulkCrawl({ apiKey: process.env.BULKGRID_API_KEY });
 
-// Optional hosted job
-const cloud = new BulkcrawlCloud();
-const run = await cloud.crawl({ urls: ['https://example.com'] });
-console.log(run.id);
+const url = 'https://example.com';
+const { links } = await client.map(url, { limit: 50 });
+const { pages } = await client.crawl(url, { maxPages: 10, maxDepth: 2 });
+console.log(links.length, pages.length);
+await client.close();
 ```
 
-See [client setup and polling](docs/cloud.md) for credentials, cancellation and result pages.
+See the [SDK guide](docs/cloud.md) for authentication and background jobs,
+or [install a release archive](docs/quickstart.md#install-the-sdks).
+
+**Upgrading from 0.1.0?** Use `BulkCrawl` in new Node.js code. The lowercase
+`bulkcrawl` alias still works. The package name stays `@bulkgrid/bulkcrawl`.
+Web search seeding has been removed. See the [migration notes](docs/release-notes.md#upgrading-from-010).
 
 ## REST API
 

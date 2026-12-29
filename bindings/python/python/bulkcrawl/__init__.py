@@ -4,6 +4,7 @@ from importlib import import_module
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .client import AsyncBulkCrawl as AsyncBulkCrawl, BulkCrawl as BulkCrawl
     from ._engine import (
         bulkcrawl as bulkcrawl,
         CrawlMemoryPressureError as CrawlMemoryPressureError,
@@ -61,13 +62,16 @@ _API = (
     "WaitTimeout",
     "types",
 )
-__all__ = [*_NATIVE, *_API]
+_CLIENT = ("BulkCrawl", "AsyncBulkCrawl")
+__all__ = [*_CLIENT, *_NATIVE, *_API]
 
 
 def __getattr__(name: str):
     """Load each implementation only when the caller uses its public API."""
     if name in _NATIVE:
         module = "._engine"
+    elif name in _CLIENT:
+        module = ".client"
     elif name in _API:
         module = ".api"
     else:

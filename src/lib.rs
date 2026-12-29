@@ -7,6 +7,13 @@
 pub mod api;
 #[cfg(feature = "api")]
 pub use api::{BulkcrawlCloud, SelfHosted};
+#[cfg(feature = "api")]
+mod sdk;
+#[cfg(feature = "api")]
+pub use sdk::BulkCrawl;
+
+#[cfg(feature = "native")]
+pub use bulkcrawl_core::network::Policy as NetworkPolicy;
 
 #[cfg(feature = "native")]
 include!("native.rs");

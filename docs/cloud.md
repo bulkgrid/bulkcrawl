@@ -1,45 +1,47 @@
 # Rust, Python and Node.js SDKs
 
 Install one package for your language. The [quick start](quickstart.md#install-the-sdks)
-covers registry and archive installs. Each SDK includes the native crawler,
-`SelfHosted` for direct requests to a [Bulkcrawl server](rest.md), and
-`BulkcrawlCloud` for asynchronous hosted jobs. The clients never switch services.
-Remote clients need no browser on the caller's machine.
+covers registry and archive installs. Use `BulkCrawl` for completed results
+in all three modes. Choose the destination at construction time. A client
+never switches services on failure.
 
-| Language | Native | Self-hosted and hosted clients |
-| --- | --- | --- |
-| Rust | `bulkcrawl::crawl_url` | `use bulkcrawl::{SelfHosted, BulkcrawlCloud};` |
-| Python | `from bulkcrawl import bulkcrawl` | `from bulkcrawl import SelfHosted, BulkcrawlCloud` |
-| Node.js | `import { bulkcrawl } from '@bulkgrid/bulkcrawl'` | `import { SelfHosted, BulkcrawlCloud } from '@bulkgrid/bulkcrawl'` |
+| Language | Native | Self-hosted | Bulkgrid Cloud |
+| --- | --- | --- | --- |
+| [Node.js](bindings.md#nodejs) | `new BulkCrawl()` | `new BulkCrawl({ apiUrl })` | `new BulkCrawl({ apiKey })` |
+| [Python](bindings.md#python) | `BulkCrawl()` | `BulkCrawl(api_url=url)` | `BulkCrawl(api_key=key)` |
+| [Rust](rust.md) | `BulkCrawl::new()` | `BulkCrawl::self_hosted(url, None)?` | `BulkCrawl::cloud(key)?` |
 
-The Rust crate enables `native` and `api` by default. Rust client programs can
-disable defaults and select just `api` to omit the browser and crawler libraries.
-Python also exports `AsyncSelfHosted` and `AsyncBulkcrawlCloud` as async context
-managers. Node exports the REST result types `RestCrawlResult` and `RestMapResult`
-alongside the native `CrawlResult` and `MapResult`. In Rust, the native result is
-`bulkcrawl::CrawlResult` and the REST result is `bulkcrawl::api::CrawlResult`.
+`scrape` returns one page, `crawl` returns a result with `pages` and `map`
+returns a result with `links`. A Cloud call submits a job, waits up to 120
+seconds for completion and fetches the requested results. Hosted calls can
+consume credits. For background jobs, use the lower-level clients below.
+
+Python also exports `AsyncBulkCrawl`. Rust enables `native` and `api` by
+default. Select just `api` with defaults disabled for remote calls without
+the native engine. Remote calls require no local browser.
 
 ## Self-hosted
 
-Start `bulkcrawl serve`. Python and Node default to `http://127.0.0.1:8080`
-and read `BULKCRAWL_API_KEY` when set. In Rust, pass the origin and an
-optional key to `SelfHosted::new`. For example, to read a local server
-from Python, use
+Start `bulkcrawl serve`. Use the server URL and its own optional key.
+Node.js and Python read `BULKCRAWL_API_KEY` for server requests when no key
+is supplied. In Rust, pass `Some(key)` to `BulkCrawl::self_hosted`.
 
 ```python
-from bulkcrawl import SelfHosted
+from bulkcrawl import BulkCrawl
 
-with SelfHosted() as client:
-    page = client.scrape({"url": "https://example.com", "options": {"formats": ["markdown"]}})
+with BulkCrawl(api_url="http://127.0.0.1:8080") as client:
+    page = client.scrape("https://example.com")
     if page["success"]:
         print(page["data"]["markdown"]["content"])
-    else:
-        print(page["error"])
 ```
+
+For server-specific options and health checks, use `SelfHosted` or Python's
+`AsyncSelfHosted`. See the [REST guide](rest.md).
 
 ## Hosted runs
 
-Set `BULKGRID_API_KEY` in your application environment. The default origin
+Use `BulkcrawlCloud` (or `AsyncBulkcrawlCloud` in async Python) to keep track
+of a run ID, resume polling or cancel a job. Set `BULKGRID_API_KEY` in your application environment. The default origin
 is `https://bulkgrid.com`. Hosted runs can consume credits. Keep the key
 server-side. Use a separate key for your own Bulkcrawl server.
 

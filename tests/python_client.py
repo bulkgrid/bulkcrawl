@@ -6,6 +6,8 @@ import sys
 
 from bulkcrawl import (
     APIError,
+    AsyncBulkCrawl,
+    BulkCrawl,
     AsyncBulkcrawlCloud,
     AsyncSelfHosted,
     BulkcrawlCloud,
@@ -20,6 +22,20 @@ target = {"url": base + "/docs", "options": {"browser": "never", "stealth": Fals
 
 
 def check_sync():
+    try:
+        BulkCrawl(mode="cloud", api_url=base)
+        raise AssertionError("A custom cloud origin must require an explicit key")
+    except ValueError:
+        pass
+    with BulkCrawl(api_url=server) as rest:
+        assert "Inventory" in rest.scrape(target["url"])["data"]["markdown"]["content"]
+        assert len(rest.crawl(target["url"], max_pages=2, max_depth=1)["pages"]) == 2
+    with BulkCrawl(api_url=base, api_key=os.environ["BULKGRID_API_KEY"], mode="cloud") as hosted:
+        assert hosted.scrape(base)["data"]["markdown"]["content"] == "# Inventory 🦀"
+        result = hosted.crawl(base, max_pages=2)
+        assert not result["success"] and result["pages"][1]["error"]["statusCode"] == 404
+        assert hosted.map(base)["links"][0]["url"] == base
+        assert len(hosted.crawl(base, max_depth=0)["pages"]) == 1
     with SelfHosted(server) as local, BulkcrawlCloud(base_url=base) as api:
         assert local.health()["status"] == "ok"
         assert "Inventory" in local.scrape(target)["data"]["markdown"]["content"]
@@ -68,6 +84,12 @@ def check_sync():
 
 async def check_async():
     assert "bulkcrawl._native" not in sys.modules
+    async with AsyncBulkCrawl(api_url=server) as rest:
+        assert (await rest.scrape(target["url"]))["success"]
+    assert "bulkcrawl._native" not in sys.modules
+    async with AsyncBulkCrawl(network_policy="local") as native:
+        assert (await native.scrape(target["url"]))["success"]
+        assert len((await native.crawl(target["url"], max_pages=2, max_depth=1))["pages"]) == 2
     from bulkcrawl import bulkcrawl
     client = bulkcrawl()
     try:
@@ -102,4 +124,6 @@ async def check_async():
 
 check_sync()
 asyncio.run(check_async())
+with BulkCrawl() as native:
+    assert "Inventory" in native.scrape(target["url"])["data"]["markdown"]["content"]
 print("Python SDK checks passed")

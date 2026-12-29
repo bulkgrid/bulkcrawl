@@ -140,6 +140,10 @@ pub fn defaults_json(config: &str, options: &str) -> Result<String> {
             }
         }
     }
+    // Treat public-only access as a ceiling, including for per-call overrides.
+    if config["networkPolicy"] == "public" || config["webCrawler"]["networkPolicy"] == "public" {
+        options["networkPolicy"] = json!("public");
+    }
     if let Some(repository) = config.get("repository") {
         options["__repository"] = repository.clone();
     }

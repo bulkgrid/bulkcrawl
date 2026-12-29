@@ -54,6 +54,7 @@ node_modules/
 !/tests/http.test.cjs
 !/tests/http-crawl.test.cjs
 !/tests/node-client.cjs
+!/tests/node-serverless.cjs
 !/tests/python_client.py
 !/tests/sdk-types.ts
 !/tests/transport.rs

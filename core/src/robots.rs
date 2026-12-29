@@ -125,13 +125,14 @@ pub fn check_with(
     fetch: impl Fn(&str, &FetchTextOptions) -> Result<FetchTextResult>,
 ) -> (bool, Option<f64>) {
     use futures_util::FutureExt;
-    check_async(url, ua, async |url, opts| fetch(url, opts))
+    check_async(url, ua, None, async |url, opts| fetch(url, opts))
         .now_or_never()
         .expect("synchronous robots fetch")
 }
 pub(crate) async fn check_async(
     url: &str,
     ua: &str,
+    network_policy: Option<crate::network::Policy>,
     fetch: impl AsyncFn(&str, &FetchTextOptions) -> Result<FetchTextResult>,
 ) -> (bool, Option<f64>) {
     let Ok(parsed) = url::Url::parse(url) else {
@@ -139,10 +140,18 @@ pub(crate) async fn check_async(
     };
     let domain = parsed.host_str().unwrap_or("").trim_start_matches("www.");
     for scheme in ["https", "http"] {
-        let source = format!("{scheme}://{domain}/robots.txt");
+        let source = if let Some(port) = parsed.port() {
+            if scheme != parsed.scheme() {
+                continue;
+            }
+            format!("{scheme}://{domain}:{port}/robots.txt")
+        } else {
+            format!("{scheme}://{domain}/robots.txt")
+        };
         if let Ok(response) = fetch(
             &source,
             &FetchTextOptions {
+                network_policy,
                 timeout_ms: 10000,
                 user_agent: Some(ua.into()),
                 ..Default::default()
@@ -154,9 +163,7 @@ pub(crate) async fn check_async(
             let robots = Robots::parse(&response.content);
             let (allowed, delay) = robots.check(url, ua);
             // Reference rules apply only on the robots document's origin.
-            let same = parsed.scheme() == scheme
-                && parsed.host_str() == Some(domain)
-                && parsed.port().is_none();
+            let same = parsed.scheme() == scheme && parsed.host_str() == Some(domain);
             return (if same { allowed } else { true }, delay);
         }
     }

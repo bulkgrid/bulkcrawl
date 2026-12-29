@@ -128,7 +128,14 @@ jobs:
       - name: Create the public source archive
         if: runner.os == 'Linux'
         run: python scripts/public-source.py
+      - name: Build Linux x64 Node addon for glibc 2.28
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install cargo-zigbuild==0.20.1 ziglang==0.14.1
+          npm --prefix bindings/node run build -- --linux-x64
+          python scripts/check-linux-node.py bindings/node/bulkcrawl.node
       - run: npm --prefix bindings/node run build
+        if: runner.os != 'Linux'
       - run: npm --prefix bindings/node test
         env:
           BULKCRAWL_CHROME_EXECUTABLE: ${{ steps.mac-chrome.outputs.path || steps.chrome.outputs.chrome-path }}
@@ -220,6 +227,13 @@ jobs:
           for path in pathlib.Path("artifacts").glob("*/dist/*.tgz*"):
               shutil.copyfile(path, archives / path.name)
           stage_node(archives, os.environ["VERSION"], pathlib.Path("node-dist"))
+      - name: Check the assembled npm package on AWS Lambda without Chrome
+        if: env.MODE != 'publish'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lambda" --offline --ignore-scripts --no-audit --no-fund "$PWD"/node-dist/*.tgz
+          cp tests/node-serverless.cjs "$RUNNER_TEMP/lambda/"
+          docker run --rm --network none --entrypoint /var/lang/bin/node \
+            -v "$RUNNER_TEMP/lambda:/var/task:ro" public.ecr.aws/lambda/nodejs:22 /var/task/node-serverless.cjs
       - name: Validate distribution metadata
         if: env.MODE != 'publish' || env.REGISTRY == 'all' || env.REGISTRY == 'pypi'
         run: |

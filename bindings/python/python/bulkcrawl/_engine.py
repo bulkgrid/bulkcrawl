@@ -195,7 +195,11 @@ class bulkcrawl:
         return (await self.seedUrlsWithStats(domain, options))['seeds']
 
     async def seedUrlsWithStats(self, domain: str, options: dict | None = None):
-        return json.loads(await _native.seed_domain_json(domain, json.dumps(options or {})))
+        options = dict(options or {})
+        policy = json.loads(_native.config_options_json(self._config, "{}")).get("networkPolicy")
+        if policy == "public" or (policy and not options.get("networkPolicy")):
+            options["networkPolicy"] = policy
+        return json.loads(await _native.seed_domain_json(domain, json.dumps(options)))
 
     async def map(self, url: str, options: dict | None = None) -> dict:
         return json.loads(await _native.map_json(url, json.dumps(options or {})))

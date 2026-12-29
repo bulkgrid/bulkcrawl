@@ -9,6 +9,7 @@ const MAX_DOCUMENT_BYTES: usize = 5 * 1024 * 1024;
 
 pub(crate) fn public_url(input: &str) -> Option<Url> {
     let url = Url::parse(input).ok()?;
+    crate::network::Policy::Public.check_parsed(&url).ok()?;
     (matches!(url.scheme(), "http" | "https")
         && url.username().is_empty()
         && url.password().is_none())
@@ -40,7 +41,11 @@ pub(crate) fn public_ip(ip: IpAddr) -> bool {
 
 pub(crate) fn resolve_public(netloc: &str) -> io::Result<Vec<SocketAddr>> {
     let addresses: Vec<_> = netloc.to_socket_addrs()?.collect();
-    if addresses.is_empty() || addresses.iter().any(|a| !public_ip(a.ip())) {
+    if crate::network::Policy::Public
+        .check_addresses(&addresses)
+        .is_err()
+        || addresses.iter().any(|a| !public_ip(a.ip()))
+    {
         return Err(io::Error::new(
             io::ErrorKind::PermissionDenied,
             "Cannot fetch non-public network addresses",

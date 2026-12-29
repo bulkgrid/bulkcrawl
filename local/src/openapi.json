@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Bulkcrawl self-hosted API",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "description": "Synchronous local crawler. Authentication is optional only for a public-target loopback server without a configured key."
   },
   "security": [

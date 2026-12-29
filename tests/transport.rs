@@ -1,5 +1,5 @@
 use bulkcrawl::api::{CrawlInput, DeepCrawlInput, Error, ExtractInput, MapInput};
-use bulkcrawl::{BulkcrawlCloud, SelfHosted};
+use bulkcrawl::{BulkCrawl, BulkcrawlCloud, SelfHosted};
 use serde_json::json;
 use std::time::Duration;
 
@@ -14,6 +14,8 @@ fn rejects_insecure_origins() {
         assert!(SelfHosted::new(base, None).is_err());
     }
     assert!(BulkcrawlCloud::new("").is_err());
+    assert!(BulkCrawl::cloud("").is_err());
+    assert!(BulkCrawl::self_hosted("http://example.org", None).is_err());
 }
 
 #[tokio::test]
@@ -22,6 +24,17 @@ async fn local_and_hosted_contracts() -> Result<(), Box<dyn std::error::Error>> 
     let site = std::env::var("BULKCRAWL_FIXTURE_URL")?;
     #[cfg(feature = "native")]
     {
+        let client = BulkCrawl::native(bulkcrawl::NetworkPolicy::Local);
+        let docs = format!("{site}/docs");
+        assert!(
+            client
+                .scrape(&docs)
+                .await?
+                .markdown()
+                .unwrap()
+                .contains("Inventory")
+        );
+        assert_eq!(client.crawl(&docs, 2, 1).await?.pages.len(), 2);
         let options = serde_json::from_value(json!({
             "networkPolicy":"local", "httpOnly":true, "useHttp":true, "formats":["markdown"]
         }))?;
@@ -44,6 +57,15 @@ async fn local_and_hosted_contracts() -> Result<(), Box<dyn std::error::Error>> 
     )?;
     assert_eq!(local.health().await?["status"], "ok");
     let url = format!("{site}/docs");
+    let rest = BulkCrawl::from(local.clone());
+    assert!(
+        rest.scrape(&url)
+            .await?
+            .markdown()
+            .unwrap()
+            .contains("Inventory")
+    );
+    assert_eq!(rest.crawl(&url, 2, 1).await?.pages.len(), 2);
     let opts = json!({"browser":"never","stealth":false});
     let page = local.scrape(&url, opts.clone()).await?;
     assert!(
@@ -62,6 +84,16 @@ async fn local_and_hosted_contracts() -> Result<(), Box<dyn std::error::Error>> 
         &std::env::var("BULKGRID_API_KEY")?,
         Duration::from_secs(5),
     )?;
+    let hosted = BulkCrawl::from(api.clone());
+    assert_eq!(
+        hosted.scrape(&site).await?.markdown(),
+        Some("# Inventory 🦀")
+    );
+    let deep = hosted.crawl(&site, 2, 1).await?;
+    assert!(!deep.success);
+    assert_eq!(deep.pages[1].error.as_ref().unwrap()["statusCode"], 404);
+    assert_eq!(hosted.map(&site, 5, None).await?.links[0].url, site);
+    assert_eq!(hosted.crawl(&site, 2, 0).await?.pages.len(), 1);
     assert_eq!(
         api.crawl(CrawlInput {
             urls: vec![site.clone()],

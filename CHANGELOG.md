@@ -1,6 +1,18 @@
 # Changelog
 
-## 0.1.1
+## 0.2.0
+
+- Target glibc 2.28 for the Linux x64 npm addon and expose its path to
+  Next.js file tracing. Check the installed package on AWS Lambda Node.js 22.
+- Enforce the public network policy on discovery, including robots, nested
+  sitemaps, redirects and parallel metadata checks. Keep explicit origin
+  ports when probing for sitemaps.
+
+- Added `BulkCrawl` for Rust, Python and Node.js and `AsyncBulkCrawl` for
+  Python. Choose native, self-hosted or Cloud once, then use `scrape`, `crawl`
+  and `map` for completed results.
+- Use `BulkCrawl` in Node.js. The lowercase `bulkcrawl` export remains an alias
+  for compatibility. The package is still `@bulkgrid/bulkcrawl`.
 
 - Removed Brave Search seeding from the native crawler, including `seedSearch`
   in Node.js and Python and `discovery::seed_search_json` in Rust. Pass URLs

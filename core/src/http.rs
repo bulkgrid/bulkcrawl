@@ -17,7 +17,6 @@ use url::Url;
 #[serde(default, deny_unknown_fields, rename_all = "camelCase")]
 pub struct FetchTextOptions {
     /// Validate each HTTP hop and the actual addresses used to open sockets.
-    #[serde(skip)]
     pub network_policy: Option<crate::network::Policy>,
     #[serde(skip)]
     pub request_rules: Option<Arc<crate::robots::CrawlPolicy>>,

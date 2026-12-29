@@ -1,8 +1,8 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const {createServer}=require('node:http');const {once}=require('node:events');
 process.env.PROXY = '';
 // Test the HTTP contract without the separately tested automatic stealth retry.
-const { bulkcrawl } = require('../bindings/node');
-const client = () => new bulkcrawl({stealth:false});
+const { BulkCrawl } = require('../bindings/node');
+const client = () => new BulkCrawl({stealth:false});
 test('HTTP crawl outputs, redirects, failures, and batch streaming without Chrome',async t=>{
  const counts=new Map();
  const server=createServer((req,res)=>{

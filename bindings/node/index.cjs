@@ -47,9 +47,16 @@ async function* streamBatch(urls, options) {
   }
 }
 
-class bulkcrawl {
-  async close() { await this._state.closeIdle(); }
+class BulkCrawl {
+  #remote;
+  #networkPolicy;
+  async close() { await this._state?.closeIdle(); }
   constructor(config = {}) {
+    if (config && typeof config === 'object' &&
+        ['apiUrl', 'apiKey', 'mode', 'timeoutMs'].some(key => Object.hasOwn(config, key))) {
+      this.#remote = new api.Remote(config);
+      return;
+    }
     this._state = new (addon().ClientState)();
     if(config && typeof config === 'object' && config.chunking) {
       this._defaultChunkEstimator=config.chunking.estimator;
@@ -62,11 +69,34 @@ class bulkcrawl {
       delete config.extraction.strategy.run;
     }
     this._config = addon().loadConfigJson(JSON.stringify(config));
+    this.#networkPolicy = JSON.parse(addon().configOptionsJson(this._config, '{}')).networkPolicy;
   }
 
-  static fromConfigFile(filePath) { return new bulkcrawl(filePath); }
+  static fromConfigFile(filePath) { return new BulkCrawl(filePath); }
+
+  async scrape(url, { formats = ['markdown'], ...options } = {}) {
+    if (this.#remote) return this.#remote.scrape(url, { formats, ...options });
+    return this.crawlUrl(url, { formats, ...options });
+  }
+
+  async crawl(url, { maxPages = 20, maxDepth = 2, formats = ['markdown'], ...options } = {}) {
+    if (!Number.isSafeInteger(maxPages) || maxPages < 1 ||
+        !Number.isSafeInteger(maxDepth) || maxDepth < 0) throw new RangeError('Invalid crawl limits');
+    if (this.#remote) return this.#remote.crawl(url, { maxPages, maxDepth, formats, ...options });
+    const stream = await this.crawlDeep(url, {
+      maxPages, maxDepth, restrictToStartPath: true, stream: true,
+      crawlOptions: { respectRobotsTxt: true, formats, ...options },
+    });
+    const pages = [];
+    for await (const page of stream) {
+      pages.push(page);
+      if (pages.length === maxPages) break;
+    }
+    return { success: pages.length > 0 && pages.every(p => p.success), pages, maxPages, maxDepth };
+  }
 
   _options(options) {
+    if (this.#remote) throw new TypeError('Native operation requires a local BulkCrawl instance');
     const {hooks, abortSignal, ...serializable} = options ?? {};
     const strategy=serializable.extraction?.strategy;
     const extract=serializable.extraction == null ? this._defaultExtractor : (typeof strategy?.run==='function' ? strategy.run.bind(strategy) : undefined);
@@ -93,17 +123,26 @@ class bulkcrawl {
 
   async crawlDeep(rootUrl, options) {
     const { stream = false, urlScorers, ...input } = options;
-    const { hooks, __chunkEstimator, __extract, ...crawlOptions } = this._options(input.crawlOptions ?? {});
+    const { hooks, abortSignal, __chunkEstimator, __extract, ...crawlOptions } = this._options(input.crawlOptions ?? {});
+    abortSignal?.throwIfAborted();
     input.crawlOptions = crawlOptions;
     async function* results() {
       const bridge = hookApi.startBridge(addon(), hooks, urlScorers, __chunkEstimator, __extract);
       let batch;
       try { batch = await (bridge?.session ?? addon()).startDeep(rootUrl, JSON.stringify(input)); }
       catch(error) { await bridge?.close(); throw error; }
+      const cancel = () => batch.cancel();
+      abortSignal?.addEventListener('abort', cancel, { once: true });
       try {
+        abortSignal?.throwIfAborted();
         let value;
-        while ((value = await nativeCall(batch.nextJson())) != null) yield JSON.parse(value);
+        while ((value = await nativeCall(batch.nextJson())) != null) {
+          abortSignal?.throwIfAborted();
+          yield JSON.parse(value);
+        }
+        abortSignal?.throwIfAborted();
       } finally {
+        abortSignal?.removeEventListener('abort', cancel);
         try { await batch.close(); } finally { await bridge?.close(); }
       }
     }
@@ -127,9 +166,15 @@ class bulkcrawl {
   }
 
   async seedUrls(domain, options = {}) { return (await this.seedUrlsWithStats(domain, options)).seeds; }
-  async seedUrlsWithStats(domain, options = {}) { return JSON.parse(await addon().seedDomainJson(domain, JSON.stringify(options))); }
+  async seedUrlsWithStats(domain, options = {}) {
+    if (this.#remote) throw new TypeError('Seeding requires a local BulkCrawl instance');
+    const networkPolicy = this.#networkPolicy === 'public'
+      ? 'public' : options?.networkPolicy ?? this.#networkPolicy;
+    return JSON.parse(await addon().seedDomainJson(domain, JSON.stringify({ ...options, networkPolicy })));
+  }
 
   async map(url, options = {}) {
+    if (this.#remote) return this.#remote.map(url, options);
     const { abortSignal, ...input } = options;
     abortSignal?.throwIfAborted();
     const request = new (addon().MapRequest)();
@@ -171,9 +216,11 @@ class bulkcrawl {
 }
 
 for(const name of ['registerHook','registerHooks','clearHooks','getHookHandlers','mergeHooks']) {
-  bulkcrawl.prototype[name] = hookApi[name];
+  BulkCrawl.prototype[name] = hookApi[name];
 }
-exports.bulkcrawl = bulkcrawl;
+exports.BulkCrawl = BulkCrawl;
+// Keep existing 0.1.0 applications working when they pick up the new Linux binary.
+exports.bulkcrawl = BulkCrawl;
 exports.isBrowserChallenge = block => addon().isBrowserChallenge(JSON.stringify(block ?? null));
 exports.CrawlMemoryPressureError = class CrawlMemoryPressureError extends Error {
   constructor(waitSeconds) {

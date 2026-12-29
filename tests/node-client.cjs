@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { bulkcrawl, BulkcrawlCloud, SelfHosted, BulkcrawlError } = require('@bulkgrid/bulkcrawl');
+const { BulkCrawl, BulkcrawlCloud, SelfHosted, BulkcrawlError } = require('@bulkgrid/bulkcrawl');
 
 async function main() {
   const baseUrl = process.env.BULKCRAWL_FIXTURE_URL;
@@ -13,8 +13,28 @@ async function main() {
   assert.equal((await server.crawl({ ...input, maxPages: 2, maxDepth: 1 })).pages.length, 2);
   await assert.rejects(server.map({ url: baseUrl }), { status: 403, code: 'TARGET_BLOCKED' });
   assert.ok(!Object.keys(require.cache).some(path => path.endsWith('bulkcrawl.node')));
-  const native = new bulkcrawl();
+  assert.throws(() => new BulkCrawl({ mode: 'cloud', apiUrl: baseUrl }));
+  assert.throws(() => new BulkCrawl({ apiKey: undefined }));
+  const hosted = new BulkCrawl({ mode: 'cloud', apiUrl: baseUrl, apiKey: process.env.BULKGRID_API_KEY });
+  const rest = new BulkCrawl({ apiUrl: process.env.BULKCRAWL_TEST_URL });
+  assert.match((await rest.scrape(input.url)).data.markdown.content, /Inventory/);
+  assert.equal((await rest.crawl(input.url, { maxPages: 2, maxDepth: 1 })).pages.length, 2);
+  await assert.rejects(rest.map(input.url), { status: 403 });
+  const single = await hosted.scrape(baseUrl, { formats: ['markdown', 'links'] });
+  assert.equal(single.data.markdown.content, '# Inventory 🦀');
+  assert.equal(single.data.links[0].href, baseUrl);
+  const deep = await hosted.crawl(baseUrl, { maxPages: 2 });
+  assert.equal(deep.pages[1].error.statusCode, 404);
+  assert.equal(deep.success, false);
+  assert.equal((await hosted.crawl(baseUrl, { maxDepth: 0 })).pages.length, 1);
+  assert.equal((await hosted.map(baseUrl)).links[0].url, baseUrl);
+  await rest.close();
+  await hosted.close();
+  assert.ok(!Object.keys(require.cache).some(path => path.endsWith('bulkcrawl.node')));
+  const native = new BulkCrawl({ networkPolicy: "local" });
   try {
+    assert.match((await native.scrape(input.url)).data.markdown.content, /Inventory/);
+    assert.equal((await native.crawl(input.url, { maxPages: 2, maxDepth: 1 })).pages.length, 2);
     const page = await native.crawlUrl(input.url, { httpOnly: true, useHttp: true, formats: ['markdown'] });
     assert.match(page.data.markdown.content, /Inventory/);
   } finally {

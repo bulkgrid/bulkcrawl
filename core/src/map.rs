@@ -17,6 +17,8 @@ const BUDGET_WARNING: &str = "Sitemap discovery stopped at its document or URL b
 #[derive(Deserialize)]
 #[serde(default, deny_unknown_fields, rename_all = "camelCase")]
 pub struct MapOptions {
+    /// Mapping remains public-only, including when local crawling is enabled.
+    pub network_policy: Option<crate::network::Policy>,
     pub search: Option<String>,
     pub include_subdomains: bool,
     pub ignore_query_parameters: bool,
@@ -27,6 +29,7 @@ pub struct MapOptions {
 impl Default for MapOptions {
     fn default() -> Self {
         Self {
+            network_policy: None,
             search: None,
             include_subdomains: true,
             ignore_query_parameters: true,
@@ -104,6 +107,7 @@ fn discover(
     mut fetch: impl FnMut(&Url, Instant) -> Option<String>,
     compare: impl Fn(&str, &str) -> Ordering,
 ) -> Result<MapResult> {
+    crate::network::Policy::Public.check_url(root)?;
     let root = public_url(root)
         .ok_or_else(|| anyhow::anyhow!("Expected an HTTP(S) URL without credentials"))?;
     ensure!(
@@ -230,6 +234,31 @@ fn discover(
 mod tests {
     use super::*;
     use std::collections::HashMap;
+
+    #[test]
+    fn map_rejects_restricted_roots_and_nested_documents_before_fetching() {
+        let options: MapOptions = serde_json::from_str(r#"{"networkPolicy":"public"}"#).unwrap();
+        let cancel = AtomicBool::new(false);
+        assert!(
+            discover(
+                "http://127.0.0.1/",
+                &options,
+                &cancel,
+                |_, _| panic!("private root"),
+                str::cmp
+            )
+            .is_err()
+        );
+        let result = discover("https://example.org", &options, &cancel, |url, _| {
+            assert_eq!(url.host_str(), Some("example.org"));
+            match url.path() {
+                "/robots.txt" => Some("Sitemap: http://127.0.0.1/robots.xml".into()),
+                "/sitemap.xml" => Some("<sitemapindex><sitemap><loc>http://[::1]/private.xml</loc></sitemap></sitemapindex>".into()),
+                _ => None,
+            }
+        }, str::cmp).unwrap();
+        assert!(result.links.is_empty());
+    }
 
     #[test]
     fn traverses_each_sitemap_once_and_returns_ranked_urls() {

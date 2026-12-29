@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { once } = require('node:events');
 const { createServer } = require('node:http');
 const { test } = require('node:test');
-const { bulkcrawl } = require('../bindings/node');
+const { BulkCrawl } = require('../bindings/node');
 process.env.PROXY = '';
 
 test('a late selector reserves time for capture even without display frames', async () => {
@@ -66,7 +66,7 @@ test('captures the rendered DOM, final URL and main document status', async t =>
   // Close test-owned connections so server teardown cannot delay client cleanup.
   t.after(() => new Promise(resolve => {server.closeAllConnections();server.close(resolve);}));
   const base = 'http://127.0.0.1:' + server.address().port;
-  const crawler = new bulkcrawl();
+  const crawler = new BulkCrawl();
   t.after(() => crawler.close());
   const options = { formats: ['rawHtml'], useHttp: false };
   const page = await crawler.crawlUrl(base + '/redirect', options);
@@ -154,7 +154,7 @@ test('captures the rendered DOM, final URL and main document status', async t =>
 });
 
 test('supports batch and lazy stream results for the same input', async t => {
-  const crawler = new bulkcrawl();
+  const crawler = new BulkCrawl();
   t.after(() => crawler.close());
   const options = { formats: ['rawHtml'] };
   assert.deepEqual(await crawler.crawlMany([], options), []);
@@ -179,7 +179,7 @@ test('retries a direct challenge through an authenticated proxy and preserves ba
     const listening=once(server,'listening');server.listen(0,'127.0.0.1');await listening;
   }
   t.after(async()=>{for(const socket of sockets)socket.destroy();await Promise.all([direct,proxy].map(server=>new Promise(resolve=>server.close(resolve))));});
-  const crawler=new bulkcrawl();
+  const crawler=new BulkCrawl();
   t.after(() => crawler.close());
   const url=`http://127.0.0.1:${direct.address().port}/listing`;
   const options={formats:['markdown'],useHttp:false};

@@ -180,6 +180,8 @@ impl CrawlBatch {
         hub: Option<Arc<super::hooks::HookSession>>,
         scope: Arc<CrawlBrowser>,
     ) -> Result<Self> {
+        // HTTP-only calls must override a browser-first client default.
+        options.use_http |= options.http_only;
         validate_options(&options)?;
         if options.respect_robots_txt || options.crawl_delay_ms > 0 {
             options.request_rules = Some(
@@ -386,6 +388,7 @@ impl CrawlBatch {
                                         return Ok(bulkcrawl_core::llms::direct(&url, text_url, response));
                                     }
                                     if let Some(data) = super::http_probe::probe(&url,options,&scheduling.http).await? {return Ok(data);}
+                                    ensure!(!options.http_only, "HTTP-only crawl cannot start a browser");
                                     // The browser future owns large CDP state. Allocate it
                                     // only if the HTTP probe actually requests a browser.
                                     Box::pin(async {

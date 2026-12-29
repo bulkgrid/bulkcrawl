@@ -163,7 +163,16 @@ def stage_node(archives, version, destination):
         # The platform archives place a single addon next to index.cjs.
         # Keep loading lazy so remote clients do not need a local binary.
         old = b"require('./bulkcrawl.node')"
-        new = b"require(`./native/${process.platform}-${process.arch}/bulkcrawl.node`)"
+        # Literal requires let Next.js trace the binary into its server output.
+        cases = "".join(
+            f"    case '{target}': return require('./native/{target}/bulkcrawl.node');\n"
+            for _, target, _ in PLATFORMS
+        )
+        new = ("""(() => {
+  switch (process.platform + '-' + process.arch) {
+""" + cases + """    default: throw new Error('Unsupported Bulkcrawl platform: ' + process.platform + '-' + process.arch);
+  }
+})()""").encode()
         if files["index.cjs"].count(old) != 1:
             raise ValueError("Unexpected native addon loader")
         files["index.cjs"] = files["index.cjs"].replace(old, new)

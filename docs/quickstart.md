@@ -21,9 +21,9 @@ its SHA-256 against the accompanying checksum file before extracting it:
 
 ```sh
 # Linux
-sha256sum -c bulkcrawl-local-0.1.1-x86_64-unknown-linux-gnu.tar.gz.sha256
+sha256sum -c bulkcrawl-local-0.2.0-x86_64-unknown-linux-gnu.tar.gz.sha256
 # macOS: use the checksum filename matching your downloaded archive
-shasum -a 256 -c bulkcrawl-local-0.1.1-aarch64-apple-darwin.tar.gz.sha256
+shasum -a 256 -c bulkcrawl-local-0.2.0-aarch64-apple-darwin.tar.gz.sha256
 ```
 
 On Windows use `Get-FileHash <archive.zip> -Algorithm SHA256` and compare the
@@ -54,9 +54,9 @@ CPU. Replace the sample filenames below with the files you downloaded.
 
 | Language | Installation from a local archive |
 | --- | --- |
-| Rust | Extract `bulkcrawl-0.1.1-rust.tar.gz`, then run `cargo add --path /path/to/bulkcrawl-0.1.1-rust` in your app |
-| Python 3.10+ | `python -m pip install ./bulkcrawl-0.1.1-cp310-abi3-macosx_11_0_arm64.whl` |
-| Node.js 22.18+ | `npm install ./bulkgrid-bulkcrawl-0.1.1-darwin-arm64.tgz` |
+| Rust | Extract `bulkcrawl-0.2.0-rust.tar.gz`, then run `cargo add --path /path/to/bulkcrawl-0.2.0-rust` in your app |
+| Python 3.10+ | `python -m pip install ./bulkcrawl-0.2.0-cp310-abi3-macosx_11_0_arm64.whl` |
+| Node.js 22.18+ | `npm install ./bulkgrid-bulkcrawl-0.2.0-darwin-arm64.tgz` |
 
 The Rust archive includes its local dependencies. Keep it intact. The Rust
 checkout itself is also a valid path dependency. For an API-only Rust build,
@@ -73,6 +73,6 @@ python3 scripts/python-package-check.py
 ```
 
 Install the archives from `dist/`. The Node entry point is
-`@bulkgrid/bulkcrawl`. Python imports `bulkcrawl`. Use `SelfHosted` and
-`BulkcrawlCloud` from the same import for [API calls](cloud.md).
+`@bulkgrid/bulkcrawl`. Python imports `bulkcrawl`. Use `BulkCrawl` for local crawling,
+[self-hosted requests and hosted jobs](cloud.md).
 Native streaming examples are in `examples/stream.cjs` and `examples/stream.py`.

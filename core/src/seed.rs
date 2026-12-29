@@ -16,6 +16,7 @@ use url::Url;
 #[derive(Clone, Deserialize)]
 #[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub struct Options {
+    pub network_policy: Option<crate::network::Policy>,
     pub max_urls: Option<usize>,
     pub pattern: String,
     pub filter_nonsense_urls: bool,
@@ -39,6 +40,7 @@ pub struct Options {
 impl Default for Options {
     fn default() -> Self {
         Self {
+            network_policy: None,
             max_urls: None,
             pattern: String::new(),
             filter_nonsense_urls: true,
@@ -286,7 +288,18 @@ fn discover_inner(
     let input = input.trim().trim_end_matches('/');
     let parsed = Url::parse(if input.contains("://") { input } else { "" })
         .or_else(|_| Url::parse(&format!("https://{input}")))?;
+    if let Some(policy) = opts.network_policy {
+        policy.check_parsed(&parsed)?;
+    }
     let domain = parsed.host_str().unwrap_or(input);
+    // An explicit port belongs to the origin, including its robots and sitemap probes.
+    let authority = &parsed[url::Position::BeforeHost..url::Position::AfterPort];
+    let scheme = parsed.scheme();
+    let schemes: &[&str] = if parsed.port().is_some() {
+        std::slice::from_ref(&scheme)
+    } else {
+        &["https", "http"]
+    };
     let origin = parsed.origin().ascii_serialization();
     let path = opts.path_scope.as_deref().and_then(scope).or_else(|| {
         opts.restrict_to_start_path
@@ -307,18 +320,20 @@ fn discover_inner(
         5000
     };
     let get = FetchTextOptions {
+        network_policy: opts.network_policy,
         timeout_ms: timeout,
         ..Default::default()
     };
     let head = FetchTextOptions {
+        network_policy: opts.network_policy,
         method: Method::Head,
         timeout_ms: 3000,
         ..Default::default()
     };
     if sources.iter().any(|s| s == "sitemap") {
         let mut candidates = vec![];
-        for scheme in ["https", "http"] {
-            if let Ok(response) = fetch(&format!("{scheme}://{domain}/robots.txt"), &get)
+        for scheme in schemes {
+            if let Ok(response) = fetch(&format!("{scheme}://{authority}/robots.txt"), &get)
                 && (200..300).contains(&response.status)
             {
                 for line in response.content.lines() {
@@ -332,9 +347,10 @@ fn discover_inner(
             }
         }
         for prefix in [None, path.as_deref()] {
-            for scheme in ["https", "http"] {
+            for scheme in schemes {
                 for file in ["sitemap.xml", "sitemap_index.xml"] {
-                    let candidate = format!("{scheme}://{domain}{}/{file}", prefix.unwrap_or(""));
+                    let candidate =
+                        format!("{scheme}://{authority}{}/{file}", prefix.unwrap_or(""));
                     if fetch(&candidate, &head).is_ok_and(|r| (200..300).contains(&r.status)) {
                         candidates.push(candidate);
                     }
@@ -560,6 +576,10 @@ fn discover_inner(
     let urls = urls
         .into_iter()
         .filter_map(|u| canonical(&u, &cache))
+        .filter(|url| {
+            opts.network_policy
+                .is_none_or(|policy| policy.check_url(url).is_ok())
+        })
         .filter(|u| !opts.filter_nonsense_urls || !nonsense(u))
         .filter(|u| patterns.is_empty() || patterns.iter().any(|rx| rx.is_match(u)))
         .filter(|u| in_scope(u, domain, &path))
@@ -773,7 +793,15 @@ pub fn seed_domain(input: &str, opts: &Options, cancelled: &AtomicBool) -> Resul
         input,
         opts,
         |url, options| crate::http::fetch_text_content(url, options, cancelled),
-        |url, ua| !opts.respect_robots || crate::robots::check(url, ua, cancelled).0,
+        |url, ua| {
+            !opts.respect_robots
+                || crate::robots::check_with(url, ua, |target, request| {
+                    let mut request = request.clone();
+                    request.network_policy = opts.network_policy;
+                    crate::http::fetch_text_content(target, &request, cancelled)
+                })
+                .0
+        },
         Some(&mut checker),
         Some(cancelled),
     )
@@ -1052,6 +1080,34 @@ fn url_score(query: &str, input: &str) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn public_policy_covers_probes_sitemaps_and_result_checks() {
+        use crate::network::Policy;
+        let opts = Options {
+            network_policy: Some(Policy::Public),
+            live_check: true,
+            extract_head: true,
+            filter_nonsense_urls: false,
+            ..Default::default()
+        };
+        let mut visited = HashSet::new();
+        let results = discover("https://example.org", &opts, |url, request| {
+            assert_eq!(request.network_policy, Some(Policy::Public));
+            visited.insert(url.to_owned());
+            let content = match url {
+                "https://example.org/robots.txt" => "Sitemap: https://example.org/index.xml",
+                "https://example.org/index.xml" => "<sitemapindex><sitemap><loc>https://example.org/part.xml</loc></sitemap></sitemapindex>",
+                "https://example.org/part.xml" => "<urlset><url><loc>https://example.org/article</loc></url><url><loc>http://127.0.0.1/private</loc></url></urlset>",
+                "https://example.org/article" => "<title>Article</title>",
+                _ => anyhow::bail!("missing fixture"),
+            };
+            Ok(FetchTextResult { content: content.to_owned(), content_type: None, headers: Default::default(), status: 200, final_url: None, response_time_ms: 0 })
+        }, |_, _| true).unwrap();
+        assert_eq!(results.seeds.len(), 1);
+        assert!(visited.contains("https://example.org/article"));
+        assert!(!visited.contains("http://127.0.0.1/private"));
+    }
 
     #[test]
     fn reject_unsupported_sources_before_discovery() {

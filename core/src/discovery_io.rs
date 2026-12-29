@@ -46,8 +46,13 @@ fn builder() -> reqwest::ClientBuilder {
         .no_proxy()
         .redirect(reqwest::redirect::Policy::none())
 }
-pub fn client() -> Result<reqwest::Client> {
-    Ok(builder().build()?)
+pub fn client(policy: Option<crate::network::Policy>) -> Result<reqwest::Client> {
+    let mut transport = builder();
+    if let Some(policy) = policy {
+        // Resolve once, at connect time, and hand only checked addresses to the socket.
+        transport = transport.dns_resolver(std::sync::Arc::new(GuardedDns(policy)));
+    }
+    Ok(transport.build()?)
 }
 
 struct GuardedDns(crate::network::Policy);
@@ -192,7 +197,7 @@ async fn fetch_raw(
     let mut url = checked_url(input, opts.public_only)?;
     let mut headers = request_headers(opts);
     ensure!(
-        !opts.public_only || opts.proxy.is_none(),
+        (!opts.public_only && opts.network_policy.is_none()) || opts.proxy.is_none(),
         "Public address validation cannot be combined with a proxy"
     );
     let mut client = std::borrow::Cow::Borrowed(client);
@@ -476,6 +481,43 @@ mod tests {
         assert_eq!(results[2].as_ref().unwrap().status, 404);
         server.join().unwrap();
     }
+    #[test]
+    fn public_discovery_checks_resolved_addresses_for_parallel_fetches() {
+        use crate::network::Policy;
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.set_nonblocking(true).unwrap();
+        let url = format!(
+            "http://localhost:{}/doc",
+            listener.local_addr().unwrap().port()
+        );
+        let opts = FetchTextOptions {
+            network_policy: Some(Policy::Public),
+            timeout_ms: 1000,
+            ..Default::default()
+        };
+        let cancelled = AtomicBool::new(false);
+        for fetch in [
+            crate::discovery_parallel::fetch,
+            crate::discovery_parallel::fetch_heads,
+        ] {
+            let jobs = vec![(url.clone(), opts.clone())];
+            assert!(fetch(jobs, 1, &cancelled)[0].is_err());
+        }
+        let checks = crate::seed::Options {
+            network_policy: Some(Policy::Public),
+            respect_robots: true,
+            live_check: true,
+            request_timeout_ms: 1000,
+            ..Default::default()
+        };
+        let results = crate::seed_checks::run(vec![url], &checks, &cancelled).unwrap();
+        assert_eq!(results[0]["status"], "not_valid");
+        assert_eq!(
+            listener.accept().unwrap_err().kind(),
+            std::io::ErrorKind::WouldBlock
+        );
+    }
+
     #[test]
     fn cancellation_interrupts_pending_work_and_public_guard_rejects_loopback() {
         let cancelled = AtomicBool::new(false);

@@ -10,7 +10,7 @@ use std::{
     time::{Duration, Instant},
 };
 pub fn run(urls: Vec<String>, options: &Options, cancelled: &AtomicBool) -> Result<Vec<Value>> {
-    let client = crate::discovery_io::client()?;
+    let client = crate::discovery_io::client(options.network_policy)?;
     checks(urls, options, cancelled, async |url, opts| {
         crate::discovery_io::fetch(&client, url, opts, cancelled).await
     })
@@ -81,6 +81,7 @@ pub fn checks(
         let result = fetch(
             url,
             &FetchTextOptions {
+                network_policy: options.network_policy,
                 method: Method::Head,
                 timeout_ms,
                 ..Default::default()
@@ -99,7 +100,8 @@ pub fn checks(
             let url = url.as_str();
             let mut status = "unknown";
             let (allowed, delay) = if options.respect_robots {
-                crate::robots::check_async(url, &options.user_agent, &fetch).await
+                crate::robots::check_async(url, &options.user_agent, options.network_policy, &fetch)
+                    .await
             } else {
                 (true, None)
             };

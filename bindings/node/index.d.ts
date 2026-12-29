@@ -1,4 +1,5 @@
 export * from './api';
+import type { Format, Page, RestCrawlResult } from './api';
 /** Callback-scoped Chromium adapter; commands reject once the hook completes. */
 export interface HookBrowser { backend: 'chromiumoxide'; version(): string }
 export interface HookCookie { name: string; value: string; domain: string; path: string; expires: number; httpOnly: boolean; secure: boolean; sameSite: 'Strict'|'Lax'|'None'; partitionKey?: string; _crHasCrossSiteAncestor?: boolean }
@@ -157,6 +158,7 @@ export interface DeepCrawlOptions {
 
 /** Supported HTTP subset; HTTP proxy endpoints are supported. */
 export interface FetchTextOptions {
+  networkPolicy?: 'local' | 'public';
   proxy?: WebCrawlerProxy;
   timeoutMs?: number;
   headers?: Record<string, string>;
@@ -229,6 +231,7 @@ export class CrawlMemoryPressureError extends Error {
 }
 
 export interface MapOptions {
+  networkPolicy?: 'local' | 'public';
   limit?: number;
   search?: string;
   ignoreQueryParameters?: boolean;
@@ -278,6 +281,7 @@ export interface SmartCrawlOptions {
   persistence?: { resumeFrom?: string; saveStatePath?: string; initializeRepositoryService?: boolean; };
 }
 export interface SeedDomainOptions {
+  networkPolicy?: 'local' | 'public';
   maxUrls?: number; pattern?: string; filterNonsenseUrls?: boolean;
   includePaths?: string[]; excludePaths?: string[];
   sources?: Array<'sitemap' | 'llms_txt' | 'cc'>;
@@ -316,10 +320,29 @@ export interface CrawlServiceConfig {
   orchestrator?: { memory?: { memoryThresholdPercent?: number; criticalThresholdPercent?: number; recoveryThresholdPercent?: number; checkInterval?: number; maxSessionPermit?: number; fairnessTimeout?: number; memoryWaitTimeout?: number | null; } };
   webCrawler?: CrawlOptions & { headless?: true; chromeChannel?: 'chrome' };
 }
-export class bulkcrawl {
+export type RemoteOptions =
+  | { apiUrl: string; apiKey?: string; mode?: 'server'; timeoutMs?: number }
+  | { apiKey: string; apiUrl?: string; mode?: 'cloud'; timeoutMs?: number }
+  | { mode: 'cloud' | 'server'; apiUrl?: never; apiKey?: string; timeoutMs?: number };
+export interface ScrapeOptions {
+  /** Native only. Disable browser fallback, including on JavaScript challenges. */
+  httpOnly?: boolean;
+  /** Native only. */
+  networkPolicy?: 'local' | 'public';
+  formats?: Format[];
+  timeout?: number;
+  waitForSelector?: string;
+  waitAfterLoad?: number;
+  abortSignal?: AbortSignal;
+}
+/** @deprecated Use BulkCrawl. */
+export { BulkCrawl as bulkcrawl };
+export class BulkCrawl {
   close(): Promise<void>;
-  constructor(config?: CrawlServiceConfig | string);
-  static fromConfigFile(path: string): bulkcrawl;
+  constructor(config?: CrawlServiceConfig | RemoteOptions | string);
+  scrape(url: string, options?: ScrapeOptions): Promise<Page>;
+  crawl(url: string, options?: ScrapeOptions & { maxPages?: number; maxDepth?: number }): Promise<RestCrawlResult>;
+  static fromConfigFile(path: string): BulkCrawl;
   smartCrawl(rootUrl: string, options: SmartCrawlOptions & { stream: true }): Promise<AsyncGenerator<CrawlResult, void, unknown>>;
   smartCrawl(rootUrl: string, options: SmartCrawlOptions & { stream?: false }): Promise<CrawlResult[]>;
   seedUrls(domain: string, options?: SeedDomainOptions): Promise<UrlSeed[]>;

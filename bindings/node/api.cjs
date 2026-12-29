@@ -168,7 +168,7 @@ class BulkcrawlCloud {
     } catch (error) {
       if (signal?.aborted) throw signal.reason;
       if (deadline.aborted)
-        throw new BulkcrawlError('WAIT_TIMEOUT', 'Polling expired. Resume with the same run ID.');
+        throw new BulkcrawlError('WAIT_TIMEOUT', 'Polling expired. Resume with run ID ' + runId);
       throw error;
     }
   }
@@ -200,3 +200,106 @@ class SelfHosted {
 exports.BulkcrawlCloud = BulkcrawlCloud;
 exports.SelfHosted = SelfHosted;
 exports.BulkcrawlError = BulkcrawlError;
+
+function checkKeys(options, allowed) {
+  for (const key of Object.keys(options)) {
+    if (!allowed.includes(key)) throw new TypeError('Unsupported remote option: ' + key);
+  }
+}
+
+function checkFormats(formats) {
+  if (!Array.isArray(formats) || !formats.length ||
+      formats.some(f => !['markdown', 'text', 'rawHtml', 'cleanHtml', 'links'].includes(f)))
+    throw new TypeError('Invalid output formats');
+}
+
+// Keep the two wire protocols behind a single completed-result interface.
+class Remote {
+  #server;
+  #cloud;
+  constructor(options) {
+    checkKeys(options, ['apiUrl', 'apiKey', 'mode', 'timeoutMs']);
+    const { apiUrl, apiKey, mode, timeoutMs } = options;
+    if (mode !== undefined && !['cloud', 'server'].includes(mode)) throw new TypeError('Invalid mode');
+    const hasUrl = Object.hasOwn(options, 'apiUrl');
+    if (hasUrl && !apiUrl) throw new TypeError('An API URL is required');
+    if (mode === 'server' || (hasUrl && mode !== 'cloud')) {
+      this.#server = new SelfHosted({ baseUrl: apiUrl, apiKey, timeoutMs });
+    } else {
+      if (!apiKey && (hasUrl || mode !== 'cloud')) throw new TypeError('An explicit API key is required');
+      this.#cloud = new BulkcrawlCloud({ baseUrl: apiUrl, apiKey, timeoutMs });
+    }
+  }
+  async #finish(run, request) {
+    const done = await this.#cloud.waitForRun(run.id, request);
+    if (done.status !== 'completed')
+      throw new BulkcrawlError('RUN_FAILED', 'Cloud run ' + run.id + ' ' + done.status);
+    return done;
+  }
+  async #pages(run, formats, maxPages, request) {
+    await this.#finish(run, request);
+    const pages = [];
+    for (let page = 1; pages.length < maxPages; page++) {
+      const { results, total } = await this.#cloud.listResults(run.id, { page, limit: 50, ...request });
+      if (!Array.isArray(results) || !Number.isSafeInteger(total) || total < 0 ||
+          (!results.length && total > pages.length))
+        throw new BulkcrawlError('INVALID_RESPONSE', 'Invalid cloud results');
+      for (const row of results) {
+        if (!row?.url || !row.id) throw new BulkcrawlError('INVALID_RESPONSE', 'Missing page URL or ID');
+        if (row.error_message || row.status_code >= 400) {
+          pages.push({ url: row.url, success: false, data: null, error: {
+            code: 'CRAWL_ERROR', message: row.error_message || 'HTTP ' + row.status_code,
+            statusCode: row.status_code,
+          } });
+        } else {
+          const data = { status: row.status_code, redirectedUrl: row.final_url || row.url, metadata: row.metadata };
+          for (const type of formats) {
+            if (type === 'links') {
+              data.links = row.links ?? [];
+              continue;
+            }
+            const content = await this.#cloud.getResultContent(run.id, row.id, { type, ...request });
+            data[type] = { content, contentLength: content.length, wordCount: content.match(/\S+/gu)?.length ?? 0 };
+          }
+          pages.push({ url: row.url, success: true, data });
+        }
+        if (pages.length === maxPages) break;
+      }
+      if (pages.length >= total) break;
+    }
+    return pages;
+  }
+  async scrape(url, { abortSignal: signal, ...options }) {
+    checkFormats(options.formats);
+    if (this.#server) return this.#server.scrape({ url, options }, { signal });
+    checkKeys(options, ['formats', 'waitForSelector', 'waitAfterLoad', 'timeout']);
+    const run = await this.#cloud.crawl({ urls: [url], options }, { signal });
+    const [page] = await this.#pages(run, options.formats, 1, { signal });
+    if (!page) throw new BulkcrawlError('INVALID_RESPONSE', 'Cloud scrape returned no page');
+    return page;
+  }
+  async crawl(url, { maxPages, maxDepth, abortSignal: signal, ...options }) {
+    checkFormats(options.formats);
+    if (this.#server) return this.#server.crawl({ url, options, maxPages, maxDepth }, { signal });
+    if (maxDepth === 0) {
+      const page = await this.scrape(url, { ...options, abortSignal: signal });
+      return { success: page.success, pages: [page], maxPages, maxDepth };
+    }
+    checkKeys(options, ['formats', 'waitForSelector', 'waitAfterLoad', 'timeout']);
+    const config = { maxPages, maxDepth, restrictToStartPath: true };
+    const run = await this.#cloud.deepCrawl({ url, config, options }, { signal });
+    const pages = await this.#pages(run, options.formats, maxPages, { signal });
+    return { success: pages.length > 0 && pages.every(p => p.success), pages, maxPages, maxDepth };
+  }
+  async map(url, { abortSignal: signal, limit = 100, ...rest }) {
+    if (!Number.isSafeInteger(limit) || limit < 1) throw new RangeError('Invalid link limit');
+    const config = { limit, ...rest };
+    if (this.#server) return this.#server.map({ url, ...config }, { signal });
+    checkKeys(config, ['limit', 'search', 'timeout', 'includeSubdomains', 'ignoreQueryParameters']);
+    const run = await this.#cloud.map({ url, config }, { signal });
+    const { result_data: result } = await this.#finish(run, { signal });
+    if (!Array.isArray(result?.links)) throw new BulkcrawlError('INVALID_RESPONSE', 'Missing map links');
+    return result;
+  }
+}
+exports.Remote = Remote;

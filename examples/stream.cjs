@@ -1,8 +1,8 @@
-const { bulkcrawl } = require('@bulkgrid/bulkcrawl');
+const { BulkCrawl } = require('@bulkgrid/bulkcrawl');
 
 async function main(urls) {
   if (!urls.length) throw Error('Provide at least one HTTP or HTTPS URL');
-  const client = new bulkcrawl();
+  const client = new BulkCrawl();
   try {
     const pages = client.crawlMany(urls, {
       stream: true, concurrency: 4, useHttp: true, httpOnly: true, formats: ['markdown']

@@ -23,6 +23,13 @@ pub enum Error {
     Response,
     #[error("polling expired; resume with the same run ID")]
     WaitTimeout,
+    #[error("cloud run {id} ended with status {status}")]
+    RunFailed { id: String, status: String },
+    #[error("cloud polling expired for run {0}; the run may still be active")]
+    RunTimeout(String),
+    #[cfg(feature = "native")]
+    #[error(transparent)]
+    Native(#[from] anyhow::Error),
 }
 
 pub type Result<T> = std::result::Result<T, Error>;

@@ -72,7 +72,7 @@ def settings(base_url: str, key: str | None, timeout: float) -> dict[str, Any]:
         or not (url.scheme == "https" or (local and url.scheme == "http"))
     ):
         raise ValueError("Expected an HTTPS origin or loopback HTTP origin")
-    headers = {"user-agent": "bulkcrawl-python/0.1.1"}
+    headers = {"user-agent": "bulkcrawl-python/0.2.0"}
     if key is not None:
         if not key or not all("!" <= c <= "~" for c in key):
             raise ValueError("Invalid API key")

@@ -28,7 +28,12 @@ fn batch(
 ) -> Vec<Result<FetchTextResult>> {
     let count = jobs.len();
     let result = io::drive(cancelled, async {
-        let client = io::client()?;
+        let policy = jobs.first().and_then(|(_, opts)| opts.network_policy);
+        anyhow::ensure!(
+            jobs.iter().all(|(_, opts)| opts.network_policy == policy),
+            "Cannot share a discovery connection pool between network policies"
+        );
+        let client = io::client(policy)?;
         let request = async |url: &str, opts: &FetchTextOptions| {
             io::fetch(&client, url, opts, cancelled).await
         };

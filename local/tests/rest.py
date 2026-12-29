@@ -92,11 +92,17 @@ class Fixture(http.server.BaseHTTPRequestHandler):
                     return self.send(400, {})
                 return self.send(200, {"id": "run", "status": "pending", "type": data["type"]})
         elif path == "runs/run":
-            return self.send(200, {"id": "run", "status": "completed"})
+            return self.send(200, {"id": "run", "status": "completed",
+                                   "result_data": {"success": True, "links": [{"url": origin}]}})
         elif path == "runs/pending":
             return self.send(200, {"id": "pending", "status": "processing"})
         elif path in ("runs/failed", "runs/cancelled"):
             return self.send(200, {"id": "run", "status": path.split("/")[1]})
+        elif path == "runs/run/results" and parse_qs(url.query) == {"page": ["1"], "limit": ["50"]}:
+            return self.send(200, {"page": 1, "limit": 50, "total": 2, "results": [
+                {"id": "a/b", "url": origin, "status_code": 200, "links": [{"href": origin}]},
+                {"id": "missing", "url": origin + "/missing", "status_code": 404},
+            ]})
         elif path == "runs/run/results" and parse_qs(url.query) == {"page": ["2"], "limit": ["1"]}:
             return self.send(200, {"page": 2, "limit": 1, "total": 2, "results": [{"id": "a/b"}]})
         elif path == "runs/run/results/a%2Fb/content" and parse_qs(url.query) == {

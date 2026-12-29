@@ -38,12 +38,13 @@ with tempfile.TemporaryDirectory(prefix='bulkcrawl-package-') as temp:
     with tempfile.TemporaryDirectory(prefix='bulkcrawl-install-') as installed:
         subprocess.run([NPM,'install','--ignore-scripts','--no-audit','--no-fund','--offline',str(archive)],cwd=installed,check=True)
         subprocess.run(['node','--input-type=module','-e',"""
-            import { bulkcrawl, SelfHosted, BulkcrawlCloud, BulkcrawlError } from '@bulkgrid/bulkcrawl';
+            import { BulkCrawl, SelfHosted, BulkcrawlCloud, BulkcrawlError } from '@bulkgrid/bulkcrawl';
             import { strict as assert } from 'node:assert';
+            assert.equal(typeof BulkCrawl, 'function');
             assert.equal(typeof SelfHosted, 'function');
             assert.equal(typeof BulkcrawlCloud, 'function');
             assert.equal(typeof BulkcrawlError, 'function');
-            await new bulkcrawl().close();
+            await new BulkCrawl().close();
         """],cwd=installed,check=True)
         check_example(installed,['node'],'stream.cjs')
     print(archive)

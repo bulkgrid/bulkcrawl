@@ -87,6 +87,12 @@ pub async fn deep_seeds(root: &str, options: &bulkcrawl_core::deep::DeepOptions)
     else {
         return vec![];
     };
+    // A public crawl must never relax its policy for a nested discovery step.
+    if let Some(policy) = options.crawl_options.get("networkPolicy")
+        && (policy == "public" || seed["networkPolicy"].is_null())
+    {
+        seed["networkPolicy"] = policy.clone();
+    }
     let root_url = url::Url::parse(root).ok();
     let scope = root_url
         .as_ref()
