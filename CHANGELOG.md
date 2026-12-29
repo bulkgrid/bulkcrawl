@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - Keep short paths such as `/ai`, `/go`, `/uk` and `/v1` during URL seeding
   with the default filters enabled.

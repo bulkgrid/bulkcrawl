@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/bulkgrid/bulkcrawl"><img src="https://img.shields.io/github/stars/bulkgrid/bulkcrawl?style=social&amp;label=Star%20Bulkcrawl" alt="Star Bulkcrawl on GitHub"></a>
-  <a href="docs/release-notes.md"><img src="https://img.shields.io/badge/version-0.2.0-4f8968" alt="Version 0.2.0"></a>
+  <a href="docs/release-notes.md"><img src="https://img.shields.io/badge/version-0.2.1-4f8968" alt="Version 0.2.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4f8968" alt="MIT license"></a>
   <a href="#use-your-language"><img src="https://img.shields.io/badge/SDKs-Rust%20%C2%B7%20Python%20%C2%B7%20Node.js-111111" alt="Rust, Python and Node.js SDKs"></a>
   <a href="https://github.com/bulkgrid/bulkgrid"><img src="https://img.shields.io/github/stars/bulkgrid/bulkgrid?style=social&amp;label=Star%20Bulkgrid" alt="Star Bulkgrid on GitHub"></a>

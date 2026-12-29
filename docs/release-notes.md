@@ -1,27 +1,18 @@
-# Bulkcrawl 0.2.0
+# Bulkcrawl 0.2.1
 
-Use `BulkCrawl` in Node.js, Python and Rust. Choose native crawling, your
-own server or Bulkgrid Cloud once and use `scrape`, `crawl` and `map` in
-all three modes. Python also includes `AsyncBulkCrawl`.
+## Short URLs in sitemap discovery
 
-The Linux x64 npm addon now targets glibc 2.28, including Amazon Linux 2023.
-Sitemap seeding, mapping and HTTP-only crawling run without Chrome. Use
-`networkPolicy: 'public'` for untrusted targets. See the
-[Next.js and Lambda setup](https://github.com/bulkgrid/bulkcrawl/blob/main/docs/bindings.md#nextjs-on-vercel-and-aws-lambda).
+Bulkcrawl now keeps short paths such as `/ai`, `/go`, `/uk`, `/v1` and `/x/y`
+when seeding from sitemaps, `llms.txt` and Common Crawl. The default filter
+still skips login pages, robots files and print URLs.
 
-## Upgrading from 0.1.0
+If you set `filterNonsenseUrls: false` to keep short paths, you can remove
+that setting after upgrading. The public network policy and explicit path
+filters still apply. No API changes are required.
 
-**Node.js** — the lowercase alias still works. For new code, replace `import { bulkcrawl }` with `import { BulkCrawl }`
-from `@bulkgrid/bulkcrawl` and call `new BulkCrawl()` for native crawling.
-Use `new BulkCrawl({ apiUrl })` for a self-hosted server or
-`new BulkCrawl({ apiKey })` for Bulkgrid Cloud. The combined client waits
-for cloud results. Keep using `BulkcrawlCloud` to manage background jobs.
-
-The native crawler no longer calls Brave Search. If you used `seedSearch` in
-Node.js or Python, pass the URLs from your search provider to `crawlMany`.
-Remove `search` from `seedOptions.sources`. Supported sources are `sitemap`,
-`llms_txt` and `cc` (Common Crawl). The `map` text filter and BM25 ranking
-still work on discovered URLs.
+For the combined client and Linux deployment instructions, see the
+[0.2.0 release notes](https://github.com/bulkgrid/bulkcrawl/releases/tag/v0.2.0)
+and the [Next.js and Lambda setup](https://github.com/bulkgrid/bulkcrawl/blob/v0.2.1/docs/bindings.md#nextjs-on-vercel-and-aws-lambda).
 
 ## Overview
 
