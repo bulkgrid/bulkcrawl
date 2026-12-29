@@ -187,6 +187,20 @@ struct Origin {
     rules: Option<(std::time::Instant, std::result::Result<Robots, ()>)>,
     next: std::time::Instant,
 }
+impl Origin {
+    /// A wakeup is a chance to check again. Only an admitted request starts a delay.
+    fn admit(
+        &mut self,
+        now: std::time::Instant,
+        delay: std::time::Duration,
+    ) -> Option<std::time::Instant> {
+        if now < self.next {
+            return Some(self.next);
+        }
+        self.next = now + delay;
+        None
+    }
+}
 impl CrawlPolicy {
     pub fn new(respect: bool, delay_ms: u64) -> Self {
         Self {
@@ -227,16 +241,19 @@ impl CrawlPolicy {
         };
         // A short polling lock keeps cancellation/deadlines bounded even when
         // another worker is fetching this origin's robots document.
-        let mut origin = loop {
-            ensure!(
-                !cancelled.load(Ordering::Relaxed) && Instant::now() < deadline,
-                "Crawl policy cancelled or timed out"
-            );
-            if let Ok(guard) = entry.try_lock() {
-                break guard;
+        let lock = || -> Result<_> {
+            loop {
+                ensure!(
+                    !cancelled.load(Ordering::Relaxed) && Instant::now() < deadline,
+                    "Crawl policy cancelled or timed out"
+                );
+                if let Ok(guard) = entry.try_lock() {
+                    return Ok(guard);
+                }
+                std::thread::sleep(Duration::from_millis(10));
             }
-            std::thread::sleep(Duration::from_millis(10));
         };
+        let mut origin = lock()?;
         let mut delay = self.minimum;
         if self.respect {
             if origin
@@ -293,19 +310,25 @@ impl CrawlPolicy {
                 delay = delay.max(Duration::from_secs_f64(seconds));
             }
         }
-        let slot = origin.next.max(Instant::now());
-        ensure!(slot < deadline, "Crawl delay exceeds the request deadline");
-        origin.next = slot + delay;
-        drop(origin);
-        while Instant::now() < slot {
-            ensure!(
-                !cancelled.load(Ordering::Relaxed) && Instant::now() < deadline,
-                "Crawl policy cancelled or timed out"
-            );
-            std::thread::sleep(
-                slot.saturating_duration_since(Instant::now())
-                    .min(Duration::from_millis(20)),
-            );
+        ensure!(
+            Instant::now() < deadline,
+            "Crawl delay exceeds the request deadline"
+        );
+        while let Some(slot) = origin.admit(Instant::now(), delay) {
+            ensure!(slot < deadline, "Crawl delay exceeds the request deadline");
+            drop(origin);
+            while Instant::now() < slot {
+                ensure!(
+                    !cancelled.load(Ordering::Relaxed) && Instant::now() < deadline,
+                    "Crawl policy cancelled or timed out"
+                );
+                std::thread::sleep(
+                    slot.saturating_duration_since(Instant::now())
+                        .min(Duration::from_millis(20)),
+                );
+            }
+            // A sibling may have started while this worker was asleep.
+            origin = lock()?;
         }
         Ok(())
     }
@@ -313,6 +336,24 @@ impl CrawlPolicy {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn delayed_wakeups_do_not_compress_the_next_crawl_delay() {
+        use std::time::{Duration, Instant};
+        let start = Instant::now();
+        let delay = Duration::from_millis(200);
+        let mut origin = Origin {
+            rules: None,
+            next: start,
+        };
+        assert_eq!(origin.admit(start, delay), None);
+        let ready = start + delay;
+        assert_eq!(origin.admit(start, delay), Some(ready));
+        assert_eq!(origin.admit(start, delay), Some(ready));
+        let late = ready + Duration::from_millis(60);
+        assert_eq!(origin.admit(late, delay), None);
+        assert_eq!(origin.admit(ready + delay, delay), Some(late + delay));
+        assert_eq!(origin.admit(late + delay, delay), None);
+    }
     #[test]
     fn encoded_unreserved_paths_and_empty_specific_groups() {
         let robots = Robots::parse(

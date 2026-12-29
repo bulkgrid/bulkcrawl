@@ -7,6 +7,7 @@
 - Enforce the public network policy on discovery, including robots, nested
   sitemaps, redirects and parallel metadata checks. Keep explicit origin
   ports when probing for sitemaps.
+- Preserve the per-origin crawl delay when a waiting worker wakes up late.
 
 - Added `BulkCrawl` for Rust, Python and Node.js and `AsyncBulkCrawl` for
   Python. Choose native, self-hosted or Cloud once, then use `scrape`, `crawl`
