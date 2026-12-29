@@ -129,8 +129,6 @@ class bulkcrawl {
   async seedUrls(domain, options = {}) { return (await this.seedUrlsWithStats(domain, options)).seeds; }
   async seedUrlsWithStats(domain, options = {}) { return JSON.parse(await addon().seedDomainJson(domain, JSON.stringify(options))); }
 
-  async seedSearch(query, options = {}) { return JSON.parse(await addon().seedSearchJson(query, JSON.stringify(options))); }
-
   async map(url, options = {}) {
     const { abortSignal, ...input } = options;
     abortSignal?.throwIfAborted();

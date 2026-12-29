@@ -66,30 +66,6 @@ pub fn summarize_paths_json(urls: Vec<String>, options: &str) -> Result<String> 
     Ok(serde_json::to_string(&result)?)
 }
 
-pub async fn seed_search_json(query: String, options: String) -> Result<String> {
-    let options: bulkcrawl_core::search::SearchOptions = serde_json::from_str(&options)?;
-    let config = bulkcrawl_core::search::SearchConfig {
-        api_key: std::env::var("BRAVE_API_KEY").unwrap_or_default(),
-        safe_search: Some(std::env::var("BRAVE_SAFE_SEARCH").unwrap_or_else(|_| "moderate".into())),
-    };
-    let result = crate::blocking::run(move || {
-        bulkcrawl_core::search::seed_search(&query, &options, &config, |url, headers| {
-            let response = bulkcrawl_core::http::fetch_text_content(
-                url,
-                &bulkcrawl_core::http::FetchTextOptions {
-                    headers: headers.clone(),
-                    ..Default::default()
-                },
-                &AtomicBool::new(false),
-            )?;
-            ensure!((200..300).contains(&response.status), "Search failed");
-            Ok(serde_json::from_str(&response.content)?)
-        })
-    })
-    .await?;
-    Ok(serde_json::to_string(&result)?)
-}
-
 pub async fn seed_domain_json(domain: String, options: String) -> Result<String> {
     let options: bulkcrawl_core::seed::Options = serde_json::from_str(&options)?;
     let cancellation = Arc::new(MapCancellation::default());

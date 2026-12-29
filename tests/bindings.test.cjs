@@ -65,6 +65,15 @@ test('deep crawl public entry preserves promised stream and empty batch shapes',
   assert.deepEqual(await client.crawlDeep('invalid-url', { maxDepth: 1, seedOptions: {} }), []);
 });
 
+test('unsupported sources fail before seeding or starting a deep crawl', async () => {
+  const client = new bulkcrawl();
+  const seedOptions = { sources: ['search'] };
+  assert.equal('seedSearch' in client, false);
+  await assert.rejects(client.seedUrls('example.com', seedOptions), /Unknown seeding source/);
+  await assert.rejects(client.crawlDeep('invalid-url', { maxDepth: 1, seedOptions }), /Unknown seeding source/);
+  await client.close();
+});
+
 test('proxy options reach Rust validation without exposing credentials', async () => {
   const {bulkcrawl}=require('../bindings/node');
   const client=new bulkcrawl();

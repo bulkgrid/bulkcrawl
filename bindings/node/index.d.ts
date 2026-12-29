@@ -280,7 +280,7 @@ export interface SmartCrawlOptions {
 export interface SeedDomainOptions {
   maxUrls?: number; pattern?: string; filterNonsenseUrls?: boolean;
   includePaths?: string[]; excludePaths?: string[];
-  sources?: Array<'sitemap' | 'llms_txt' | 'cc' | 'search'>;
+  sources?: Array<'sitemap' | 'llms_txt' | 'cc'>;
   liveCheck?: boolean; respectRobots?: boolean; userAgent?: string;
   requestTimeoutMs?: number; concurrency?: number; hitsPerSec?: number;
   extractHead?: boolean; query?: string; scoreThreshold?: number;
@@ -299,8 +299,6 @@ export interface SeedDomainResult { seeds: UrlSeed[]; stats: {
   sitemapExpanded: number; sitemapFetchFailures: number; ccAttempted: boolean;
   ccAdded: number; totalDiscovered: number;
 }; }
-export interface SearchDiscoveryConfig { maxUrls?: number; count?: number; language?: string; }
-export interface SearchUrlSeed { url: string; title: string; description: string; language: string; age?: string; }
 export function closeProxyDispatchers(): Promise<void>;
 export interface CrawlServiceConfig {
   networkPolicy?: 'local' | 'public';
@@ -326,7 +324,6 @@ export class bulkcrawl {
   smartCrawl(rootUrl: string, options: SmartCrawlOptions & { stream?: false }): Promise<CrawlResult[]>;
   seedUrls(domain: string, options?: SeedDomainOptions): Promise<UrlSeed[]>;
   seedUrlsWithStats(domain: string, options?: SeedDomainOptions): Promise<SeedDomainResult>;
-  seedSearch(query: string, options?: SearchDiscoveryConfig): Promise<SearchUrlSeed[]>;
   registerHook(name: HookName, handler: NonNullable<WebCrawlerHooks[HookName]>): () => void;
   registerHooks(hooks: WebCrawlerHooks): Array<() => void>;
   clearHooks(): void;

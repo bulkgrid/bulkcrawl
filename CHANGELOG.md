@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Removed Brave Search seeding from the native crawler, including `seedSearch`
+  in Node.js and Python and `discovery::seed_search_json` in Rust. Pass URLs
+  from your search provider to `crawlMany`, or discover URLs with `sitemap`,
+  `llms_txt` or `cc`. Unsupported seed sources now fail before a deep crawl starts.
+
 ## 0.1.0
 
 - Install one SDK per language for native crawling, self-hosted REST and

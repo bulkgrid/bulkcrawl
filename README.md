@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/bulkgrid/bulkcrawl"><img src="https://img.shields.io/github/stars/bulkgrid/bulkcrawl?style=social&amp;label=Star%20Bulkcrawl" alt="Star Bulkcrawl on GitHub"></a>
-  <a href="docs/release-notes.md"><img src="https://img.shields.io/badge/version-0.1.0-4f8968" alt="Version 0.1.0"></a>
+  <a href="docs/release-notes.md"><img src="https://img.shields.io/badge/version-0.1.1-4f8968" alt="Version 0.1.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4f8968" alt="MIT license"></a>
   <a href="#use-your-language"><img src="https://img.shields.io/badge/SDKs-Rust%20%C2%B7%20Python%20%C2%B7%20Node.js-111111" alt="Rust, Python and Node.js SDKs"></a>
   <a href="https://github.com/bulkgrid/bulkgrid"><img src="https://img.shields.io/github/stars/bulkgrid/bulkgrid?style=social&amp;label=Star%20Bulkgrid" alt="Star Bulkgrid on GitHub"></a>
@@ -64,13 +64,13 @@ and page metadata.
 
 The [native bindings](docs/bindings.md) expose the advanced crawl, browser and
 extraction options below. The CLI, REST API and MCP each offer a smaller set
-of controls. Local crawling needs no API key. Hosted services, Brave Search
-and model providers require their own credentials.
+of controls. Local crawling needs no API key. Hosted services and model
+providers require their own credentials.
 
 ### Discover and prioritize pages
 
-- Map public sitemaps, filter by search text, include subdomains and ignore query parameters.
-- Seed a crawl from sitemaps, `llms.txt`, Common Crawl or Brave Search. Check live URLs, read page metadata and rank candidates with BM25.
+- Map public sitemaps, filter URLs by text, include subdomains and ignore query parameters.
+- Seed a crawl from sitemaps, `llms.txt` or Common Crawl. Check live URLs, read page metadata and rank candidates with BM25.
 - Crawl one URL, a list or a site breadth-first. Limit depth, page count and paths. Choose whether to follow external and document links.
 - Resolve relative links against redirects and HTML base URLs. [Collect links before cleaning](docs/extraction.md#link-destinations), remove duplicates and track each page's parent and depth.
 - Score candidate URLs with callbacks. Use `smartCrawl` to follow a query with keywords or embeddings, set stopping thresholds and save or resume progress.

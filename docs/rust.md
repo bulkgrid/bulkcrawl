@@ -4,7 +4,7 @@ Use `cargo add bulkcrawl` for a registry install. To use the release archive, ke
 the bundled core and Chromium driver alongside the library.
 
 ```sh
-cargo add --path /path/to/bulkcrawl-0.1.0-rust
+cargo add --path /path/to/bulkcrawl-0.1.1-rust
 cargo add serde_json
 cargo add tokio --features macros,rt-multi-thread
 ```

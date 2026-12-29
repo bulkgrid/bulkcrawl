@@ -113,7 +113,7 @@ notarization are not configured.
 
 Run `release.yml` with both version fields empty to validate without publishing.
 To prepare a regular GitHub release, run it on `main` with `draft_version`
-set to the exact package version, e.g. `0.1.0`. After the checks pass,
+set to the exact package version, e.g. `0.1.1`. After the checks pass,
 the workflow creates a draft targeting the tested commit. Pushing a version
 tag directly also prepares a draft. Use one method per release. Review
 the assets and [release notes](release-notes.md) before publishing the draft.
@@ -165,7 +165,7 @@ the generated crate's tests and verifies the Cargo package.
 ```sh
 python -m pip install "tomli-w>=1.2,<2"
 cargo fetch --locked
-python scripts/registry.py rust /path/to/assets 0.1.0 dist/registry-rust
+python scripts/registry.py rust /path/to/assets 0.1.1 dist/registry-rust
 cargo publish --locked --dry-run --manifest-path dist/registry-rust/Cargo.toml
 ```
 
@@ -175,8 +175,8 @@ install scripts. Download the `verified-npm-package` artifact or rebuild it
 from the four platform archives with the following commands.
 
 ```sh
-python scripts/registry.py node /path/to/assets 0.1.0 dist/registry-node
-npm publish ./dist/registry-node/bulkgrid-bulkcrawl-0.1.0.tgz --access public --dry-run
+python scripts/registry.py node /path/to/assets 0.1.1 dist/registry-node
+npm publish ./dist/registry-node/bulkgrid-bulkcrawl-0.1.1.tgz --access public --dry-run
 ```
 
 Keep release claims tied to evidence. Deterministic fixtures verify behavior;

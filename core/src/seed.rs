@@ -263,6 +263,14 @@ pub fn discover(
 
 type SeedChecker<'a> = &'a mut dyn FnMut(Vec<String>, &Options) -> Result<Vec<Value>>;
 
+pub fn validate_source(source: &str) -> Result<()> {
+    ensure!(
+        matches!(source, "sitemap" | "llms_txt" | "cc"),
+        "Unknown seeding source. Expected sitemap, llms_txt or cc"
+    );
+    Ok(())
+}
+
 fn discover_inner(
     input: &str,
     opts: &Options,
@@ -271,12 +279,9 @@ fn discover_inner(
     mut checker: Option<SeedChecker<'_>>,
     cancelled: Option<&AtomicBool>,
 ) -> Result<Output> {
-    ensure!(
-        opts.sources
-            .iter()
-            .all(|s| ["sitemap", "llms_txt", "cc", "search"].contains(&s.as_str())),
-        "Unknown seeding source"
-    );
+    for source in &opts.sources {
+        validate_source(source)?;
+    }
     let cache = crate::discovery_cache::Cache::disabled();
     let input = input.trim().trim_end_matches('/');
     let parsed = Url::parse(if input.contains("://") { input } else { "" })
@@ -1047,6 +1052,22 @@ fn url_score(query: &str, input: &str) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reject_unsupported_sources_before_discovery() {
+        let opts = Options {
+            sources: vec!["sitemap".into(), "search".into()],
+            ..Default::default()
+        };
+        let result = discover(
+            "example.org",
+            &opts,
+            |_, _| panic!("should not fetch"),
+            |_, _| panic!("should not check robots"),
+        );
+        assert!(result.is_err_and(|e| e.to_string().contains("Unknown seeding source")));
+    }
+
     #[test]
     fn reference_pipeline() {
         let cases: Vec<Value> =

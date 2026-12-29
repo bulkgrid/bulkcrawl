@@ -1,4 +1,14 @@
-# Bulkcrawl 0.1.0
+# Bulkcrawl 0.1.1
+
+## Upgrading from 0.1.0
+
+The native crawler no longer calls Brave Search. If you used `seedSearch` in
+Node.js or Python, pass the URLs from your search provider to `crawlMany`.
+Remove `search` from `seedOptions.sources`. Supported sources are `sitemap`,
+`llms_txt` and `cc` (Common Crawl). The `map` text filter and BM25 ranking
+still work on discovered URLs.
+
+## Overview
 
 Run a crawler locally from the command line or REST API, connect an MCP client
 over stdio, or use one SDK for your language. Bulkcrawl fetches static

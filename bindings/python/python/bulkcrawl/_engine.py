@@ -197,9 +197,6 @@ class bulkcrawl:
     async def seedUrlsWithStats(self, domain: str, options: dict | None = None):
         return json.loads(await _native.seed_domain_json(domain, json.dumps(options or {})))
 
-    async def seedSearch(self, query: str, options: dict | None = None):
-        return json.loads(await _native.seed_search_json(query, json.dumps(options or {})))
-
     async def map(self, url: str, options: dict | None = None) -> dict:
         return json.loads(await _native.map_json(url, json.dumps(options or {})))
 

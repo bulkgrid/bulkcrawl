@@ -71,6 +71,12 @@ async def check_async():
     from bulkcrawl import bulkcrawl
     client = bulkcrawl()
     try:
+        assert not hasattr(client, "seedSearch")
+        try:
+            await client.seedUrls(base, {"sources": ["search"]})
+            raise AssertionError("Expected unsupported seed source to fail")
+        except ValueError as exc:
+            assert "Unknown seeding source" in str(exc)
         page = await client.crawlUrl(target["url"], {"httpOnly": True, "useHttp": True, "formats": ["markdown"]})
         assert "Inventory" in page["data"]["markdown"]["content"]
     finally:

@@ -146,7 +146,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<HookSession>()?;
     module.add_function(wrap_pyfunction!(load_config_json, module)?)?;
     module.add_function(wrap_pyfunction!(config_options_json, module)?)?;
-    module.add_function(wrap_pyfunction!(seed_search_json, module)?)?;
     module.add_function(wrap_pyfunction!(seed_domain_json, module)?)?;
     module.add_function(wrap_pyfunction!(start_batch, module)?)?;
     module.add_function(wrap_pyfunction!(start_deep, module)?)?;
@@ -273,15 +272,6 @@ impl HookSession {
             })
         })
     }
-}
-
-#[pyfunction]
-fn seed_search_json(py: Python<'_>, query: String, options: String) -> PyResult<Bound<'_, PyAny>> {
-    pyo3_async_runtimes::tokio::future_into_py(py, async move {
-        bulkcrawl::discovery::seed_search_json(query, options)
-            .await
-            .map_err(|e| PyValueError::new_err(e.to_string()))
-    })
 }
 
 #[pyfunction]

@@ -16,8 +16,6 @@ pub mod routing;
 
 pub mod http_crawl;
 
-pub mod search;
-
 pub mod seed;
 
 mod discovery_cache;

@@ -250,13 +250,6 @@ impl HookSession {
 }
 
 #[napi]
-pub async fn seed_search_json(query: String, options: String) -> napi::Result<String> {
-    bulkcrawl::discovery::seed_search_json(query, options)
-        .await
-        .map_err(|e| napi::Error::from_reason(e.to_string()))
-}
-
-#[napi]
 pub fn load_config_json(input: String) -> napi::Result<String> {
     bulkcrawl::config::load_json(&input).map_err(|e| napi::Error::from_reason(format!("{e:#}")))
 }

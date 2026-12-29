@@ -645,6 +645,17 @@ impl CrawlBatch {
             options.crawl_options.is_object(),
             "crawlOptions must be an object"
         );
+        // Invalid sources must fail before discovery's network-error fallback to the root.
+        if let Some(sources) = options
+            .seed_options
+            .as_ref()
+            .and_then(|seed| seed.get("sources"))
+            .and_then(serde_json::Value::as_array)
+        {
+            for source in sources {
+                bulkcrawl_core::seed::validate_source(source.as_str().unwrap_or_default())?;
+            }
+        }
         let mut frontier = bulkcrawl_core::deep::Frontier::new(&root, &[], options.clone());
         let mut crawl = frontier.crawl_options();
         let concurrency = crawl
