@@ -140,6 +140,17 @@ fn children<'a>(n: &'a Node, pre: bool, refs: &mut CodeReferences<'a>) -> String
             let end = value.trim_end_matches(super::space).len();
             value.insert(end, '\n');
         }
+        // Avatars and icons often repeat their label in adjacent text.
+        if c.name == "img"
+            && value.starts_with("![")
+            && let Some(next) = n.children.get(i + 1)
+            && next.node_type == 3
+            && next.value.starts_with(char::is_alphanumeric)
+            && c.attr("alt")
+                .is_some_and(|alt| trim(alt) == trim(&next.value))
+        {
+            value.push(' ');
+        }
         // A separate permalink next to a title is often positioned with CSS.
         // Do not fuse its accessible label with the following identifier.
         if c.name == "a"
@@ -524,14 +535,127 @@ fn inline(content: &str, delimiter: &str) -> String {
         if content.ends_with(' ') { " " } else { "" }
     )
 }
+// A full-width description followed by labelled fields is a common way to
+// lay out a record. Require the entire table to fit before rendering any
+// cells, so a group heading or a total in a data grid cannot split the grid.
+fn record_layout(table: &Node, rows: &[&Node]) -> bool {
+    if matches!(table.attr("role"), Some("table" | "grid" | "treegrid"))
+        || table.children.iter().any(|child| {
+            matches!(
+                child.name.as_str(),
+                "caption" | "colgroup" | "thead" | "tfoot"
+            )
+        })
+    {
+        return false;
+    }
+    let mut description = false;
+    let mut fields = false;
+    for row in rows {
+        if row
+            .children
+            .iter()
+            .any(|c| c.name != "td" || c.attr("rowspan").is_some())
+        {
+            return false;
+        }
+        match row.children.as_slice() {
+            [] => continue,
+            [cell] if super::text::colspan(cell) == 2 => {
+                description |= cell.children.iter().any(|c| {
+                    c.node_type == 1 && c.name != "br"
+                        || c.node_type == 3 && !trim(&c.value).is_empty()
+                });
+            }
+            [label, value]
+                if description
+                    && super::text::colspan(label) == 1
+                    && super::text::colspan(value) == 1
+                    && trim(&label.text()).ends_with([':', '：']) =>
+            {
+                fields = true;
+            }
+            _ => return false,
+        }
+    }
+    fields
+}
+
+fn display_inline(node: &Node) -> bool {
+    node.attr("style")
+        .unwrap_or_default()
+        .rsplit(';')
+        .filter_map(|s| s.split_once(':'))
+        .find(|(key, _)| key.trim().eq_ignore_ascii_case("display"))
+        .is_some_and(|(_, value)| {
+            value
+                .split('!')
+                .next()
+                .unwrap_or_default()
+                .trim()
+                .eq_ignore_ascii_case("inline")
+        })
+}
+
+fn render_record<'a>(rows: &[&'a Node], refs: &mut CodeReferences<'a>) -> String {
+    let mut out = String::new();
+    let mut in_list = false;
+    for row in rows {
+        match row.children.as_slice() {
+            [cell] => {
+                let content = children(cell, false, refs);
+                let text = trim(&content);
+                if text.is_empty() {
+                    continue;
+                }
+                out.push_str("\n\n");
+                // Keep explicitly inline additions on the heading line.
+                if let [title, _, ..] = cell.children.as_slice()
+                    && super::heading(&title.name)
+                    && cell.children.iter().all(display_inline)
+                {
+                    out.push_str(&text.replace("\n\n", " "));
+                } else {
+                    out.push_str(text);
+                }
+                in_list = false;
+            }
+            [_, _] => {
+                out.push_str(if in_list { "\n-" } else { "\n\n-" });
+                for cell in &row.children {
+                    let content = children(cell, false, refs);
+                    for (i, line) in trim(&content).lines().enumerate() {
+                        out.push_str(if i == 0 {
+                            " "
+                        } else if line.is_empty() {
+                            "\n"
+                        } else {
+                            "\n  "
+                        });
+                        out.push_str(line);
+                    }
+                }
+                in_list = true;
+            }
+            _ => {}
+        }
+    }
+    out.push_str("\n\n");
+    out
+}
+
 fn table<'a>(n: &'a Node, refs: &mut CodeReferences<'a>) -> String {
     let mut nodes = Vec::new();
     n.elements(&mut nodes);
-    let rows: Vec<_> = nodes.iter().filter(|n| n.name == "tr").collect();
-    if nodes.iter().filter(|n| n.name == "table").count() > 1
-        || (rows.len() == 1 && rows[0].children.len() <= 1)
-    {
+    if nodes.iter().filter(|n| n.name == "table").nth(1).is_some() {
         return trim(&children(n, false, refs)).into();
+    }
+    let rows: Vec<_> = nodes.into_iter().filter(|n| n.name == "tr").collect();
+    if rows.len() == 1 && rows[0].children.len() <= 1 {
+        return trim(&children(n, false, refs)).into();
+    }
+    if record_layout(n, &rows) {
+        return render_record(&rows, refs);
     }
     let columns = rows.iter().map(|r| r.children.len()).max().unwrap_or(0);
     let mut out = String::with_capacity(rows.len() * 64);
@@ -826,6 +950,51 @@ mod tests {
 
     fn convert(html: &str) -> String {
         markdown(&super::super::parser::parse(html))
+    }
+
+    #[test]
+    fn renders_record_layouts_as_prose_and_fields_in_source_order() {
+        let output = convert(
+            r#"<p>Before</p><table>
+              <tr><td colspan="2"><h3 style="display:inline"><a href="/f">Ferry</a></h3>
+                <p style="DISPLAY: inline;">(A7)</p></td></tr>
+              <tr></tr><tr><td colspan="2">Harbour | East pier</td></tr>
+              <tr><td colspan="2"><p>Bring a ticket.</p><p>Board <em>early</em>.</p></td></tr>
+              <tr><td>Time:</td><td colspan="1">09:30</td></tr>
+              <tr><td><strong>Fare:</strong></td><td><a href="/fare">€9</a></td></tr>
+              <tr><td colspan="2">&nbsp;</td></tr>
+              <tr><td colspan="2"><h4>Return</h4><p>Evening</p></td></tr>
+              <tr><td>時刻：</td><td>?</td></tr>
+            </table><p>After</p>"#,
+        );
+        assert_eq!(
+            output,
+            "Before\n\n### [Ferry](/f) (A7)\n\nHarbour | East pier\n\nBring a ticket.\n\nBoard *early*.\n\n- Time: 09:30\n- **Fare:** [€9](/fare)\n\n#### Return\n\nEvening\n\n- 時刻： ?\n\nAfter"
+        );
+    }
+
+    #[test]
+    fn preserves_data_tables_even_with_spanning_rows_or_label_like_values() {
+        let section = "<tr><td colspan='2'>Section</td></tr>";
+        let field = "<tr><td>Time:</td><td>10:00</td></tr>";
+        for html in [
+            format!("<table><tr><th>Key</th><th>Value</th></tr>{section}{field}</table>"),
+            format!("<table>{section}{field}<tr><td>North</td><td>42</td></tr></table>"),
+            format!("<table>{section}{field}<tr><td rowspan='2'>A:</td><td>1</td></tr></table>"),
+            format!("<table>{field}{field}</table>"),
+            format!("<table role='grid'>{section}{field}</table>"),
+        ] {
+            let output = convert(&html);
+            assert!(output.contains("| Time: | 10:00 |"), "{output}");
+        }
+    }
+
+    #[test]
+    fn separates_an_image_from_its_repeated_label_without_changing_punctuation() {
+        assert_eq!(
+            convert(r#"<div><img src="/a" alt="Lee">Lee</div><p><img src="/b" alt="Logo">.</p>"#),
+            "![Lee](/a) Lee\n\n![Logo](/b)."
+        );
     }
 
     #[test]

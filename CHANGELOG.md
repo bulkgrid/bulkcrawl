@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Render full-width descriptions and labelled fields in headerless layout
+  tables as Markdown paragraphs and lists. Separate images from adjacent
+  text that repeats their label.
+
 ## 0.2.2
 
 - Preserve numeric `error.statusCode` for HTTP failures in single, batch

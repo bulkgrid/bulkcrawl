@@ -60,7 +60,7 @@ fn visible_text(n: &Node) -> String {
 fn boundary(s: &str) -> &str {
     s.trim_matches([' ', '\n'])
 }
-fn colspan(n: &Node) -> usize {
+pub(super) fn colspan(n: &Node) -> usize {
     // JavaScript parseInt accepts a sign and a decimal prefix, then clamps 1..100.
     let raw = n.attr("colspan").unwrap_or("1").trim_start_matches(space);
     if raw.starts_with('-') {
