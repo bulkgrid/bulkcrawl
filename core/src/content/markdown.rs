@@ -108,6 +108,31 @@ fn escaped(s: &str) -> String {
     }
     s
 }
+// A byline or event label can use a block wrapper for its inline content.
+// Only join a complete, explicitly separated time row. A paragraph, list
+// or hard break inside either field still needs its own line.
+fn time_separator<'a>(left: &Node, separator: &'a Node, right: &Node) -> Option<&'a str> {
+    fn inline_only(n: &Node) -> bool {
+        n.children
+            .iter()
+            .all(|c| !block(&c.name) && c.name != "br" && inline_only(c))
+    }
+    if !matches!(
+        (left.name.as_str(), right.name.as_str()),
+        ("div", "time") | ("time", "div")
+    ) {
+        return None;
+    }
+    let text = match separator.children.as_slice() {
+        [] if separator.node_type == 3 => separator,
+        [text] if separator.name == "span" && text.node_type == 3 => text,
+        _ => return None,
+    };
+    let marker = trim(&text.value);
+    (matches!(marker, "-" | "–" | "—" | "·" | "•" | "|") && inline_only(left) && inline_only(right))
+        .then_some(marker)
+}
+
 fn children<'a>(n: &'a Node, pre: bool, refs: &mut CodeReferences<'a>) -> String {
     if let [text] = n.children.as_slice()
         && text.node_type == 3
@@ -115,6 +140,17 @@ fn children<'a>(n: &'a Node, pre: bool, refs: &mut CodeReferences<'a>) -> String
         && !super::heading(&n.name)
     {
         return escaped(&text.value);
+    }
+    if !pre
+        && let [left, separator, right] = n.children.as_slice()
+        && let Some(marker) = time_separator(left, separator, right)
+    {
+        let left = children(left, false, refs);
+        let right = children(right, false, refs);
+        return match (trim(&left), trim(&right)) {
+            ("", text) | (text, "") => text.to_owned(),
+            (left, right) => format!("{left} {marker} {right}"),
+        };
     }
     let mut out = String::new();
     let mut permalink = None;
@@ -950,6 +986,40 @@ mod tests {
 
     fn convert(html: &str) -> String {
         markdown(&super::super::parser::parse(html))
+    }
+
+    #[test]
+    fn keeps_separated_time_and_inline_metadata_on_one_line() {
+        assert_eq!(
+            convert(
+                r#"<article><h2>News</h2><div>
+                <div><img src="/photo" alt="Lee">Lee</div> - <time datetime="2024-06-05">5 June</time>
+                </div><p>Story</p></article>"#
+            ),
+            "## News\n\n![Lee](/photo) Lee - 5 June\n\nStory"
+        );
+        assert_eq!(
+            convert(
+                r#"<div><time>09:15</time><span> · </span><div><a href="/team">Équipe</a></div></div>"#
+            ),
+            "09:15 · [Équipe](/team)"
+        );
+    }
+
+    #[test]
+    fn keeps_paragraphs_line_breaks_and_list_markers_outside_time_rows() {
+        for html in [
+            "<div><p>Paragraph</p> - <time>Tomorrow</time></div>",
+            "<div><div><p>Paragraph</p></div> - <time>Tomorrow</time></div>",
+            "<div><div>Paragraph</div><br> - <time>Tomorrow</time></div>",
+            "<div><div>Paragraph</div> - Tomorrow</div>",
+        ] {
+            assert_eq!(convert(html), "Paragraph\n\n\\- Tomorrow", "{html}");
+        }
+        assert_eq!(
+            convert("<ul><li><time>Tomorrow</time></li></ul>"),
+            "-   Tomorrow"
+        );
     }
 
     #[test]

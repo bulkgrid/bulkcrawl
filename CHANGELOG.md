@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
 
+- Keep names and timestamps together in Markdown when a separator connects
+  them in a byline. Preserve explicit line breaks, paragraphs and lists.
 - Render full-width descriptions and labelled fields in headerless layout
   tables as Markdown paragraphs and lists. Separate images from adjacent
   text that repeats their label.

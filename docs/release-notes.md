@@ -1,15 +1,17 @@
-# Bulkcrawl 0.2.2
+# Bulkcrawl 0.2.3
 
-## HTTP status codes on failed crawls
+## Cleaner Markdown for bylines and layout tables
 
-When a page returns an ordinary HTTP error, Bulkcrawl now includes the
-numeric status in `error.statusCode` even when `data` is null. A missing
-page (404), a page marked gone (410) and a server error (500) can now be
-handled separately without parsing the error message.
+- Keep an author or event label and its timestamp on one line when a
+  separator connects them. Preserve explicit paragraphs and line breaks.
+- Render full-width descriptions and labelled fields in headerless layout
+  tables as headings, paragraphs and lists. Keep data tables intact.
+- Add a space between an image and adjacent text that repeats its label.
+- Remove open, single-action modal prompts outside the main document
+  from cleaned content. Raw HTML and discovered links stay available.
 
-This applies to single, batch and streaming crawls. The existing
-`CRAWL_ERROR` code and message stay the same. Failures without an HTTP
-response omit the status. Access blocks keep their existing diagnostics.
+These changes apply to HTTP and browser crawls across the Rust, Python and
+Node.js SDKs. No configuration changes are required.
 
 ## Overview
 
