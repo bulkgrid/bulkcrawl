@@ -5,6 +5,8 @@
 - Render full-width descriptions and labelled fields in headerless layout
   tables as Markdown paragraphs and lists. Separate images from adjacent
   text that repeats their label.
+- Omit open, single-action modal prompts outside the main document from
+  cleaned content.
 
 ## 0.2.2
 

@@ -697,7 +697,7 @@ fn auxiliary(node: &Node, parent: &Node, outside_main: bool) -> bool {
     let mut navigation = outside_main
         && (matches!(node.name.as_str(), "aside" | "header") || role == Some("navigation"));
     let mut consent = false;
-    let mut modal = dialog || role == Some("alert");
+    let mut named_modal = false;
     for hint in [node.attr("class"), node.attr("id")].into_iter().flatten() {
         for word in hint.split(|c: char| !c.is_ascii_alphanumeric()) {
             navigation |= outside_main
@@ -707,9 +707,10 @@ fn auxiliary(node: &Node, parent: &Node, outside_main: bool) -> bool {
             consent |= word.eq_ignore_ascii_case("consent")
                 || word.eq_ignore_ascii_case("cookie")
                 || word.eq_ignore_ascii_case("cookies");
-            modal |= word.eq_ignore_ascii_case("modal");
+            named_modal |= word.eq_ignore_ascii_case("modal");
         }
     }
+    let modal = dialog || named_modal || role == Some("alert");
     if !(hidden || aria_hidden && positioned || navigation || consent || modal) {
         return false;
     }
@@ -720,7 +721,10 @@ fn auxiliary(node: &Node, parent: &Node, outside_main: bool) -> bool {
             || (navigation && ui.links >= 4 && ui.linked > ui.other)
             || (consent && ui.controls >= 2)
             || (modal && ui.controls >= 2)
-            || (dialog && outside_main && ui.controls > 0))
+            // Some custom dialogs expose only an open state and a modal
+            // class. A single control alone is weak evidence outside a dialog.
+            || (outside_main && ui.controls > 0
+                && (dialog || named_modal && node.attr("open").is_some())))
 }
 
 fn clean_children(
@@ -1409,6 +1413,34 @@ mod tests {
         let included = clean(&root, &["div".into(), "nav".into()], &[]);
         assert!(markdown(&included).contains("Advertising choices"));
         assert!(markdown(&included).contains("Site settings"));
+    }
+
+    #[test]
+    fn skips_open_single_action_modals_only_outside_the_document() {
+        let popup = r#"<div open class="widget__Modal-panel">
+            <p>Subscribe for updates</p><button>Continue</button></div>"#;
+        let root = parser::parse(&format!(
+            r#"<main><p>Story</p><div class="modal" open>Inline example<button>Try</button></div></main>
+            {popup}
+            <div class="modal">Example code<button>Copy</button></div>
+            <div class="modal" open><article>Related story</article><button>Save</button></div>
+            <div role="alert" open>Service update<button>Details</button></div>"#
+        ));
+        let cleaned = clean(&root, &[], &[]);
+        for output in [markdown(&cleaned), text(&cleaned)] {
+            assert!(!output.contains("Subscribe for updates"), "{output}");
+            for s in [
+                "Story",
+                "Inline example",
+                "Example code",
+                "Related story",
+                "Service update",
+            ] {
+                assert!(output.contains(s), "{output}");
+            }
+        }
+        let standalone = clean(&parser::parse(popup), &[], &[]);
+        assert!(markdown(&standalone).contains("Subscribe for updates"));
     }
 
     #[test]
